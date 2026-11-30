@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('user_preferences', function (Blueprint $table) {
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete()->primary();
+            // Creative category IDs the user is interested in
+            $table->bigInteger('creative_category_ids')->default('{}'); // bigint[]
+            // Learning goals as text array
+            $table->text('learning_goals')->default('{}'); // text[]
+            // Notification settings
+            // { "email": true, "push": true, "telegram": false, "marketing": true, "weekly_digest": true }
+            $table->jsonb('notifications')->default('{"email":true,"push":true,"telegram":false,"marketing":true,"weekly_digest":true}');
+            // UI preferences
+            // { "theme": "system|light|dark", "language": "ru", "video_quality": "auto", "code_editor_theme": "vs-dark" }
+            $table->jsonb('ui')->default('{"theme":"system","language":"ru","video_quality":"auto","code_editor_theme":"vs-dark"}');
+            // Privacy settings
+            // { "show_profile": true, "show_progress": true, "show_certificates": true, "allow_mentor_contact": false }
+            $table->jsonb('privacy')->default('{"show_profile":true,"show_progress":true,"show_certificates":true,"allow_mentor_contact":false}');
+            $table->timestampsTz();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('user_preferences');
+    }
+};
