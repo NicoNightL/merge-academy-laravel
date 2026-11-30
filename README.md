@@ -89,7 +89,7 @@ LMS (Learning Management System) платформа для курсов.
 | **API Resources** | Laravel Eloquent API Resources | ![Laravel Eloquent API Resources](https://img.shields.io/badge/Laravel_Eloquent_API_Resources-FF2D20?logo=laravel&logoColor=white) |
 | **Admin Panel** | Orchid v14 | ![Orchid](https://img.shields.io/badge/Orchid-2E86C1?logo=laravel&logoColor=white) |
 | **Payments** | YooKassa SDK PHP (ЮKassa) | ![YooKassa](https://img.shields.io/badge/YooKassa-00B3FF?logo=paypal&logoColor=white) |
-| **PDF Certificates** | DomPDF + Browsershot | ![DomPDF](https://img.shields.io/badge/DomPDF-EB5E28?logo=ilovepdf&logoColor=white&style=flat-square) ![Browsershot](https://img.shields.io/badge/Browsershot-000000?logo=googlechrome&logoColor=white&style=flat-square) |
+| **PDF Certificates** | DomPDF + Browsershot | ![DomPDF](https://img.shields.io/badge/DomPDF-EB5E28?logo=ilovepdf&logoColor=white) ![Browsershot](https://img.shields.io/badge/Browsershot-000000?logo=googlechrome&logoColor=white) |
 
 ### Frontend (Web)
 
@@ -155,6 +155,12 @@ LMS (Learning Management System) платформа для курсов.
 [![Orchid](https://img.shields.io/badge/Orchid%20EN-2E86C1?logo=laravel&logoColor=white)](https://orchid.software/en/docs/)
 [![Orchid](https://img.shields.io/badge/Orchid%20RU-2E86C1?logo=laravel&logoColor=white)](https://orchid.software/ru/docs/)
 [![Pest](https://img.shields.io/badge/Pest%20EN-9445F5?logo=php&logoColor=white)](https://pestphp.com/docs/installation)
+[![PHPStan](https://img.shields.io/badge/PHPStan%20EN-0066CC?logo=php&logoColor=white)](https://phpstan.org/documentation)
+[![Larastan](https://img.shields.io/badge/Larastan%20EN-FF2D20?logo=laravel&logoColor=white)](https://packagist.org/packages/larastan/larastan)
+[![DomPDF](https://img.shields.io/badge/DomPDF%20EN-EB5E28?logo=ilovepdf&logoColor=white)](https://github.com/dompdf/dompdf)
+[![Browsershot](https://img.shields.io/badge/Browsershot%20EN-000000?logo=googlechrome&logoColor=white)](https://spatie.be/docs/browsershot/v4/introduction)
+[![MDN Web Docs](https://img.shields.io/badge/MDN_Web_Docs%20EN-000000?logo=mdnwebdocs&logoColor=white)](https://developer.mozilla.org)
+[![Docker](https://img.shields.io/badge/Docker%20EN-2496ED?logo=docker&logoColor=white)](https://docs.docker.com)
 
 ## 🛠 Разработка
 
@@ -233,7 +239,12 @@ git push origin v1.0.0
 
 ## Техническое задание
 
-
+> [!note] Аннотация
+> Настоящее техническое задание определяет требования к разработке веб-ориентированной информационной системы для автоматизации процессов создания, редактирования, публикации, модерации и прохождения интегрированных электронных учебных курсов. Особенностью системы является персонализированное обучение на примерах, связанных с творческими увлечениями обучающихся (рисование, музыка, дизайн и другие хобби), что повышает мотивацию, вовлечённость и эффективность усвоения материала. Система предназначена для образовательных учреждений и корпоративных центров обучения, обеспечивая единую интегрированную среду для взаимодействия разработчиков контента, модераторов, кураторов и обучающихся.
+>  
+> Документ разработан в соответствии с ГОСТ 34.602-89 «Информационная технология. Комплекс стандартов на автоматизированные системы. Техническое задание на создание автоматизированной системы».
+> 
+> [Техническое задание](docs/tech-spec-merge-academy.pdf)
 
 ## Архитектура
 
@@ -258,7 +269,7 @@ API (Application Programming Interface)
 
 ## Документация проекта
 
-- [Техническое задание]()
+- [Техническое задание](docs/tech-spec-merge-academy.pdf)
 - [Архитектура]()
 - [База данных]()
 - [API]()
