@@ -1,0 +1,153 @@
+<?php
+
+namespace App\Models\Auth;
+
+use App\Models\Commerce\Order;
+use App\Models\Commerce\Payment;
+use App\Models\Gamification\Achievement;
+use App\Models\Gamification\UserAchievement;
+use App\Models\Gamification\UserActivityDay;
+use App\Models\Gamification\UserSectionStat;
+use App\Models\Gamification\XpEvent;
+use App\Models\Learning\Comment;
+use App\Models\Learning\Enrollment;
+use App\Models\Learning\LessonProgress;
+use App\Models\Learning\Submission;
+use App\Models\Service\Certificate;
+use App\Models\Service\SocialAccount;
+use App\Models\Service\UserPreference;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, HasRoles, Notifiable;
+
+    protected $guard = 'web';
+
+    public function getGuardName(): string
+    {
+        return 'web';
+    }
+
+    public function guardName(): string
+    {
+        return 'web';
+    }
+
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'created_at' => 'datetime:Y-m-d H:i:s',
+        'updated_at' => 'datetime:Y-m-d H:i:s',
+    ];
+
+    // Relationships
+    public function socialAccounts()
+    {
+        return $this->hasMany(SocialAccount::class);
+    }
+
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
+    public function activeEnrollments()
+    {
+        return $this->hasMany(Enrollment::class)->where('status', 'active');
+    }
+
+    public function lessonProgress()
+    {
+        return $this->hasMany(LessonProgress::class);
+    }
+
+    public function submissions()
+    {
+        return $this->hasMany(Submission::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function xpEvents()
+    {
+        return $this->hasMany(XpEvent::class);
+    }
+
+    public function sectionStats()
+    {
+        return $this->hasMany(UserSectionStat::class);
+    }
+
+    public function activityDays()
+    {
+        return $this->hasMany(UserActivityDay::class);
+    }
+
+    public function achievements()
+    {
+        return $this->belongsToMany(Achievement::class, 'user_achievements')
+            ->withPivot('unlocked_at', 'progress')
+            ->withTimestamps();
+    }
+
+    public function userAchievements()
+    {
+        return $this->hasMany(UserAchievement::class);
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function certificates()
+    {
+        return $this->hasMany(Certificate::class);
+    }
+
+    public function preferences()
+    {
+        return $this->hasOne(UserPreference::class);
+    }
+
+    // Accessors
+    public function getTotalXpAttribute(): int
+    {
+        return $this->sectionStats->sum('total_xp');
+    }
+
+    public function getCurrentStreakAttribute(): int
+    {
+        return $this->sectionStats->max('streak_days') ?? 0;
+    }
+
+    // Scopes
+    public function scopeWithStats($query)
+    {
+        return $query->with(['sectionStats', 'activityDays']);
+    }
+}
