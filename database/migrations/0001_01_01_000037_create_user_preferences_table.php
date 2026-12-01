@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -10,10 +11,10 @@ return new class extends Migration
     {
         Schema::create('user_preferences', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained()->cascadeOnDelete()->primary();
-            // Creative category IDs the user is interested in
-            $table->bigInteger('creative_category_ids')->default('{}'); // bigint[]
-            // Learning goals as text array
-            $table->text('learning_goals')->default('{}'); // text[]
+            // Creative category IDs the user is interested in (stored as JSON for compatibility)
+            $table->jsonb('creative_category_ids')->default('[]');
+            // Learning goals as text array (stored as JSON for compatibility)
+            $table->jsonb('learning_goals')->default('[]');
             // Notification settings
             // { "email": true, "push": true, "telegram": false, "marketing": true, "weekly_digest": true }
             $table->jsonb('notifications')->default('{"email":true,"push":true,"telegram":false,"marketing":true,"weekly_digest":true}');

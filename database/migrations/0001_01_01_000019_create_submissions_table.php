@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('submissions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('lesson_progress_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('lesson_progress_id')->constrained('lesson_progress')->cascadeOnDelete();
             $table->foreignId('code_task_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             // Must-Fix #4: submissions.status CHECK constraint
