@@ -1,5 +1,6 @@
 <?php
 
+use App\Orchid\Screens\DashboardScreen;
 use App\Orchid\Screens\SectionScreen;
 use App\Orchid\Screens\SectionCreateScreen;
 use App\Orchid\Screens\SectionEditScreen;
@@ -47,59 +48,66 @@ use Orchid\Screen\Fields\Color;
 use Orchid\Screen\Fields\DateTimer;
 use Orchid\Screen\TD;
 
-Route::screen('sections', SectionScreen::class)->name('platform.sections');
-Route::screen('sections/create', SectionCreateScreen::class)->name('platform.section.create');
-Route::screen('sections/{section}/edit', SectionEditScreen::class)->name('platform.section.edit');
+// Protected admin routes (auth middleware applied via config/platform.php middleware)
+Route::middleware(['auth'])->group(function () {
+    // Dashboard
+    Route::screen('/', DashboardScreen::class)->name('platform.main');
 
-// Tracks
-Route::screen('tracks', TrackScreen::class)->name('platform.tracks');
-Route::screen('tracks/create', TrackCreateScreen::class)->name('platform.track.create');
-Route::screen('tracks/{track}/edit', TrackEditScreen::class)->name('platform.track.edit');
+    // Sections
+    Route::screen('sections', SectionScreen::class)->name('platform.sections');
+    Route::screen('sections/create', SectionCreateScreen::class)->name('platform.section.create');
+    Route::screen('sections/{section}/edit', SectionEditScreen::class)->name('platform.section.edit');
 
-// Modules
-Route::screen('modules', ModuleScreen::class)->name('platform.modules');
-Route::screen('modules/create', ModuleCreateScreen::class)->name('platform.module.create');
-Route::screen('modules/{module}/edit', ModuleEditScreen::class)->name('platform.module.edit');
+    // Tracks
+    Route::screen('tracks', TrackScreen::class)->name('platform.tracks');
+    Route::screen('tracks/create', TrackCreateScreen::class)->name('platform.track.create');
+    Route::screen('tracks/{track}/edit', TrackEditScreen::class)->name('platform.track.edit');
 
-// Lessons
-Route::screen('lessons', LessonScreen::class)->name('platform.lessons');
-Route::screen('lessons/create', LessonCreateScreen::class)->name('platform.lesson.create');
-Route::screen('lessons/{lesson}/edit', LessonEditScreen::class)->name('platform.lesson.edit');
+    // Modules
+    Route::screen('modules', ModuleScreen::class)->name('platform.modules');
+    Route::screen('modules/create', ModuleCreateScreen::class)->name('platform.module.create');
+    Route::screen('modules/{module}/edit', ModuleEditScreen::class)->name('platform.module.edit');
 
-// Quiz Questions
-Route::screen('quiz-questions', QuizQuestionScreen::class)->name('platform.quiz-questions');
-Route::screen('quiz-questions/create', QuizQuestionCreateScreen::class)->name('platform.quiz-question.create');
-Route::screen('quiz-questions/{question}/edit', QuizQuestionEditScreen::class)->name('platform.quiz-question.edit');
+    // Lessons
+    Route::screen('lessons', LessonScreen::class)->name('platform.lessons');
+    Route::screen('lessons/create', LessonCreateScreen::class)->name('platform.lesson.create');
+    Route::screen('lessons/{lesson}/edit', LessonEditScreen::class)->name('platform.lesson.edit');
 
-// Code Tasks
-Route::screen('code-tasks', CodeTaskScreen::class)->name('platform.code-tasks');
-Route::screen('code-tasks/create', CodeTaskCreateScreen::class)->name('platform.code-task.create');
-Route::screen('code-tasks/{codeTask}/edit', CodeTaskEditScreen::class)->name('platform.code-task.edit');
+    // Quiz Questions
+    Route::screen('quiz-questions', QuizQuestionScreen::class)->name('platform.quiz-questions');
+    Route::screen('quiz-questions/create', QuizQuestionCreateScreen::class)->name('platform.quiz-question.create');
+    Route::screen('quiz-questions/{question}/edit', QuizQuestionEditScreen::class)->name('platform.quiz-question.edit');
 
-// Enrollments
-Route::screen('enrollments', EnrollmentScreen::class)->name('platform.enrollments');
+    // Code Tasks
+    Route::screen('code-tasks', CodeTaskScreen::class)->name('platform.code-tasks');
+    Route::screen('code-tasks/create', CodeTaskCreateScreen::class)->name('platform.code-task.create');
+    Route::screen('code-tasks/{codeTask}/edit', CodeTaskEditScreen::class)->name('platform.code-task.edit');
 
-// Submissions
-Route::screen('submissions', SubmissionScreen::class)->name('platform.submissions');
+    // Enrollments
+    Route::screen('enrollments', EnrollmentScreen::class)->name('platform.enrollments');
 
-// Orders
-Route::screen('orders', OrderScreen::class)->name('platform.orders');
+    // Submissions
+    Route::screen('submissions', SubmissionScreen::class)->name('platform.submissions');
 
-// Payments
-Route::screen('payments', PaymentScreen::class)->name('platform.payments');
+    // Orders
+    Route::screen('orders', OrderScreen::class)->name('platform.orders');
 
-// Promo Codes
-Route::screen('promo-codes', PromoCodeScreen::class)->name('platform.promo-codes');
-Route::screen('promo-codes/create', PromoCodeCreateScreen::class)->name('platform.promo-code.create');
-Route::screen('promo-codes/{promoCode}/edit', PromoCodeEditScreen::class)->name('platform.promo-code.edit');
+    // Payments
+    Route::screen('payments', PaymentScreen::class)->name('platform.payments');
 
-// Certificates
-Route::screen('certificates', CertificateScreen::class)->name('platform.certificates');
+    // Promo Codes
+    Route::screen('promo-codes', PromoCodeScreen::class)->name('platform.promo-codes');
+    Route::screen('promo-codes/create', PromoCodeCreateScreen::class)->name('platform.promo-code.create');
+    Route::screen('promo-codes/{promoCode}/edit', PromoCodeEditScreen::class)->name('platform.promo-code.edit');
 
-// Achievements
-Route::screen('achievements', AchievementScreen::class)->name('platform.achievements');
-Route::screen('achievements/create', AchievementCreateScreen::class)->name('platform.achievement.create');
-Route::screen('achievements/{achievement}/edit', AchievementEditScreen::class)->name('platform.achievement.edit');
+    // Certificates
+    Route::screen('certificates', CertificateScreen::class)->name('platform.certificates');
 
-// Users
-Route::screen('users', UserScreen::class)->name('platform.users');
+    // Achievements
+    Route::screen('achievements', AchievementScreen::class)->name('platform.achievements');
+    Route::screen('achievements/create', AchievementCreateScreen::class)->name('platform.achievement.create');
+    Route::screen('achievements/{achievement}/edit', AchievementEditScreen::class)->name('platform.achievement.edit');
+
+    // Users
+    Route::screen('users', UserScreen::class)->name('platform.users');
+});
