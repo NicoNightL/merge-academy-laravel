@@ -3,15 +3,13 @@
 namespace App\Models\Learning;
 
 use App\Models\Auth\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Comment extends Model
 {
-    use HasFactory;
+    protected $table = 'comments';
 
     protected $fillable = [
         'user_id',
@@ -19,19 +17,13 @@ class Comment extends Model
         'commentable_id',
         'parent_id',
         'content',
-        'is_pinned',
-        'is_hidden',
+        'is_approved',
     ];
 
     protected $casts = [
-        'content' => 'string',
-        'is_pinned' => 'boolean',
-        'is_hidden' => 'boolean',
-        'created_at' => 'datetime:Y-m-d H:i:s',
-        'updated_at' => 'datetime:Y-m-d H:i:s',
+        'is_approved' => 'boolean',
     ];
 
-    // Relationships
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -47,24 +39,8 @@ class Comment extends Model
         return $this->belongsTo(Comment::class, 'parent_id');
     }
 
-    public function replies(): HasMany
+    public function replies(): BelongsTo
     {
-        return $this->hasMany(Comment::class, 'parent_id')->orderBy('created_at');
-    }
-
-    // Scopes
-    public function scopeVisible($query)
-    {
-        return $query->where('is_hidden', false);
-    }
-
-    public function scopeRoot($query)
-    {
-        return $query->whereNull('parent_id');
-    }
-
-    public function scopePinned($query)
-    {
-        return $query->where('is_pinned', true);
+        return $this->hasMany(Comment::class, 'parent_id');
     }
 }

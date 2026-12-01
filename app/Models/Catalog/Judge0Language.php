@@ -5,6 +5,7 @@ namespace App\Models\Catalog;
 use App\Models\Learning\CodeTask;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Judge0Language extends Model
 {
@@ -15,25 +16,25 @@ class Judge0Language extends Model
     protected $fillable = [
         'judge0_id',
         'name',
-        'alias',
+        'slug',
         'version',
         'file_extension',
         'is_active',
-        'compile_command',
-        'run_command',
-        'display_order',
+        'compile_options',
+        'run_options',
+        'sort_order',
     ];
 
     protected $casts = [
         'judge0_id' => 'integer',
         'name' => 'string',
-        'alias' => 'string',
+        'slug' => 'string',
         'version' => 'string',
         'file_extension' => 'string',
         'is_active' => 'boolean',
-        'compile_command' => 'string',
-        'run_command' => 'string',
-        'display_order' => 'integer',
+        'compile_options' => 'json',
+        'run_options' => 'json',
+        'sort_order' => 'integer',
         'created_at' => 'datetime:Y-m-d H:i:s',
         'updated_at' => 'datetime:Y-m-d H:i:s',
     ];
@@ -54,6 +55,6 @@ class Judge0Language extends Model
 
     public function scopeOrdered($query)
     {
-        return $query->orderBy('display_order');
+        return $query->orderBy('sort_order');
     }
 }

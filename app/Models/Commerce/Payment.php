@@ -28,6 +28,12 @@ class Payment extends Model
     ];
 
     protected $casts = [
+        'status' => 'string', // Will add PaymentStatus enum when created
+        'amount_minor' => 'integer',
+        'currency' => 'string',
+        'captured_at' => 'datetime',
+        'refunded_at' => 'datetime',
+        'metadata' => 'array',
         'amount_minor' => 'integer',
         'currency' => 'string',
         'status' => 'string', // pending, waiting_for_capture, succeeded, canceled

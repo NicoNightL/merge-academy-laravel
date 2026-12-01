@@ -3,13 +3,11 @@
 namespace App\Models\Catalog;
 
 use App\Models\Auth\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class TrackMentor extends Pivot
+class TrackMentor extends Model
 {
-    use HasFactory;
-
     protected $table = 'track_mentors';
 
     protected $fillable = [
@@ -18,20 +16,13 @@ class TrackMentor extends Pivot
         'role',
     ];
 
-    public $timestamps = true;
-
-    protected $casts = [
-        'role' => 'string', // lead, reviewer, assistant
-    ];
-
-    // Relationships
-    public function track()
+    public function track(): BelongsTo
     {
         return $this->belongsTo(Track::class);
     }
 
-    public function mentor()
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class);
     }
 }

@@ -4,39 +4,34 @@ namespace App\Enums;
 
 enum SubmissionStatus: string
 {
-    case Pending = 'pending';
-    case Running = 'running';
-    case Completed = 'completed';
-    case Failed = 'failed';
-    case Error = 'error';
-    case Timeout = 'timeout';
-    case MemoryLimit = 'memory_limit';
-    case CompilationError = 'compilation_error';
+    case PENDING = 'pending';
+    case RUNNING = 'running';
+    case COMPLETED = 'completed';
+    case FAILED = 'failed';
+    case ERROR = 'error';
+    case TIMEOUT = 'timeout';
+    case MEMORY_LIMIT = 'memory_limit';
+    case COMPILATION_ERROR = 'compilation_error';
 
     public function label(): string
     {
         return match ($this) {
-            self::Pending => 'Ожидает',
-            self::Running => 'Выполняется',
-            self::Completed => 'Завершено',
-            self::Failed => 'Ошибка',
-            self::Error => 'Ошибка системы',
-            self::Timeout => 'Превышено время',
-            self::MemoryLimit => 'Превышена память',
-            self::CompilationError => 'Ошибка компиляции',
+            self::PENDING => 'Pending',
+            self::RUNNING => 'Running',
+            self::COMPLETED => 'Completed',
+            self::FAILED => 'Failed',
+            self::ERROR => 'Error',
+            self::TIMEOUT => 'Timeout',
+            self::MEMORY_LIMIT => 'Memory Limit',
+            self::COMPILATION_ERROR => 'Compilation Error',
         };
     }
 
-    public function isTerminal(): bool
+    public function isFinal(): bool
     {
         return in_array($this, [
-            self::Completed, self::Failed, self::Error,
-            self::Timeout, self::MemoryLimit, self::CompilationError,
+            self::COMPLETED, self::FAILED, self::ERROR,
+            self::TIMEOUT, self::MEMORY_LIMIT, self::COMPILATION_ERROR,
         ]);
-    }
-
-    public function isSuccess(): bool
-    {
-        return $this === self::Completed;
     }
 }

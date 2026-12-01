@@ -2,7 +2,8 @@
 
 namespace App\Models\Commerce;
 
-use App\Enums\PromoValueType;
+use App\Enums\PromoCodeKind;
+use App\Models\Catalog\Track;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,27 +15,26 @@ class PromoCode extends Model
 
     protected $fillable = [
         'code',
-        'value_type',
+        'kind',
         'value',
         'usage_limit',
         'usage_count',
         'per_user_limit',
         'starts_at',
-        'expires_at',
+        'ends_at',
         'is_active',
         'applicable_to',
         'restrictions',
     ];
 
     protected $casts = [
-        'code' => 'string',
-        'value_type' => PromoValueType::class,
+        'kind' => PromoCodeKind::class,
         'value' => 'integer',
         'usage_limit' => 'integer',
         'usage_count' => 'integer',
         'per_user_limit' => 'integer',
         'starts_at' => 'date',
-        'expires_at' => 'date',
+        'ends_at' => 'date',
         'is_active' => 'boolean',
         'applicable_to' => 'array',
         'restrictions' => 'array',
@@ -48,9 +48,19 @@ class PromoCode extends Model
         return $this->hasMany(PromoCodeRedemption::class);
     }
 
+    public function promoCodeables(): MorphToMany
+    {
+        return $this->morphToMany(Track::class, 'promo_codeable', 'promo_codeables')
+            ->using(PromoCodeable::class)
+            ->withPivot('id', 'created_at', 'updated_at')
+            ->withTimestamps();
+    }
+
     public function purchasables(): MorphToMany
     {
-        return $this->morphToMany(Model::class, 'promo_codeable');
+        return $this->morphToMany(Model::class, 'promo_codeable', 'promo_codeables')
+            ->withPivot('id', 'created_at', 'updated_at')
+            ->withTimestamps();
     }
 
     // Scopes
@@ -61,7 +71,7 @@ class PromoCode extends Model
                 $q->whereNull('starts_at')->orWhere('starts_at', '<=', now());
             })
             ->where(function ($q) {
-                $q->whereNull('expires_at')->orWhere('expires_at', '>=', now());
+                $q->whereNull('ends_at')->orWhere('ends_at', '>=', now());
             });
     }
 
@@ -82,7 +92,7 @@ class PromoCode extends Model
         if ($this->starts_at && $this->starts_at->isFuture()) {
             return false;
         }
-        if ($this->expires_at && $this->expires_at->isPast()) {
+        if ($this->ends_at && $this->ends_at->isPast()) {
             return false;
         }
         if ($this->usage_limit && $this->usage_count >= $this->usage_limit) {
@@ -105,7 +115,7 @@ class PromoCode extends Model
 
     public function calculateDiscount(int $amountMinor): int
     {
-        if ($this->value_type === PromoValueType::Percent) {
+        if ($this->kind === PromoCodeKind::PERCENT) {
             return (int) round($amountMinor * $this->value / 100);
         }
 

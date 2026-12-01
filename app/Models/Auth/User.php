@@ -33,11 +33,6 @@ class User extends Authenticatable
         return 'web';
     }
 
-    public function guardName(): string
-    {
-        return 'web';
-    }
-
     protected $fillable = [
         'name',
         'email',
@@ -149,5 +144,38 @@ class User extends Authenticatable
     public function scopeWithStats($query)
     {
         return $query->with(['sectionStats', 'activityDays']);
+    }
+
+    // Orchid Access methods (replacing UserAccess trait)
+
+    /**
+     * Check if user has a specific permission.
+     * Uses Spatie's hasPermissionTo.
+     */
+    public function hasAccess(string $permission, bool $cache = true): bool
+    {
+        return $this->hasPermissionTo($permission);
+    }
+
+    /**
+     * Check if user has any of the given permissions.
+     * Uses Spatie's hasAnyPermission.
+     */
+    public function hasAnyAccess($permissions, bool $cache = true): bool
+    {
+        if (empty($permissions)) {
+            return true;
+        }
+
+        return $this->hasAnyPermission($permissions);
+    }
+
+    /**
+     * Check if user has a specific role.
+     * Uses Spatie's hasRole.
+     */
+    public function inRole($role): bool
+    {
+        return $this->hasRole($role);
     }
 }

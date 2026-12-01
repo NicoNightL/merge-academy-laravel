@@ -37,6 +37,14 @@ class Submission extends Model
 
     protected $casts = [
         'status' => SubmissionStatus::class,
+        'payload' => 'array',
+        'result' => 'array',
+        'submitted_at' => 'datetime',
+        'started_at' => 'datetime',
+        'finished_at' => 'datetime',
+        'time_used' => 'float',
+        'memory_used' => 'integer',
+        'status' => SubmissionStatus::class,
         'payload_version' => 'integer',
         'payload' => 'array',
         'source_code' => 'string',

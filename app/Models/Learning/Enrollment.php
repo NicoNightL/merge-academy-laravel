@@ -32,6 +32,12 @@ class Enrollment extends Model
 
     protected $casts = [
         'status' => EnrollmentStatus::class,
+        'enrolled_at' => 'datetime',
+        'completed_at' => 'datetime',
+        'expires_at' => 'datetime',
+        'progress' => 'float',
+        'price_paid_minor' => 'integer',
+        'status' => EnrollmentStatus::class,
         'started_at' => 'datetime',
         'completed_at' => 'datetime',
         'expires_at' => 'datetime',

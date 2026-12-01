@@ -22,6 +22,9 @@ class QuizQuestion extends Model
     ];
 
     protected $casts = [
+        'settings' => 'array',
+        'points' => 'integer',
+        'sort_order' => 'integer',
         'question' => 'string',
         'explanation' => 'string',
         'type' => 'string', // single_choice, multiple_choice, true_false, ordering, matching

@@ -2,38 +2,29 @@
 
 namespace App\Models\Learning;
 
-use App\Models\Catalog\Judge0Language;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class CodeTaskLanguage extends Pivot
+class CodeTaskLanguage extends Model
 {
-    use HasFactory;
-
     protected $table = 'code_task_language';
 
     protected $fillable = [
         'code_task_id',
         'language_id',
-        'starter_code',
-        'solution_code',
+        'template',
+        'boilerplate',
+        'run_command',
+        'compile_command',
     ];
-
-    public $timestamps = true;
 
     protected $casts = [
-        'starter_code' => 'string',
-        'solution_code' => 'string',
+        'template' => 'string',
+        'boilerplate' => 'string',
     ];
 
-    // Relationships
-    public function codeTask()
+    public function codeTask(): BelongsTo
     {
         return $this->belongsTo(CodeTask::class);
-    }
-
-    public function language()
-    {
-        return $this->belongsTo(Judge0Language::class, 'language_id');
     }
 }

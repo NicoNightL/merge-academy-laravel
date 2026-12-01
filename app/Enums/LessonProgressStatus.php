@@ -4,25 +4,20 @@ namespace App\Enums;
 
 enum LessonProgressStatus: string
 {
-    case NotStarted = 'not_started';
-    case InProgress = 'in_progress';
-    case Completed = 'completed';
-    case Failed = 'failed';
-    case Skipped = 'skipped';
+    case NOT_STARTED = 'not_started';
+    case IN_PROGRESS = 'in_progress';
+    case COMPLETED = 'completed';
+    case FAILED = 'failed';
+    case SKIPPED = 'skipped';
 
     public function label(): string
     {
         return match ($this) {
-            self::NotStarted => 'Не начато',
-            self::InProgress => 'В процессе',
-            self::Completed => 'Завершено',
-            self::Failed => 'Провалено',
-            self::Skipped => 'Пропущено',
+            self::NOT_STARTED => 'Not Started',
+            self::IN_PROGRESS => 'In Progress',
+            self::COMPLETED => 'Completed',
+            self::FAILED => 'Failed',
+            self::SKIPPED => 'Skipped',
         };
-    }
-
-    public function isFinished(): bool
-    {
-        return in_array($this, [self::Completed, self::Failed, self::Skipped]);
     }
 }

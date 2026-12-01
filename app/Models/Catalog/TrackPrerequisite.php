@@ -2,30 +2,25 @@
 
 namespace App\Models\Catalog;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class TrackPrerequisite extends Pivot
+class TrackPrerequisite extends Model
 {
-    use HasFactory;
-
     protected $table = 'track_prerequisites';
 
     protected $fillable = [
         'track_id',
-        'prerequisite_id',
+        'prerequisite_track_id',
     ];
 
-    public $timestamps = true;
-
-    // Relationships
-    public function track()
+    public function track(): BelongsTo
     {
         return $this->belongsTo(Track::class, 'track_id');
     }
 
-    public function prerequisite()
+    public function prerequisiteTrack(): BelongsTo
     {
-        return $this->belongsTo(Track::class, 'prerequisite_id');
+        return $this->belongsTo(Track::class, 'prerequisite_track_id');
     }
 }

@@ -26,6 +26,9 @@ class Certificate extends Model
     ];
 
     protected $casts = [
+        'snapshot' => 'array',
+        'issued_at' => 'datetime',
+        'revoked_at' => 'datetime',
         'certificate_number' => 'string',
         'verification_code' => 'string',
         'snapshot' => 'array',

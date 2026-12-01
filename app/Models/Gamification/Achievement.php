@@ -2,6 +2,8 @@
 
 namespace App\Models\Gamification;
 
+use App\Enums\AchievementRarity;
+use App\Models\Catalog\Section;
 use App\Models\Catalog\Track;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,6 +20,15 @@ class Achievement extends Model
         'name',
         'description',
         'icon',
+        'rarity',
+        'section_id',
+        'criteria',
+        'xp_reward',
+        'is_active',
+        'code',
+        'name',
+        'description',
+        'icon',
         'category',
         'condition_type',
         'condition_value',
@@ -28,6 +39,10 @@ class Achievement extends Model
     ];
 
     protected $casts = [
+        'rarity' => AchievementRarity::class,
+        'criteria' => 'array',
+        'xp_reward' => 'integer',
+        'is_active' => 'boolean',
         'code' => 'string',
         'name' => 'string',
         'description' => 'string',
@@ -49,6 +64,11 @@ class Achievement extends Model
     public function userAchievements(): HasMany
     {
         return $this->hasMany(UserAchievement::class);
+    }
+
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(Section::class);
     }
 
     public function tracks(): BelongsToMany

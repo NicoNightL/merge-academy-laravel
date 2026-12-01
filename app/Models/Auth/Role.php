@@ -8,7 +8,7 @@ class Role extends SpatieRole
 {
     protected $guard_name = 'web';
 
-    public function guardName(): string
+    public function getGuardName(): string
     {
         return 'web';
     }

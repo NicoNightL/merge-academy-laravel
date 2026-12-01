@@ -4,6 +4,7 @@ namespace App\Models\Catalog;
 
 use App\Enums\TrackKind;
 use App\Models\Auth\User;
+use App\Models\Commerce\PromoCode;
 use App\Models\Gamification\Achievement;
 use App\Models\Learning\Enrollment;
 use App\Models\Learning\Module;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Spatie\Tags\HasTags;
 
 class Track extends Model
@@ -21,34 +23,34 @@ class Track extends Model
 
     protected $fillable = [
         'section_id',
-        'code',
-        'title',
-        'description',
-        'short_description',
         'kind',
+        'title',
+        'slug',
+        'description',
         'cover_image',
-        'estimated_hours',
-        'difficulty',
+        'mechanics',
+        'settings',
+        'sort_order',
         'is_published',
-        'is_free',
+        'is_featured',
+        'difficulty',
+        'estimated_hours',
         'price_minor',
         'currency',
-        'sort_order',
-        'settings',
         'published_at',
     ];
 
     protected $casts = [
         'kind' => TrackKind::class,
-        'cover_image' => 'string',
-        'estimated_hours' => 'integer',
-        'difficulty' => 'integer',
-        'is_published' => 'boolean',
-        'is_free' => 'boolean',
-        'price_minor' => 'integer',
-        'currency' => 'string',
-        'sort_order' => 'integer',
+        'mechanics' => 'array',
         'settings' => 'array',
+        'is_published' => 'boolean',
+        'is_featured' => 'boolean',
+        'difficulty' => 'integer',
+        'estimated_hours' => 'float',
+        'price_minor' => 'integer',
+        'sort_order' => 'integer',
+        'currency' => 'string',
         'published_at' => 'datetime',
         'created_at' => 'datetime:Y-m-d H:i:s',
         'updated_at' => 'datetime:Y-m-d H:i:s',
@@ -99,6 +101,13 @@ class Track extends Model
     public function achievements(): BelongsToMany
     {
         return $this->belongsToMany(Achievement::class, 'achievement_track')
+            ->withTimestamps();
+    }
+
+    public function promoCodes(): MorphToMany
+    {
+        return $this->morphedByMany(PromoCode::class, 'promo_codeable', 'promo_codeables', 'promo_code_id', 'promo_codeable_id')
+            ->withPivot('id', 'created_at', 'updated_at')
             ->withTimestamps();
     }
 

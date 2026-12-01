@@ -4,27 +4,27 @@ namespace App\Enums;
 
 enum LessonType: string
 {
-    case Theory = 'theory';
-    case Video = 'video';
-    case Quiz = 'quiz';
-    case CodeTask = 'code_task';
-    case FieldTask = 'field_task';
-    case Assignment = 'assignment';
+    case THEORY = 'theory';
+    case VIDEO = 'video';
+    case QUIZ = 'quiz';
+    case CODE_TASK = 'code_task';
+    case FIELD_TASK = 'field_task';
+    case ASSIGNMENT = 'assignment';
 
     public function label(): string
     {
         return match ($this) {
-            self::Theory => 'Теория',
-            self::Video => 'Видео',
-            self::Quiz => 'Тест',
-            self::CodeTask => 'Задача на код',
-            self::FieldTask => 'Полевое задание',
-            self::Assignment => 'Домашнее задание',
+            self::THEORY => 'Theory',
+            self::VIDEO => 'Video',
+            self::QUIZ => 'Quiz',
+            self::CODE_TASK => 'Code Task',
+            self::FIELD_TASK => 'Field Task',
+            self::ASSIGNMENT => 'Assignment',
         };
     }
 
-    public function isInteractive(): bool
+    public static function values(): array
     {
-        return in_array($this, [self::Quiz, self::CodeTask, self::FieldTask, self::Assignment]);
+        return array_column(self::cases(), 'value');
     }
 }
