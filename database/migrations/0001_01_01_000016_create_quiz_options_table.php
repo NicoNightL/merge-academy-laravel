@@ -10,14 +10,14 @@ return new class extends Migration
     {
         Schema::create('quiz_options', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('quiz_question_id')->constrained()->cascadeOnDelete();
-            $table->text('option_text');
+            $table->foreignId('question_id')->constrained('quiz_questions')->cascadeOnDelete();
+            $table->text('text');
             $table->boolean('is_correct')->default(false);
             $table->integer('sort_order')->default(0);
             $table->text('feedback')->nullable(); // specific feedback for this option
             $table->timestampsTz();
 
-            $table->index(['quiz_question_id', 'sort_order']);
+            $table->index(['question_id', 'sort_order']);
         });
     }
 

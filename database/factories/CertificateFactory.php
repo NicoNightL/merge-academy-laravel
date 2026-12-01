@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Service\Certificate;
 use App\Models\Auth\User;
 use App\Models\Catalog\Track;
-use App\Models\Service\Certificate;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CertificateFactory extends Factory
@@ -13,31 +13,34 @@ class CertificateFactory extends Factory
 
     public function definition(): array
     {
+        $user = User::factory()->create();
+        $track = Track::factory()->create();
+        
         return [
-            'user_id' => User::factory(),
-            'track_id' => Track::factory(),
-            'certificate_number' => 'CERT-'.now()->format('Y').'-'.fake()->unique()->randomNumber(6),
-            'verification_code' => fake()->unique()->regexify('[A-Z0-9]{12}'),
+            'user_id' => $user->id,
+            'track_id' => $track->id,
+            'certificate_number' => 'CERT-' . fake()->unique()->numerify('########'),
+            'verification_code' => Str::upper(Str::random(12)),
             'snapshot' => [
-                'user_name' => fake()->name(),
-                'track_title' => fake()->sentence(3),
-                'section_name' => fake()->words(2, true),
-                'hours' => fake()->numberBetween(10, 100),
+                'user_name' => $user->name,
+                'track_title' => $track->title,
+                'hours' => $track->estimated_hours ?? 10,
                 'score' => fake()->numberBetween(70, 100),
-                'issued_at' => now()->format('Y-m-d'),
+                'issued_at' => now()->toISOString(),
+                'certificate_number' => 'CERT-' . fake()->numerify('########'),
             ],
-            'pdf_media_id' => null,
-            'issued_at' => now()->subDays(fake()->numberBetween(0, 365)),
+            'status' => 'active',
+            'pdf_path' => null,
+            'issued_at' => now(),
             'revoked_at' => null,
-            'revocation_reason' => null,
         ];
     }
 
     public function revoked(): static
     {
         return $this->state(fn (array $attributes) => [
+            'status' => 'revoked',
             'revoked_at' => now(),
-            'revocation_reason' => 'Policy violation',
         ]);
     }
 }

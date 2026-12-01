@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Learning\SubmissionTestResult;
+use App\Models\Learning\Submission;
+use App\Models\Learning\CodeTaskTest;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SubmissionTestResultFactory extends Factory
@@ -14,29 +16,12 @@ class SubmissionTestResultFactory extends Factory
         return [
             'submission_id' => Submission::factory(),
             'test_id' => CodeTaskTest::factory(),
-            'passed' => fake()->boolean(70),
-            'stdout' => fake()->optional()->sentence(),
-            'stderr' => null,
-            'time_ms' => fake()->numberBetween(10, 500),
-            'memory_kb' => fake()->numberBetween(1000, 10000),
+            'status' => fake()->randomElement(['passed', 'failed', 'error', 'timeout']),
+            'output' => fake()->sentence(),
+            'error' => null,
+            'time_used' => fake()->randomFloat(3, 0.01, 1.0),
+            'memory_used' => fake()->numberBetween(1024, 10000),
             'exit_code' => 0,
         ];
-    }
-
-    public function passed(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'passed' => true,
-            'exit_code' => 0,
-        ]);
-    }
-
-    public function failed(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'passed' => false,
-            'stderr' => 'Wrong answer',
-            'exit_code' => 1,
-        ]);
     }
 }

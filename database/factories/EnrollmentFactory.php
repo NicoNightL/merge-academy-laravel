@@ -4,6 +4,8 @@ namespace Database\Factories;
 
 use App\Enums\EnrollmentStatus;
 use App\Models\Learning\Enrollment;
+use App\Models\Auth\User;
+use App\Models\Catalog\Track;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EnrollmentFactory extends Factory
@@ -15,39 +17,29 @@ class EnrollmentFactory extends Factory
         return [
             'user_id' => User::factory(),
             'track_id' => Track::factory(),
-            'order_id' => null,
-            'status' => EnrollmentStatus::Active,
-            'started_at' => now(),
-            'completed_at' => null,
-            'expires_at' => null,
-            'progress_percent' => 0,
-            'current_module_id' => null,
-            'current_lesson_id' => null,
-            'metadata' => [],
+            'status' => fake()->randomElement(EnrollmentStatus::cases()),
+            'enrolled_at' => now(),
+            'completed_at' => fake()->boolean(30) ? now() : null,
+            'expires_at' => fake()->boolean(20) ? fake()->dateTimeBetween('now', '+1 year') : null,
+            'progress' => fake()->randomFloat(2, 0, 100),
+            'price_paid_minor' => fake()->numberBetween(0, 50000),
         ];
+    }
+
+    public function active(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => EnrollmentStatus::ACTIVE,
+            'completed_at' => null,
+        ]);
     }
 
     public function completed(): static
     {
         return $this->state(fn (array $attributes) => [
-            'status' => EnrollmentStatus::Completed,
+            'status' => EnrollmentStatus::COMPLETED,
             'completed_at' => now(),
-            'progress_percent' => 100,
-        ]);
-    }
-
-    public function expired(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => EnrollmentStatus::Expired,
-            'expires_at' => now()->subDays(1),
-        ]);
-    }
-
-    public function withOrder(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'order_id' => Order::factory(),
+            'progress' => 100,
         ]);
     }
 }

@@ -12,69 +12,73 @@ class SectionSeeder extends Seeder
         $sections = [
             [
                 'code' => 'programming',
-                'name' => 'Программирование',
+                'name' => 'Programming',
                 'slug' => 'programming',
-                'description' => 'Изучение языков программирования, алгоритмов и архитектуры ПО',
-                'icon' => 'code',
+                'description' => 'Learn programming languages, algorithms, and software development',
+                'icon' => 'bi-code-slash',
                 'color' => '#3B82F6',
+                'settings' => [
+                    'level_formula' => 'sqrt',
+                    'xp_per_lesson' => 100,
+                ],
                 'sort_order' => 1,
                 'is_active' => true,
-                'settings' => ['difficulty_levels' => ['beginner', 'intermediate', 'advanced']],
-            ],
-            [
-                'code' => 'web-development',
-                'name' => 'Веб-разработка',
-                'slug' => 'web-development',
-                'description' => 'Создание современных веб-приложений: фронтенд, бэкенд, полный стек',
-                'icon' => 'globe',
-                'color' => '#8B5CF6',
-                'sort_order' => 2,
-                'is_active' => true,
-                'settings' => ['technologies' => ['React', 'Vue', 'Laravel', 'Node.js']],
             ],
             [
                 'code' => 'design',
-                'name' => 'Дизайн',
+                'name' => 'Design',
                 'slug' => 'design',
-                'description' => 'UI/UX дизайн, графический дизайн, 3D моделирование и анимация',
-                'icon' => 'palette',
+                'description' => 'Master UI/UX design, graphic design, and visual creativity',
+                'icon' => 'bi-palette',
                 'color' => '#EC4899',
+                'settings' => [
+                    'level_formula' => 'sqrt',
+                    'xp_per_lesson' => 100,
+                ],
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'code' => 'music',
+                'name' => 'Music & Audio',
+                'slug' => 'music-audio',
+                'description' => 'Music production, sound design, and audio engineering',
+                'icon' => 'bi-music-note-beamed',
+                'color' => '#8B5CF6',
+                'settings' => [
+                    'level_formula' => 'sqrt',
+                    'xp_per_lesson' => 100,
+                ],
                 'sort_order' => 3,
                 'is_active' => true,
-                'settings' => ['tools' => ['Figma', 'Blender', 'After Effects']],
             ],
             [
-                'code' => 'game-dev',
-                'name' => 'Геймдев',
-                'slug' => 'game-dev',
-                'description' => 'Разработка игр: Unity, Unreal Engine, геймдизайн, игровая графика',
-                'icon' => 'gamepad',
+                'code' => 'gamedev',
+                'name' => 'Game Development',
+                'slug' => 'game-development',
+                'description' => 'Create games with Unity, Godot, and other engines',
+                'icon' => 'bi-controller',
                 'color' => '#F59E0B',
+                'settings' => [
+                    'level_formula' => 'sqrt',
+                    'xp_per_lesson' => 150,
+                ],
                 'sort_order' => 4,
                 'is_active' => true,
-                'settings' => ['engines' => ['Unity', 'Unreal Engine', 'Godot']],
             ],
             [
-                'code' => 'data-science',
-                'name' => 'Data Science & AI',
+                'code' => 'datascience',
+                'name' => 'Data Science',
                 'slug' => 'data-science',
-                'description' => 'Машинное обучение, анализ данных, нейросети, LLM',
-                'icon' => 'brain',
+                'description' => 'Data analysis, machine learning, and AI fundamentals',
+                'icon' => 'bi-graph-up',
                 'color' => '#10B981',
+                'settings' => [
+                    'level_formula' => 'sqrt',
+                    'xp_per_lesson' => 120,
+                ],
                 'sort_order' => 5,
                 'is_active' => true,
-                'settings' => ['frameworks' => ['PyTorch', 'TensorFlow', 'Hugging Face']],
-            ],
-            [
-                'code' => 'devops',
-                'name' => 'DevOps & Cloud',
-                'slug' => 'devops',
-                'description' => 'CI/CD, контейнеризация, облачная инфраструктура, Kubernetes',
-                'icon' => 'server',
-                'color' => '#6366F1',
-                'sort_order' => 6,
-                'is_active' => true,
-                'settings' => ['platforms' => ['AWS', 'GCP', 'Azure', 'DigitalOcean']],
             ],
         ];
 
@@ -85,6 +89,6 @@ class SectionSeeder extends Seeder
             );
         }
 
-        $this->command->info('Sections seeded successfully.');
+        $this->command->info('Sections seeded: ' . count($sections));
     }
 }

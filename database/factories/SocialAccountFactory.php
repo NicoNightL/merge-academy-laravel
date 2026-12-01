@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Enums\SocialProvider;
-use App\Models\Service\SocialAccount;
+use App\Models\Auth\SocialAccount;
+use App\Models\Auth\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SocialAccountFactory extends Factory
@@ -12,17 +12,20 @@ class SocialAccountFactory extends Factory
 
     public function definition(): array
     {
+        $providers = ['google', 'github', 'vk', 'yandex', 'telegram'];
+        $provider = fake()->randomElement($providers);
+        
         return [
             'user_id' => User::factory(),
-            'provider' => fake()->randomElement(SocialProvider::cases()),
-            'provider_user_id' => fake()->uuid(),
-            'email' => fake()->safeEmail(),
-            'name' => fake()->name(),
-            'avatar_url' => fake()->imageUrl(),
-            'access_token' => 'encrypted_token',
-            'refresh_token' => 'encrypted_refresh',
-            'token_expires_at' => now()->addDays(30),
-            'metadata' => [],
+            'provider' => $provider,
+            'provider_id' => fake()->unique()->numerify('##########'),
+            'provider_name' => fake()->name(),
+            'provider_email' => fake()->safeEmail(),
+            'avatar_url' => fake()->imageUrl(200, 200),
+            'access_token' => Str::random(64),
+            'refresh_token' => Str::random(64),
+            'expires_at' => fake()->dateTimeBetween('now', '+1 year'),
+            'raw_data' => ['provider' => $provider],
         ];
     }
 }

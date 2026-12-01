@@ -11,7 +11,8 @@ return new class extends Migration
         Schema::create('code_task_tests', function (Blueprint $table) {
             $table->id();
             $table->foreignId('code_task_id')->constrained()->cascadeOnDelete();
-            $table->string('name'); // test case name
+            $table->string('name')->nullable(); // test case name
+            $table->text('description')->nullable(); // description of what this test verifies
             $table->text('input')->nullable(); // stdin input
             $table->text('expected_output')->nullable(); // expected stdout
             $table->text('expected_error')->nullable(); // expected stderr

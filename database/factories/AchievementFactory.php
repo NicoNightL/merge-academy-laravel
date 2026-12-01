@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Enums\AchievementRarity;
 use App\Models\Gamification\Achievement;
+use App\Models\Catalog\Section;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AchievementFactory extends Factory
@@ -11,27 +13,21 @@ class AchievementFactory extends Factory
 
     public function definition(): array
     {
+        $rarity = fake()->randomElement(AchievementRarity::cases());
+        
         return [
-            'code' => fake()->unique()->slug(3),
-            'name' => fake()->words(3, true),
-            'description' => fake()->sentence(),
-            'icon' => fake()->randomElement(['trophy', 'medal', 'star', 'crown', 'badge', 'shield']),
-            'category' => fake()->randomElement(['learning', 'streak', 'social', 'completion', 'special']),
-            'condition' => [
-                'type' => fake()->randomElement(['lessons_completed', 'tracks_completed', 'streak_days', 'xp_earned', 'quiz_perfect_score']),
-                'threshold' => fake()->numberBetween(1, 100),
+            'code' => fake()->unique()->bothify('ACH_??_####'),
+            'name' => fake()->sentence(3),
+            'description' => fake()->paragraph(),
+            'icon' => 'bi-trophy',
+            'rarity' => $rarity,
+            'section_id' => fake()->boolean(50) ? Section::factory() : null,
+            'criteria' => [
+                'type' => 'lessons_completed',
+                'threshold' => fake()->numberBetween(1, 50),
             ],
-            'xp_reward' => fake()->numberBetween(100, 1000),
-            'is_secret' => false,
+            'xp_reward' => $rarity->xpBonus() + fake()->numberBetween(10, 100),
             'is_active' => true,
-            'sort_order' => fake()->numberBetween(1, 100),
         ];
-    }
-
-    public function secret(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_secret' => true,
-        ]);
     }
 }

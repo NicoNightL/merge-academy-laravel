@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Commerce\Payment;
 use App\Models\Commerce\PaymentEvent;
+use App\Models\Commerce\Payment;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PaymentEventFactory extends Factory
@@ -14,9 +14,8 @@ class PaymentEventFactory extends Factory
     {
         return [
             'payment_id' => Payment::factory(),
-            'event_type' => fake()->randomElement(['payment.succeeded', 'payment.canceled', 'payment.waiting_for_capture', 'refund.succeeded']),
-            'event_id' => 'evt_'.fake()->unique()->regexify('[a-z0-9]{24}'),
-            'payload' => [],
+            'event_type' => fake()->randomElement(['payment.succeeded', 'payment.failed', 'payment.refunded']),
+            'payload' => ['id' => Str::random(24)],
             'processed_at' => now(),
         ];
     }

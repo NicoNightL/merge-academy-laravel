@@ -12,8 +12,9 @@ class DatabaseSeeder extends Seeder
             SectionSeeder::class,
             RolePermissionSeeder::class,
             Judge0LanguageSeeder::class,
-            TrackSeeder::class,
+            DemoDataSeeder::class,
             AchievementSeeder::class,
+            PromoCodeSeeder::class,
         ]);
     }
 }

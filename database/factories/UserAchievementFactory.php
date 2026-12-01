@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Gamification\UserAchievement;
 use App\Models\Auth\User;
 use App\Models\Gamification\Achievement;
-use App\Models\Gamification\UserAchievement;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class UserAchievementFactory extends Factory
@@ -16,8 +16,16 @@ class UserAchievementFactory extends Factory
         return [
             'user_id' => User::factory(),
             'achievement_id' => Achievement::factory(),
-            'unlocked_at' => now()->subDays(fake()->numberBetween(0, 365)),
-            'notification_sent' => true,
+            'progress' => fake()->numberBetween(0, 100),
+            'unlocked_at' => fake()->boolean(30) ? now() : null,
         ];
+    }
+
+    public function unlocked(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'progress' => 100,
+            'unlocked_at' => now(),
+        ]);
     }
 }

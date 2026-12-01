@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Learning\CodeTaskTest;
+use App\Models\Learning\CodeTask;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CodeTaskTestFactory extends Factory
@@ -13,14 +14,13 @@ class CodeTaskTestFactory extends Factory
     {
         return [
             'code_task_id' => CodeTask::factory(),
-            'input' => fake()->optional()->sentence(),
+            'input' => fake()->words(3, true),
             'expected_output' => fake()->sentence(),
-            'description' => fake()->optional()->sentence(),
-            'sort_order' => fake()->numberBetween(1, 20),
-            'is_hidden' => fake()->boolean(50),
-            'points' => fake()->numberBetween(1, 10),
-            'time_limit_ms' => 2000,
-            'memory_limit_mb' => 256,
+            'description' => fake()->sentence(),
+            'is_hidden' => fake()->boolean(30),
+            'sort_order' => fake()->numberBetween(1, 10),
+            'time_limit' => 1.0,
+            'memory_limit' => 128,
         ];
     }
 
@@ -28,13 +28,6 @@ class CodeTaskTestFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_hidden' => true,
-        ]);
-    }
-
-    public function visible(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_hidden' => false,
         ]);
     }
 }

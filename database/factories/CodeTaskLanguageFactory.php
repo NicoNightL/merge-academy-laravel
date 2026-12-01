@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Catalog\Judge0Language;
-use App\Models\Learning\CodeTask;
 use App\Models\Learning\CodeTaskLanguage;
+use App\Models\Learning\CodeTask;
+use App\Models\Catalog\Judge0Language;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CodeTaskLanguageFactory extends Factory
@@ -16,8 +16,12 @@ class CodeTaskLanguageFactory extends Factory
         return [
             'code_task_id' => CodeTask::factory(),
             'language_id' => Judge0Language::factory(),
-            'starter_code' => 'def solve():\n    pass',
-            'solution_code' => 'def solve():\n    print("Hello World")',
+            'template' => 'def solve():
+    # Your code here
+    pass',
+            'boilerplate' => '',
+            'run_command' => 'python3 {file}',
+            'compile_command' => null,
         ];
     }
 }

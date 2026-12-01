@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Auth\User;
 use App\Models\Learning\Comment;
+use App\Models\Auth\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CommentFactory extends Factory
@@ -14,26 +14,11 @@ class CommentFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'commentable_type' => Lesson::class,
-            'commentable_id' => Lesson::factory(),
+            'commentable_type' => 'App\Models\Catalog\Lesson',
+            'commentable_id' => fake()->numberBetween(1, 100),
             'parent_id' => null,
             'content' => fake()->paragraph(),
-            'is_pinned' => false,
-            'is_edited' => false,
+            'is_approved' => true,
         ];
-    }
-
-    public function reply(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'parent_id' => Comment::factory(),
-        ]);
-    }
-
-    public function pinned(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_pinned' => true,
-        ]);
     }
 }

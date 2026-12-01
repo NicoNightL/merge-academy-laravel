@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Enums\TrackKind;
 use App\Models\Catalog\Track;
+use App\Models\Catalog\Section;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TrackFactory extends Factory
@@ -14,28 +15,32 @@ class TrackFactory extends Factory
     {
         return [
             'section_id' => Section::factory(),
-            'code' => fake()->unique()->slug(3),
-            'title' => fake()->sentence(3),
-            'description' => fake()->paragraphs(3, true),
-            'short_description' => fake()->sentence(),
             'kind' => fake()->randomElement(TrackKind::cases()),
-            'cover_image' => fake()->imageUrl(800, 450),
-            'estimated_hours' => fake()->numberBetween(5, 100),
-            'difficulty' => fake()->numberBetween(1, 5),
+            'title' => fake()->sentence(3),
+            'slug' => fake()->unique()->slug(4),
+            'description' => fake()->paragraphs(3, true),
+            'cover_image' => null,
+            'mechanics' => [
+                'version' => 1,
+                'type' => 'linear',
+            ],
+            'settings' => [
+                'xp_per_lesson' => 100,
+                'certificate_enabled' => true,
+            ],
+            'sort_order' => fake()->numberBetween(1, 50),
             'is_published' => true,
-            'is_free' => fake()->boolean(30),
-            'price_minor' => fake()->numberBetween(0, 500000),
+            'is_featured' => fake()->boolean(20),
+            'difficulty' => fake()->numberBetween(1, 5),
+            'estimated_hours' => fake()->randomFloat(1, 5, 50),
+            'price_minor' => fake()->boolean(30) ? fake()->numberBetween(5000, 50000) : 0,
             'currency' => 'RUB',
-            'sort_order' => fake()->numberBetween(1, 100),
-            'settings' => [],
-            'published_at' => now()->subDays(fake()->numberBetween(1, 365)),
         ];
     }
 
     public function free(): static
     {
         return $this->state(fn (array $attributes) => [
-            'is_free' => true,
             'price_minor' => 0,
         ]);
     }
@@ -43,16 +48,7 @@ class TrackFactory extends Factory
     public function paid(): static
     {
         return $this->state(fn (array $attributes) => [
-            'is_free' => false,
-            'price_minor' => fake()->numberBetween(100000, 500000),
-        ]);
-    }
-
-    public function draft(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_published' => false,
-            'published_at' => null,
+            'price_minor' => fake()->numberBetween(5000, 50000),
         ]);
     }
 }

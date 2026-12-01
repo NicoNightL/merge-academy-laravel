@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Learning\QuizOption;
+use App\Models\Learning\QuizQuestion;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class QuizOptionFactory extends Factory
@@ -14,9 +15,8 @@ class QuizOptionFactory extends Factory
         return [
             'question_id' => QuizQuestion::factory(),
             'text' => fake()->sentence(),
-            'is_correct' => false,
+            'is_correct' => fake()->boolean(25),
             'sort_order' => fake()->numberBetween(1, 5),
-            'feedback' => fake()->optional()->sentence(),
         ];
     }
 

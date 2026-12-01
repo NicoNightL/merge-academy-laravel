@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Catalog\Module;
+use App\Models\Catalog\Track;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ModuleFactory extends Factory
@@ -15,8 +16,10 @@ class ModuleFactory extends Factory
             'track_id' => Track::factory(),
             'title' => fake()->sentence(3),
             'description' => fake()->paragraph(),
-            'sort_order' => fake()->numberBetween(1, 50),
-            'unlock_rule' => null,
+            'sort_order' => fake()->numberBetween(1, 20),
+            'unlock_rule' => [
+                'type' => 'sequential',
+            ],
             'is_published' => true,
         ];
     }

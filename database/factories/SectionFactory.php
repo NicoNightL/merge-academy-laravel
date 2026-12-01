@@ -11,15 +11,19 @@ class SectionFactory extends Factory
 
     public function definition(): array
     {
+        $code = fake()->unique()->slug(2);
         return [
-            'code' => fake()->unique()->slug(2),
-            'name' => fake()->words(2, true),
+            'code' => $code,
+            'name' => ucfirst($code),
             'description' => fake()->paragraph(),
-            'icon' => fake()->randomElement(['code', 'design', 'video', 'music', '3d', 'game']),
-            'color' => fake()->hexColor(),
+            'icon' => 'bi-code-slash',
+            'color' => '#' . fake()->hexColor(),
+            'settings' => [
+                'level_formula' => 'sqrt',
+                'xp_per_lesson' => 50,
+            ],
             'sort_order' => fake()->numberBetween(1, 100),
             'is_active' => true,
-            'settings' => [],
         ];
     }
 }

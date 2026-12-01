@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -14,26 +15,23 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug');
             $table->text('description')->nullable();
-            $table->string('thumbnail')->nullable(); // MediaLibrary collection
-            $table->enum('level', ['beginner', 'intermediate', 'advanced'])->default('beginner');
-            // Must-Fix #3: tracks.kind CHECK constraint
+            $table->string('cover_image')->nullable(); // MediaLibrary collection
             $table->string('kind', 32)->default('standard'); // CHECK applied below
-            $table->integer('estimated_hours')->default(0);
-            $table->boolean('is_free')->default(true);
-            $table->unsignedBigInteger('price')->default(0); // in kopecks/cents
-            $table->string('currency', 3)->default('RUB');
-            $table->enum('status', ['draft', 'published', 'archived'])->default('draft');
-            $table->foreignId('instructor_id')->nullable()->constrained('users')->nullOnDelete();
-            // Should-Fix #9: mechanics JSONB with version check
-            $table->jsonb('mechanics')->nullable(); // { "version": 1, "unlock_rule": "sequential|xp|manual", ... }
+            $table->jsonb('mechanics')->nullable(); // { "version": 1, "type": "linear", ... }
             $table->jsonb('settings')->nullable(); // track-specific settings
+            $table->integer('sort_order')->default(0);
+            $table->boolean('is_published')->default(false);
+            $table->boolean('is_featured')->default(false);
+            $table->integer('difficulty')->default(1); // 1-5
+            $table->float('estimated_hours')->default(0);
+            $table->unsignedBigInteger('price_minor')->default(0); // in kopecks/cents
+            $table->string('currency', 3)->default('RUB');
             $table->timestampTz('published_at')->nullable();
             $table->timestampsTz();
 
             $table->unique(['section_id', 'slug']);
-            $table->index(['section_id', 'status', 'is_free']);
-            $table->index(['instructor_id', 'status']);
-            $table->index(['status', 'published_at']);
+            $table->index(['section_id', 'is_published', 'sort_order']);
+            $table->index(['is_published', 'is_featured', 'published_at']);
         });
 
         // Must-Fix #3: CHECK constraint for tracks.kind

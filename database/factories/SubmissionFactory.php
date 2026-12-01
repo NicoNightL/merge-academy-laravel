@@ -4,6 +4,9 @@ namespace Database\Factories;
 
 use App\Enums\SubmissionStatus;
 use App\Models\Learning\Submission;
+use App\Models\Auth\User;
+use App\Models\Learning\CodeTask;
+use App\Models\Catalog\Judge0Language;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SubmissionFactory extends Factory
@@ -12,52 +15,32 @@ class SubmissionFactory extends Factory
 
     public function definition(): array
     {
+        $status = fake()->randomElement(SubmissionStatus::cases());
+        
         return [
             'user_id' => User::factory(),
             'code_task_id' => CodeTask::factory(),
             'language_id' => Judge0Language::factory(),
-            'code' => 'print("Hello World")',
-            'status' => fake()->randomElement(SubmissionStatus::cases()),
-            'stdout' => null,
-            'stderr' => null,
-            'compile_output' => null,
-            'time_ms' => fake()->optional()->numberBetween(50, 2000),
-            'memory_kb' => fake()->optional()->numberBetween(5000, 50000),
-            'exit_code' => null,
-            'test_results' => null,
-            'score' => fake()->optional()->numberBetween(0, 100),
-            'submission_number' => 1,
-            'metadata' => [],
+            'status' => $status,
+            'payload' => ['code' => 'print("Hello")', 'input' => ''],
+            'result' => $status === SubmissionStatus::COMPLETED ? ['output' => 'Hello
+', 'passed' => true] : null,
+            'submitted_at' => now(),
+            'started_at' => $status !== SubmissionStatus::PENDING ? now() : null,
+            'finished_at' => $status->isFinal() ? now() : null,
+            'time_used' => fake()->randomFloat(3, 0.01, 2.0),
+            'memory_used' => fake()->numberBetween(1024, 50000),
+            'error_message' => null,
         ];
     }
 
     public function completed(): static
     {
         return $this->state(fn (array $attributes) => [
-            'status' => SubmissionStatus::Completed,
-            'stdout' => 'Hello World',
-            'exit_code' => 0,
-            'score' => 100,
-        ]);
-    }
-
-    public function failed(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => SubmissionStatus::Failed,
-            'stderr' => 'Runtime error',
-            'exit_code' => 1,
-            'score' => 0,
-        ]);
-    }
-
-    public function compilationError(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => SubmissionStatus::CompilationError,
-            'compile_output' => 'Syntax error on line 1',
-            'exit_code' => -1,
-            'score' => 0,
+            'status' => SubmissionStatus::COMPLETED,
+            'result' => ['output' => 'Success
+', 'passed' => true],
+            'finished_at' => now(),
         ]);
     }
 }

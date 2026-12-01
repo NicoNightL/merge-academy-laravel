@@ -9,31 +9,30 @@ class Judge0LanguageFactory extends Factory
 {
     protected $model = Judge0Language::class;
 
-    protected $languages = [
-        ['judge0_id' => 71, 'name' => 'Python', 'alias' => 'python', 'version' => '3.10.0', 'file_extension' => 'py'],
-        ['judge0_id' => 72, 'name' => 'JavaScript', 'alias' => 'javascript', 'version' => '18.15.0', 'file_extension' => 'js'],
-        ['judge0_id' => 73, 'name' => 'TypeScript', 'alias' => 'typescript', 'version' => '5.0.3', 'file_extension' => 'ts'],
-        ['judge0_id' => 74, 'name' => 'Java', 'alias' => 'java', 'version' => '17.0.1', 'file_extension' => 'java'],
-        ['judge0_id' => 75, 'name' => 'C++', 'alias' => 'cpp', 'version' => '11.2.0', 'file_extension' => 'cpp'],
-        ['judge0_id' => 76, 'name' => 'C#', 'alias' => 'csharp', 'version' => '6.0.0', 'file_extension' => 'cs'],
-        ['judge0_id' => 77, 'name' => 'Go', 'alias' => 'go', 'version' => '1.19', 'file_extension' => 'go'],
-        ['judge0_id' => 78, 'name' => 'Rust', 'alias' => 'rust', 'version' => '1.64', 'file_extension' => 'rs'],
-    ];
-
     public function definition(): array
     {
-        $lang = fake()->randomElement($this->languages);
-
+        $languages = [
+            ['judge0_id' => 71, 'name' => 'Python', 'slug' => 'python', 'version' => '3.10.0', 'file_extension' => 'py'],
+            ['judge0_id' => 63, 'name' => 'JavaScript', 'slug' => 'javascript', 'version' => '18.15.0', 'file_extension' => 'js'],
+            ['judge0_id' => 62, 'name' => 'Java', 'slug' => 'java', 'version' => '17.0.1', 'file_extension' => 'java'],
+            ['judge0_id' => 54, 'name' => 'C++', 'slug' => 'cpp', 'version' => '11.2.0', 'file_extension' => 'cpp'],
+            ['judge0_id' => 50, 'name' => 'C', 'slug' => 'c', 'version' => '11.2.0', 'file_extension' => 'c'],
+            ['judge0_id' => 60, 'name' => 'Go', 'slug' => 'go', 'version' => '1.19', 'file_extension' => 'go'],
+            ['judge0_id' => 72, 'name' => 'Rust', 'slug' => 'rust', 'version' => '1.64.0', 'file_extension' => 'rs'],
+        ];
+        
+        $lang = fake()->randomElement($languages);
+        
         return [
             'judge0_id' => $lang['judge0_id'],
             'name' => $lang['name'],
-            'alias' => $lang['alias'],
+            'slug' => $lang['slug'],
             'version' => $lang['version'],
             'file_extension' => $lang['file_extension'],
             'is_active' => true,
-            'compile_command' => '',
-            'run_command' => '',
-            'display_order' => fake()->numberBetween(1, 50),
+            'compile_options' => [],
+            'run_options' => [],
+            'sort_order' => fake()->numberBetween(1, 50),
         ];
     }
 }

@@ -4,6 +4,8 @@ namespace Database\Factories;
 
 use App\Enums\LessonProgressStatus;
 use App\Models\Learning\LessonProgress;
+use App\Models\Learning\Enrollment;
+use App\Models\Catalog\Lesson;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class LessonProgressFactory extends Factory
@@ -12,42 +14,26 @@ class LessonProgressFactory extends Factory
 
     public function definition(): array
     {
+        $status = fake()->randomElement(LessonProgressStatus::cases());
+        
         return [
             'enrollment_id' => Enrollment::factory(),
             'lesson_id' => Lesson::factory(),
-            'status' => fake()->randomElement(LessonProgressStatus::cases()),
-            'started_at' => now()->subDays(fake()->numberBetween(0, 30)),
-            'completed_at' => fake()->boolean(60) ? now()->subDays(fake()->numberBetween(0, 10)) : null,
-            'watch_time_seconds' => fake()->numberBetween(0, 3600),
-            'quiz_score' => fake()->optional()->numberBetween(0, 100),
-            'code_task_attempts' => 0,
-            'last_code_submission_id' => null,
-            'metadata' => [],
+            'status' => $status,
+            'started_at' => $status !== LessonProgressStatus::NOT_STARTED ? fake()->dateTimeBetween('-1 month', 'now') : null,
+            'completed_at' => $status === LessonProgressStatus::COMPLETED ? now() : null,
+            'score' => in_array($status, [LessonProgressStatus::COMPLETED, LessonProgressStatus::FAILED]) ? fake()->numberBetween(0, 100) : null,
+            'time_spent' => fake()->numberBetween(0, 7200),
+            'meta' => [],
         ];
     }
 
     public function completed(): static
     {
         return $this->state(fn (array $attributes) => [
-            'status' => LessonProgressStatus::Completed,
+            'status' => LessonProgressStatus::COMPLETED,
             'completed_at' => now(),
-        ]);
-    }
-
-    public function inProgress(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => LessonProgressStatus::InProgress,
-            'completed_at' => null,
-        ]);
-    }
-
-    public function notStarted(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => LessonProgressStatus::NotStarted,
-            'started_at' => null,
-            'completed_at' => null,
+            'score' => fake()->numberBetween(60, 100),
         ]);
     }
 }

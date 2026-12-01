@@ -2,8 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Auth\User;
 use App\Models\Learning\SubmissionReview;
+use App\Models\Learning\Submission;
+use App\Models\Auth\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SubmissionReviewFactory extends Factory
@@ -17,8 +18,7 @@ class SubmissionReviewFactory extends Factory
             'reviewer_id' => User::factory(),
             'score' => fake()->numberBetween(0, 100),
             'feedback' => fake()->paragraph(),
-            'rubric_scores' => [],
-            'status' => fake()->randomElement(['pending', 'approved', 'rejected', 'needs_revision']),
+            'status' => 'approved',
             'reviewed_at' => now(),
         ];
     }

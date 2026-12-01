@@ -2,217 +2,201 @@
 
 namespace Database\Seeders;
 
-use App\Models\Auth\Permission;
-use App\Models\Auth\Role;
-use App\Models\Auth\User;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\PermissionRegistrar;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use App\Models\Auth\User;
 
 class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
-        app()[PermissionRegistrar::class]->forgetCachedPermissions();
+        // Reset cached roles and permissions
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
+        // Define permissions
         $permissions = [
-            // User management
-            'users.view',
-            'users.create',
-            'users.edit',
-            'users.delete',
-            'users.impersonate',
-
-            // Section management
-            'sections.view',
-            'sections.create',
-            'sections.edit',
-            'sections.delete',
-            'sections.reorder',
-
-            // Track management
-            'tracks.view',
-            'tracks.create',
-            'tracks.edit',
-            'tracks.delete',
-            'tracks.publish',
-            'tracks.reorder',
-
-            // Module management
-            'modules.view',
-            'modules.create',
-            'modules.edit',
-            'modules.delete',
-            'modules.reorder',
-
-            // Lesson management
-            'lessons.view',
-            'lessons.create',
-            'lessons.edit',
-            'lessons.delete',
-            'lessons.reorder',
-
-            // Quiz management
-            'quiz-questions.view',
-            'quiz-questions.create',
-            'quiz-questions.edit',
-            'quiz-questions.delete',
-
-            // Code task management
-            'code-tasks.view',
-            'code-tasks.create',
-            'code-tasks.edit',
-            'code-tasks.delete',
-            'code-tasks.run',
-
-            // Enrollment management
-            'enrollments.view',
-            'enrollments.create',
-            'enrollments.edit',
-            'enrollments.cancel',
-            'enrollments.progress',
-
-            // Submission management
-            'submissions.view',
-            'submissions.run',
-            'submissions.create',
-            'submissions.review',
-            'submissions.grade',
-
-            // Order management
-            'orders.view',
-            'orders.create',
-            'orders.edit',
-            'orders.refund',
-            'orders.cancel',
-
-            // Payment management
-            'payments.view',
-            'payments.process',
-            'payments.refund',
-
-            // Promo code management
-            'promo-codes.view',
-            'promo-codes.create',
-            'promo-codes.edit',
-            'promo-codes.delete',
-
-            // Certificate management
-            'certificates.view',
-            'certificates.create',
-            'certificates.revoke',
-            'certificates.verify',
-
-            // Achievement management
-            'achievements.view',
-            'achievements.create',
-            'achievements.edit',
-            'achievements.delete',
-
-            // Settings
-            'settings.view',
-            'settings.edit',
-
-            // Reports
-            'reports.view',
-            'reports.export',
-
-            // Judge0
-            'judge0.languages.view',
-            'judge0.languages.manage',
+            'view sections', 'create sections', 'edit sections', 'delete sections',
+            'view tracks', 'create tracks', 'edit tracks', 'delete tracks', 'publish tracks', 'feature tracks',
+            'view modules', 'create modules', 'edit modules', 'delete modules',
+            'view lessons', 'create lessons', 'edit lessons', 'delete lessons', 'publish lessons',
+            'view quiz questions', 'create quiz questions', 'edit quiz questions', 'delete quiz questions',
+            'view code tasks', 'create code tasks', 'edit code tasks', 'delete code tasks',
+            'view enrollments', 'manage enrollments', 'enroll students',
+            'view submissions', 'review submissions', 'grade submissions',
+            'view orders', 'manage orders', 'refund orders',
+            'view payments', 'manage payments', 'process refunds',
+            'view promo codes', 'create promo codes', 'edit promo codes', 'delete promo codes',
+            'view certificates', 'issue certificates', 'revoke certificates',
+            'view achievements', 'create achievements', 'edit achievements', 'delete achievements', 'grant achievements',
+            'view users', 'edit users', 'delete users', 'manage roles',
+            'view analytics', 'export data',
+            'view settings', 'edit settings',
         ];
 
-        foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
+        // Insert permissions directly
+        $now = now();
+        $permissionData = [];
+        foreach ($permissions as $perm) {
+            $permissionData[] = [
+                'name' => $perm,
+                'guard_name' => 'web',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
         }
+        DB::table('permissions')->upsert($permissionData, ['name', 'guard_name'], ['updated_at']);
 
-        $superAdmin = Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
-        $superAdmin->givePermissionTo(Permission::all());
+        // Insert roles directly
+        $roles = [
+            ['name' => 'super-admin', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'admin', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'instructor', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'moderator', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'student', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
+        ];
+        DB::table('roles')->upsert($roles, ['name', 'guard_name'], ['updated_at']);
 
-        $admin = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
-        $admin->givePermissionTo([
-            'users.view', 'users.create', 'users.edit',
-            'sections.view', 'sections.create', 'sections.edit', 'sections.reorder',
-            'tracks.view', 'tracks.create', 'tracks.edit', 'tracks.publish', 'tracks.reorder',
-            'modules.view', 'modules.create', 'modules.edit', 'modules.reorder',
-            'lessons.view', 'lessons.create', 'lessons.edit', 'lessons.reorder',
-            'quiz-questions.view', 'quiz-questions.create', 'quiz-questions.edit',
-            'code-tasks.view', 'code-tasks.create', 'code-tasks.edit', 'code-tasks.run',
-            'enrollments.view', 'enrollments.edit', 'enrollments.progress',
-            'submissions.view', 'submissions.run', 'submissions.review', 'submissions.grade',
-            'orders.view', 'orders.refund',
-            'payments.view',
-            'promo-codes.view', 'promo-codes.create', 'promo-codes.edit',
-            'certificates.view', 'certificates.create', 'certificates.verify',
-            'achievements.view', 'achievements.create', 'achievements.edit',
-            'settings.view', 'settings.edit',
-            'reports.view', 'reports.export',
-        ]);
+        // Get permission IDs for web guard
+        $permissionIds = DB::table('permissions')->where('guard_name', 'web')->pluck('id', 'name');
 
-        $mentor = Role::firstOrCreate(['name' => 'mentor', 'guard_name' => 'web']);
-        $mentor->givePermissionTo([
-            'tracks.view',
-            'modules.view',
-            'lessons.view',
-            'quiz-questions.view',
-            'code-tasks.view', 'code-tasks.run',
-            'enrollments.view', 'enrollments.progress',
-            'submissions.view', 'submissions.review', 'submissions.grade',
-            'certificates.verify',
-        ]);
+        // Get role IDs
+        $roleIds = DB::table('roles')->where('guard_name', 'web')->pluck('id', 'name');
 
-        $student = Role::firstOrCreate(['name' => 'student', 'guard_name' => 'web']);
-        $student->givePermissionTo([
-            'tracks.view',
-            'modules.view',
-            'lessons.view',
-            'quiz-questions.view',
-            'code-tasks.view', 'code-tasks.run',
-            'enrollments.create', 'enrollments.view', 'enrollments.progress',
-            'submissions.create', 'submissions.view',
-            'certificates.view',
-        ]);
+        // Assign all permissions to super-admin
+        $superAdminPerms = [];
+        foreach ($permissionIds as $name => $id) {
+            $superAdminPerms[] = [
+                'permission_id' => $id,
+                'role_id' => $roleIds['super-admin'],
+            ];
+        }
+        DB::table('role_has_permissions')->upsert($superAdminPerms, ['permission_id', 'role_id']);
+
+        // Assign admin permissions
+        $adminPerms = [
+            'view sections', 'create sections', 'edit sections',
+            'view tracks', 'create tracks', 'edit tracks', 'publish tracks', 'feature tracks',
+            'view modules', 'create modules', 'edit modules',
+            'view lessons', 'create lessons', 'edit lessons', 'publish lessons',
+            'view quiz questions', 'create quiz questions', 'edit quiz questions',
+            'view code tasks', 'create code tasks', 'edit code tasks',
+            'view enrollments', 'manage enrollments', 'enroll students',
+            'view submissions', 'review submissions', 'grade submissions',
+            'view orders', 'manage orders', 'refund orders',
+            'view payments', 'manage payments', 'process refunds',
+            'view promo codes', 'create promo codes', 'edit promo codes',
+            'view certificates', 'issue certificates', 'revoke certificates',
+            'view achievements', 'create achievements', 'edit achievements', 'grant achievements',
+            'view users', 'edit users', 'manage roles',
+            'view analytics', 'export data',
+            'view settings', 'edit settings',
+        ];
+        $adminPermData = [];
+        foreach ($adminPerms as $perm) {
+            if (isset($permissionIds[$perm])) {
+                $adminPermData[] = [
+                    'permission_id' => $permissionIds[$perm],
+                    'role_id' => $roleIds['admin'],
+                ];
+            }
+        }
+        DB::table('role_has_permissions')->upsert($adminPermData, ['permission_id', 'role_id']);
+
+        // Assign instructor permissions
+        $instructorPerms = [
+            'view sections',
+            'view tracks', 'create tracks', 'edit tracks',
+            'view modules', 'create modules', 'edit modules',
+            'view lessons', 'create lessons', 'edit lessons', 'publish lessons',
+            'view quiz questions', 'create quiz questions', 'edit quiz questions',
+            'view code tasks', 'create code tasks', 'edit code tasks',
+            'view enrollments', 'enroll students',
+            'view submissions', 'review submissions', 'grade submissions',
+            'view certificates', 'issue certificates',
+            'view achievements', 'grant achievements',
+            'view users',
+            'view analytics',
+        ];
+        $instructorPermData = [];
+        foreach ($instructorPerms as $perm) {
+            if (isset($permissionIds[$perm])) {
+                $instructorPermData[] = [
+                    'permission_id' => $permissionIds[$perm],
+                    'role_id' => $roleIds['instructor'],
+                ];
+            }
+        }
+        DB::table('role_has_permissions')->upsert($instructorPermData, ['permission_id', 'role_id']);
+
+        // Assign moderator permissions
+        $moderatorPerms = [
+            'view sections',
+            'view tracks',
+            'view modules',
+            'view lessons',
+            'view quiz questions',
+            'view code tasks',
+            'view enrollments',
+            'view submissions', 'review submissions', 'grade submissions',
+            'view orders',
+            'view payments',
+            'view certificates',
+            'view achievements',
+            'view users',
+            'view analytics',
+        ];
+        $moderatorPermData = [];
+        foreach ($moderatorPerms as $perm) {
+            if (isset($permissionIds[$perm])) {
+                $moderatorPermData[] = [
+                    'permission_id' => $permissionIds[$perm],
+                    'role_id' => $roleIds['moderator'],
+                ];
+            }
+        }
+        DB::table('role_has_permissions')->upsert($moderatorPermData, ['permission_id', 'role_id']);
 
         // Create demo users
-        $superAdminUser = User::firstOrCreate(
-            ['email' => 'superadmin@merge.academy'],
-            [
-                'name' => 'Super Admin',
-                'password' => bcrypt('password'),
-                'email_verified_at' => now(),
-            ]
-        );
-        $superAdminUser->assignRole('super-admin');
+        $users = [
+            ['email' => 'superadmin@merge.academy', 'name' => 'Super Admin', 'role' => 'super-admin'],
+            ['email' => 'admin@merge.academy', 'name' => 'Admin User', 'role' => 'admin'],
+            ['email' => 'instructor@merge.academy', 'name' => 'Instructor User', 'role' => 'instructor'],
+            ['email' => 'moderator@merge.academy', 'name' => 'Moderator User', 'role' => 'moderator'],
+            ['email' => 'student@merge.academy', 'name' => 'Student User', 'role' => 'student'],
+        ];
 
-        $adminUser = User::firstOrCreate(
-            ['email' => 'admin@merge.academy'],
-            [
-                'name' => 'Admin User',
-                'password' => bcrypt('password'),
-                'email_verified_at' => now(),
-            ]
-        );
-        $adminUser->assignRole('admin');
+        foreach ($users as $userData) {
+            $user = User::firstOrCreate(
+                ['email' => $userData['email']],
+                [
+                    'name' => $userData['name'],
+                    'password' => Hash::make('password'),
+                    'email_verified_at' => now(),
+                ]
+            );
+            
+            // Assign role directly via DB to avoid guard issues
+            $roleId = DB::table('roles')
+                ->where('name', $userData['role'])
+                ->where('guard_name', 'web')
+                ->value('id');
+            
+            if ($roleId) {
+                DB::table('model_has_roles')->upsert([
+                    'role_id' => $roleId,
+                    'model_id' => $user->id,
+                    'model_type' => get_class($user),
+                ], ['role_id', 'model_id', 'model_type']);
+            }
+        }
 
-        $mentorUser = User::firstOrCreate(
-            ['email' => 'mentor@merge.academy'],
-            [
-                'name' => 'Mentor User',
-                'password' => bcrypt('password'),
-                'email_verified_at' => now(),
-            ]
-        );
-        $mentorUser->assignRole('mentor');
-
-        $studentUser = User::firstOrCreate(
-            ['email' => 'student@merge.academy'],
-            [
-                'name' => 'Student User',
-                'password' => bcrypt('password'),
-                'email_verified_at' => now(),
-            ]
-        );
-        $studentUser->assignRole('student');
-
-        $this->command->info('Roles, permissions, and demo users seeded successfully.');
+        $this->command->info('Roles and permissions seeded');
+        $this->command->info('Demo users created:');
+        $this->command->info('  superadmin@merge.academy / password (super-admin)');
+        $this->command->info('  admin@merge.academy / password (admin)');
+        $this->command->info('  instructor@merge.academy / password (instructor)');
+        $this->command->info('  moderator@merge.academy / password (moderator)');
+        $this->command->info('  student@merge.academy / password (student)');
     }
 }
