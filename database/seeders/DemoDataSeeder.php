@@ -54,6 +54,7 @@ class DemoDataSeeder extends Seeder
                 'sort_order' => 1,
                 'is_published' => true,
                 'is_featured' => true,
+                'published_at' => now(),
                 'difficulty' => 1,
                 'estimated_hours' => 20,
                 'price_minor' => 0,
@@ -319,6 +320,7 @@ class DemoDataSeeder extends Seeder
                 'sort_order' => 1,
                 'is_published' => true,
                 'is_featured' => true,
+                'published_at' => now(),
                 'difficulty' => 2,
                 'estimated_hours' => 30,
                 'price_minor' => 499000, // 4990 RUB

@@ -167,12 +167,13 @@ class RolePermissionSeeder extends Seeder
         ];
 
         foreach ($users as $userData) {
-            $user = User::firstOrCreate(
+            $user = User::updateOrCreate(
                 ['email' => $userData['email']],
                 [
                     'name' => $userData['name'],
                     'password' => Hash::make('password'),
                     'email_verified_at' => now(),
+                    'is_active' => true,
                 ]
             );
             
