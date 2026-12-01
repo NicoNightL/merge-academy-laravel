@@ -7,7 +7,6 @@ use App\Models\Auth\User;
 use App\Models\Commerce\PromoCode;
 use App\Models\Gamification\Achievement;
 use App\Models\Learning\Enrollment;
-use App\Models\Learning\Module;
 use App\Models\Service\Certificate;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -88,6 +87,11 @@ class Track extends Model
             ->withTimestamps();
     }
 
+    public function instructor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'instructor_id');
+    }
+
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
@@ -114,7 +118,7 @@ class Track extends Model
     // Scopes
     public function scopePublished($query)
     {
-        return $query->where('is_published', true)->whereNotNull('published_at');
+        return $query->where('is_published', true);
     }
 
     public function scopeFree($query)

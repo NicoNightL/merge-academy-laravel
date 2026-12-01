@@ -8,10 +8,13 @@ use App\Http\Requests\UpdateSectionRequest;
 use App\Http\Resources\SectionCollection;
 use App\Http\Resources\SectionResource;
 use App\Models\Catalog\Section;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class SectionController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = Section::query()->with('tracks');

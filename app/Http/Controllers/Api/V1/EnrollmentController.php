@@ -9,10 +9,13 @@ use App\Http\Resources\EnrollmentCollection;
 use App\Http\Resources\EnrollmentResource;
 use App\Models\Catalog\Track;
 use App\Models\Learning\Enrollment;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = Enrollment::where('user_id', $request->user()->id)

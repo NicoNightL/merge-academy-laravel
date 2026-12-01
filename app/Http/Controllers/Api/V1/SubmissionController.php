@@ -8,10 +8,13 @@ use App\Http\Resources\SubmissionCollection;
 use App\Http\Resources\SubmissionResource;
 use App\Models\Learning\CodeTask;
 use App\Models\Learning\Submission;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class SubmissionController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = Submission::where('user_id', $request->user()->id)

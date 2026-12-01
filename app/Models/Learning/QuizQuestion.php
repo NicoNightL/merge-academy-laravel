@@ -27,7 +27,7 @@ class QuizQuestion extends Model
         'sort_order' => 'integer',
         'question' => 'string',
         'explanation' => 'string',
-        'type' => 'string', // single_choice, multiple_choice, true_false, ordering, matching
+        'type' => 'string',
         'sort_order' => 'integer',
         'points' => 'integer',
         'settings' => 'array',
@@ -43,12 +43,12 @@ class QuizQuestion extends Model
 
     public function options(): HasMany
     {
-        return $this->hasMany(QuizOption::class)->orderBy('sort_order');
+        return $this->hasMany(QuizOption::class, 'question_id')->orderBy('sort_order');
     }
 
     public function correctOptions(): HasMany
     {
-        return $this->hasMany(QuizOption::class)->where('is_correct', true);
+        return $this->hasMany(QuizOption::class, 'question_id')->where('is_correct', true);
     }
 
     // Scopes

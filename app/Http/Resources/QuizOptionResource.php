@@ -10,8 +10,8 @@ class QuizOptionResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'quiz_question_id' => $this->quiz_question_id,
-            'option_text' => $this->option_text,
+            'question_id' => $this->question_id,
+            'text' => $this->text,
             'is_correct' => $this->is_correct,
             'sort_order' => $this->sort_order,
             'feedback' => $this->feedback,

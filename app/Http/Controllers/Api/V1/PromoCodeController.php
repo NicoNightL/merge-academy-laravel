@@ -7,10 +7,13 @@ use App\Http\Requests\StorePromoCodeRequest;
 use App\Http\Requests\UpdatePromoCodeRequest;
 use App\Http\Resources\PromoCodeResource;
 use App\Models\Commerce\PromoCode;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class PromoCodeController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = PromoCode::query();

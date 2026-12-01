@@ -8,10 +8,14 @@ use App\Http\Requests\UpdateModuleRequest;
 use App\Http\Resources\ModuleCollection;
 use App\Http\Resources\ModuleResource;
 use App\Models\Catalog\Module;
+use App\Models\Catalog\Track;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class ModuleController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request, $trackId)
     {
         $track = Track::findOrFail($trackId);

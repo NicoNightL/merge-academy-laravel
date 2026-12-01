@@ -7,10 +7,13 @@ use App\Http\Requests\StoreQuizQuestionRequest;
 use App\Http\Requests\UpdateQuizQuestionRequest;
 use App\Http\Resources\QuizQuestionResource;
 use App\Models\Learning\QuizQuestion;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class QuizQuestionController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = QuizQuestion::query()->with('options');

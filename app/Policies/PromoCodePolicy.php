@@ -7,28 +7,28 @@ use App\Models\Commerce\PromoCode;
 
 class PromoCodePolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
-        return $user->can('promo-codes.view');
+        return $user !== null && $user->can('view promo codes');
     }
 
-    public function view(User $user, PromoCode $promoCode): bool
+    public function view(?User $user, PromoCode $promoCode): bool
     {
-        return $user->can('promo-codes.view');
+        return $user !== null && $user->can('view promo codes');
     }
 
-    public function create(User $user): bool
+    public function create(?User $user): bool
     {
-        return $user->can('promo-codes.create');
+        return $user !== null && $user->can('create promo codes');
     }
 
-    public function update(User $user, PromoCode $promoCode): bool
+    public function update(?User $user, PromoCode $promoCode): bool
     {
-        return $user->can('promo-codes.edit');
+        return $user !== null && $user->can('edit promo codes');
     }
 
-    public function delete(User $user, PromoCode $promoCode): bool
+    public function delete(?User $user, PromoCode $promoCode): bool
     {
-        return $user->can('promo-codes.delete');
+        return $user !== null && $user->can('delete promo codes');
     }
 }

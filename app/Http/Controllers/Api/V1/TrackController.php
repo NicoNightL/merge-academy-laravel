@@ -8,15 +8,18 @@ use App\Http\Requests\UpdateTrackRequest;
 use App\Http\Resources\TrackCollection;
 use App\Http\Resources\TrackResource;
 use App\Models\Catalog\Track;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class TrackController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = Track::query()
             ->with(['section', 'modules.lessons'])
-            ->where('status', 'published');
+            ->published();
 
         if ($request->has('section_id')) {
             $query->where('section_id', $request->section_id);
@@ -51,6 +54,8 @@ class TrackController extends Controller
 
     public function update(UpdateTrackRequest $request, Track $track)
     {
+        $this->authorize('update', $track);
+
         $track->update($request->validated());
 
         return new TrackResource($track->load(['section', 'modules.lessons']));
@@ -58,6 +63,8 @@ class TrackController extends Controller
 
     public function destroy(Track $track)
     {
+        $this->authorize('delete', $track);
+
         $track->delete();
 
         return response()->noContent();
@@ -68,7 +75,7 @@ class TrackController extends Controller
         $this->authorize('publish', $track);
 
         $track->update([
-            'status' => 'published',
+            'is_published' => true,
             'published_at' => now(),
         ]);
 

@@ -16,13 +16,13 @@ class XpEvent extends Model
         'section_id',
         'source_type',
         'source_id',
-        'amount',
+        'xp_amount',
         'dedupe_key',
         'meta',
     ];
 
     protected $casts = [
-        'amount' => 'integer',
+        'xp_amount' => 'integer',
         'meta' => 'array',
     ];
 

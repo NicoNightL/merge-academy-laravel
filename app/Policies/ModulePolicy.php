@@ -7,15 +7,18 @@ use App\Models\Catalog\Module;
 
 class ModulePolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
         return true;
     }
 
-    public function view(User $user, Module $module): bool
+    public function view(?User $user, Module $module): bool
     {
         if (! $module->is_published) {
-            return $user->can('modules.view');
+            return $user !== null && $user->can('modules.view');
+        }
+        if ($user === null) {
+            return true;
         }
         $enrollment = $user->enrollments()
             ->where('track_id', $module->track_id)
@@ -25,23 +28,23 @@ class ModulePolicy
         return $enrollment !== null || $user->can('modules.view');
     }
 
-    public function create(User $user): bool
+    public function create(?User $user): bool
     {
-        return $user->can('modules.create');
+        return $user !== null && $user->can('modules.create');
     }
 
-    public function update(User $user, Module $module): bool
+    public function update(?User $user, Module $module): bool
     {
-        return $user->can('modules.edit');
+        return $user !== null && $user->can('modules.edit');
     }
 
-    public function delete(User $user, Module $module): bool
+    public function delete(?User $user, Module $module): bool
     {
-        return $user->can('modules.delete');
+        return $user !== null && $user->can('modules.delete');
     }
 
-    public function reorder(User $user): bool
+    public function reorder(?User $user): bool
     {
-        return $user->can('modules.reorder');
+        return $user !== null && $user->can('modules.reorder');
     }
 }

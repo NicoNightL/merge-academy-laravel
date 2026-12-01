@@ -7,11 +7,16 @@ use App\Http\Requests\StoreCodeTaskRequest;
 use App\Http\Requests\UpdateCodeTaskRequest;
 use App\Http\Resources\CodeTaskCollection;
 use App\Http\Resources\CodeTaskResource;
+use App\Http\Resources\SubmissionResource;
 use App\Models\Learning\CodeTask;
+use App\Services\Judge0Service;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class CodeTaskController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = CodeTask::query()->with(['lesson', 'languages.judge0Language']);
@@ -66,11 +71,27 @@ class CodeTaskController extends Controller
             'language_id' => 'required|exists:judge0_languages,id',
         ]);
 
-        // This would call the Judge0 service to run the code
-        // For now, return a placeholder response
-        return response()->json([
-            'message' => 'Code execution queued',
-            'submission_id' => null, // Would be created by Judge0Service
+        $submission = Submission::create([
+            'user_id' => auth()->id(),
+            'code_task_id' => $codeTask->id,
+            'code' => $validated['code'],
+            'language_id' => $validated['language_id'],
+            'status' => 'pending',
         ]);
+
+        try {
+            $judge0Service = app(Judge0Service::class);
+            $judge0Service->runSubmission($submission);
+
+            return response()->json([
+                'message' => 'Code execution completed',
+                'submission' => new SubmissionResource($submission->load('testResults')),
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Code execution failed',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
     }
 }

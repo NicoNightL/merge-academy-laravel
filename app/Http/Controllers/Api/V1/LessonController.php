@@ -7,11 +7,15 @@ use App\Http\Requests\StoreLessonRequest;
 use App\Http\Requests\UpdateLessonRequest;
 use App\Http\Resources\LessonCollection;
 use App\Http\Resources\LessonResource;
-use App\Models\Learning\Lesson;
+use App\Models\Catalog\Lesson;
+use App\Models\Catalog\Module;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class LessonController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request, $moduleId)
     {
         $module = Module::findOrFail($moduleId);

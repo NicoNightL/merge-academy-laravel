@@ -6,33 +6,41 @@ use App\Models\Auth\User;
 
 class UserPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
-        return $user->can('users.view');
+        return $user !== null && $user->can('view users');
     }
 
-    public function view(User $user, User $model): bool
+    public function view(?User $user, User $model): bool
     {
-        return $user->id === $model->id || $user->can('users.view');
+        if ($user === null) {
+            return false;
+        }
+
+        return $user->id === $model->id || $user->can('view users');
     }
 
-    public function create(User $user): bool
+    public function create(?User $user): bool
     {
-        return $user->can('users.create');
+        return $user !== null && $user->can('create users');
     }
 
-    public function update(User $user, User $model): bool
+    public function update(?User $user, User $model): bool
     {
-        return $user->id === $model->id || $user->can('users.edit');
+        if ($user === null) {
+            return false;
+        }
+
+        return $user->id === $model->id || $user->can('edit users');
     }
 
-    public function delete(User $user, User $model): bool
+    public function delete(?User $user, User $model): bool
     {
-        return $user->can('users.delete');
+        return $user !== null && $user->can('delete users');
     }
 
-    public function impersonate(User $user, User $model): bool
+    public function impersonate(?User $user, User $model): bool
     {
-        return $user->can('users.impersonate');
+        return $user !== null && $user->can('manage roles');
     }
 }

@@ -4,7 +4,8 @@ namespace App\Services;
 
 use App\Models\Learning\Submission;
 use App\Models\Learning\SubmissionTestResult;
-use Illuminate\Support\Http\Client\Response;
+use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
 
 class Judge0Service
 {
