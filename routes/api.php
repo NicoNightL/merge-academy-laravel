@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AchievementController;
+use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CertificateController;
 use App\Http\Controllers\Api\V1\CodeTaskController;
 use App\Http\Controllers\Api\V1\EnrollmentController;
@@ -40,6 +41,12 @@ Route::prefix('v1')->group(function () {
     Route::get('achievements', [AchievementController::class, 'index']);
     Route::get('achievements/{achievement}', [AchievementController::class, 'show']);
     Route::get('users/{userId}/achievements', [AchievementController::class, 'userAchievements']);
+
+    // Authentication routes (public)
+    Route::post('auth/login', [AuthController::class, 'login']);
+    Route::post('auth/register', [AuthController::class, 'register']);
+    Route::get('auth/me', [AuthController::class, 'me'])->middleware('auth:sanctum');
+    Route::post('auth/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
     // Promo code validation (public)
     Route::post('promo-codes/validate', [PromoCodeController::class, 'validate']);
@@ -110,20 +117,20 @@ Route::prefix('v1')->group(function () {
         Route::get('payments/{payment}', [PaymentController::class, 'show']);
 
         // Promo Codes (admin)
-        Route::middleware('can:promo-codes.view')->get('promo-codes', [PromoCodeController::class, 'index']);
-        Route::middleware('can:promo-codes.create')->post('promo-codes', [PromoCodeController::class, 'store']);
+        Route::middleware('can:view promo codes')->get('promo-codes', [PromoCodeController::class, 'index']);
+        Route::middleware('can:create promo codes')->post('promo-codes', [PromoCodeController::class, 'store']);
         Route::get('promo-codes/{promoCode}', [PromoCodeController::class, 'show']);
-        Route::middleware('can:promo-codes.edit')->put('promo-codes/{promoCode}', [PromoCodeController::class, 'update']);
-        Route::middleware('can:promo-codes.delete')->delete('promo-codes/{promoCode}', [PromoCodeController::class, 'destroy']);
+        Route::middleware('can:edit promo codes')->put('promo-codes/{promoCode}', [PromoCodeController::class, 'update']);
+        Route::middleware('can:delete promo codes')->delete('promo-codes/{promoCode}', [PromoCodeController::class, 'destroy']);
 
         // Certificates
         Route::get('certificates', [CertificateController::class, 'index']);
         Route::get('certificates/{certificate}', [CertificateController::class, 'show']);
 
         // Users (admin)
-        Route::middleware('can:users.view')->get('users', [UserController::class, 'index']);
-        Route::middleware('can:users.view')->get('users/{user}', [UserController::class, 'show']);
-        Route::middleware('can:users.edit')->put('users/{user}', [UserController::class, 'update']);
-        Route::middleware('can:users.delete')->delete('users/{user}', [UserController::class, 'destroy']);
+        Route::middleware('can:view users')->get('users', [UserController::class, 'index']);
+        Route::middleware('can:view users')->get('users/{user}', [UserController::class, 'show']);
+        Route::middleware('can:edit users')->put('users/{user}', [UserController::class, 'update']);
+        Route::middleware('can:delete users')->delete('users/{user}', [UserController::class, 'destroy']);
     });
 });
