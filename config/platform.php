@@ -1,12 +1,16 @@
 <?php
 
+use App\Models\Auth\User;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
 return [
     'prefix' => 'admin',
     'middleware' => ['web', 'auth'],
     'models' => [
-        'User' => AppModelsAuthUser::class,
-        'Role' => SpatiePermissionModelsRole::class,
-        'Permission' => SpatiePermissionModelsPermission::class,
+        'User' => User::class,
+        'Role' => Role::class,
+        'Permission' => Permission::class,
     ],
     'resources' => [],
     'menu' => [
@@ -87,8 +91,8 @@ return [
         ],
     ],
     'dashboard' => 'platform.main',
-    'login' => 'login',
-    'logout' => 'logout',
+    'login' => 'platform.login',
+    'logout' => 'platform.logout',
     'forgot_password' => 'password.request',
     'reset_password' => 'password.reset',
     'email_verification' => 'verification.notice',
