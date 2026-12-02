@@ -1,0 +1,54 @@
+@layer utilities {
+    .text-primary-50 { color: #eef2ff; }
+    .text-primary-100 { color: #e0e7ff; }
+    .text-primary-200 { color: #c7d2fe; }
+    .text-primary-300 { color: #a5b4fc; }
+    .text-primary-400 { color: #818cf8; }
+    .text-primary-500 { color: #6366f1; }
+    .text-primary-600 { color: #4f46e5; }
+    .text-primary-700 { color: #4338ca; }
+    .text-primary-800 { color: #3730a3; }
+    .text-primary-900 { color: #312e81; }
+    
+    .text-slate-50 { color: #f8fafc; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    
+    .bg-primary-50 { background-color: #eef2ff; }
+    .bg-primary-100 { background-color: #e0e7ff; }
+    .bg-primary-200 { background-color: #c7d2fe; }
+    .bg-primary-300 { background-color: #a5b4fc; }
+    .bg-primary-400 { background-color: #818cf8; }
+    .bg-primary-500 { background-color: #6366f1; }
+    .bg-primary-600 { background-color: #4f46e5; }
+    .bg-primary-700 { background-color: #4338ca; }
+    .bg-primary-800 { background-color: #3730a3; }
+    .bg-primary-900 { background-color: #312e81; }
+    
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-300 { background-color: #cbd5e1; }
+    .bg-slate-400 { background-color: #94a3b8; }
+    .bg-slate-500 { background-color: #64748b; }
+    .bg-slate-600 { background-color: #475569; }
+    .bg-slate-700 { background-color: #334155; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-950 { background-color: #020617; }
+    
+    .border-primary-500 { border-color: #6366f1; }
+    .border-primary-600 { border-color: #4f46e5; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-500 { border-color: #64748b; }
+    .border-slate-700 { border-color: #334155; }
+}

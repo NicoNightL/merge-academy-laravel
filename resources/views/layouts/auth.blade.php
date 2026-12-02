@@ -6,9 +6,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Merge Academy' }}</title>
     
-    <!-- Tailwind CSS via CDN for quick setup -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

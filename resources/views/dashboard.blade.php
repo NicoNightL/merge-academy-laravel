@@ -80,9 +80,9 @@
     <div class="bg-white rounded-lg shadow-sm border border-gray-200">
         <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
             <h2 class="text-lg font-semibold text-gray-900">Мои треки</h2>
-            <a href="{{ route('tracks.index') }}" class="text-sm text-indigo-600 hover:text-indigo-500">Все треки</a>
+            <a href="{{ route('courses.list') }}" class="text-sm text-indigo-600 hover:text-indigo-500">Все курсы</a>
         </div>
-        
+
         @if ($tracks->isEmpty())
             <div class="px-6 py-12 text-center">
                 <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -133,4 +133,5 @@
         @endif
     </div>
 </div>
+        @include('partials.footer')
 @endsection
