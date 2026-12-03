@@ -2,7 +2,11 @@
     <div class="footer-container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a href="{{ route('home') }}" class="brand-link" aria-label="MergeAcademy - Главная">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="brand-link" aria-label="MergeAcademy - Дашборд">
+                @else
+                    <a href="{{ route('home') }}" class="brand-link" aria-label="MergeAcademy - Главная">
+                @endauth
                     <x-brand-icon variant="full" class="brand-icon" />
                 </a>
                 <p class="brand-description">

@@ -1,7 +1,11 @@
 <header class="header">
     <div class="header-container">
         <div class="header-logo">
-            <a href="{{ route('home') }}" class="brand-link" aria-label="MergeAcademy - Главная">
+            @auth
+                <a href="{{ route('dashboard') }}" class="brand-link" aria-label="MergeAcademy - Дашборд">
+            @else
+                <a href="{{ route('home') }}" class="brand-link" aria-label="MergeAcademy - Главная">
+            @endauth
                 <x-brand-icon variant="full" class="brand-icon" />
             </a>
         </div>
@@ -24,26 +28,35 @@
                         @endif
                     </button>
                     <div class="dropdown-menu" id="dropdownMenu" role="menu" aria-orientation="vertical">
-                        <div class="user-info">
-                            <div class="user-item user-username">
-                                <x-bi-person class="user-icon" /> {{ auth()->user()->name }}
+                        <div class="dropdown-header">
+                            <div class="dropdown-user-avatar">
+                                @if (auth()->user()->avatar_type === 'image')
+                                    <img src="{{ asset('uploads/avatars/' . auth()->user()->avatar_value) }}" alt="Аватар">
+                                @else
+                                    <x-bi-person-circle class="dropdown-avatar-icon" />
+                                @endif
                             </div>
-                            <div class="user-item user-role">
-                                <x-bi-award class="user-icon" /> {{ auth()->user()->role_name ?? 'Студент' }}
-                            </div>
-                            <div class="user-item user-email">
-                                <x-bi-envelope class="user-icon" /> {{ auth()->user()->email }}
+                            <div class="dropdown-user-info">
+                                <p class="dropdown-user-name" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</p>
+                                <p class="dropdown-user-email" title="{{ auth()->user()->email }}">{{ auth()->user()->email }}</p>
+                                <p class="dropdown-user-role" title="{{ auth()->user()->role_name ?? 'Студент' }}">
+                                    <x-bi-award class="dropdown-role-icon" /> {{ auth()->user()->role_name ?? 'Студент' }}
+                                </p>
                             </div>
                         </div>
-                        <div class="divider"></div>
-                        <a href="" class="dropdown-item" role="menuitem">
+                        <div class="dropdown-divider"></div>
+                        
+                        <a href="#" class="dropdown-item" role="menuitem">
                             <x-bi-gear class="dropdown-icon" /> Настройки
                         </a>
                         @can('admin.access')
-                            <a href="{{ route('admin.index') }}" class="dropdown-item" role="menuitem">
+                            <a href="{{ route('platform.index') }}" class="dropdown-item" role="menuitem" target="_blank">
                                 <x-bi-tools class="dropdown-icon" /> Панель администратора
                             </a>
                         @endcan
+                        
+                        <div class="dropdown-divider"></div>
+                        
                         <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
                             @csrf
                             <button type="submit" class="dropdown-item dropdown-item-danger" role="menuitem">

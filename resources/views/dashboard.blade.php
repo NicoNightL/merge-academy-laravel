@@ -1,137 +1,294 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard')
+@section('title', 'Dashboard — MergeAcademy')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p class="mt-2 text-gray-600">Добро пожаловать, {{ auth()->user()->name }}!</p>
-    </div>
-
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s1.832.477 3 1.253v13C19.832 18.477 18.247 18 16.5 18s-3.332.477-4.5 1.253"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">Мои треки</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['tracks'] ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">Записано уроков</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['lessons_completed'] ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">XP</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['xp'] ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">Достижений</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $stats['achievements'] ?? 0 }}</p>
-                </div>
-            </div>
+<!-- Dashboard Hero -->
+<section class="welcome-hero">
+    <div class="welcome-hero-container">
+        <h1 class="welcome-hero-title">
+            Добро пожаловать, {{ auth()->user()->name }}!
+        </h1>
+        <p class="welcome-hero-text">
+            Продолжайте обучение, отслеживайте прогресс и достигайте новых высот.
+        </p>
+        
+        <div class="welcome-hero-actions">
+            <a href="{{ route('courses.list') }}" class="btn-accent btn-accent--yellow btn-accent--solid welcome-hero-cta">
+                <x-bi-journal-bookmark class="btn-icon" /> Посмотреть курсы
+            </a>
+            <a href="{{ route('tasks.index') }}" class="btn-accent btn-accent--teal btn-accent--solid welcome-hero-secondary">
+                <x-bi-check-lg class="btn-icon" /> Задачи
+            </a>
         </div>
     </div>
+</section>
 
-    <!-- My Tracks -->
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-            <h2 class="text-lg font-semibold text-gray-900">Мои треки</h2>
-            <a href="{{ route('courses.list') }}" class="text-sm text-indigo-600 hover:text-indigo-500">Все курсы</a>
+<!-- Stats Overview -->
+<section class="welcome-platform">
+    <div class="welcome-platform-container">
+        <header class="welcome-section-header">
+            <h2 class="welcome-section-title">Ваша статистика</h2>
+            <p class="welcome-section-description">Обзор вашего прогресса на платформе</p>
+        </header>
+
+        <div class="welcome-platform-grid">
+            <article class="welcome-platform-card">
+                <div class="welcome-platform-card-icon">
+                    <x-bi-journal-bookmark class="welcome-platform-card-icon-svg" />
+                </div>
+                <h3 class="welcome-platform-card-title">Мои треки</h3>
+                <p class="welcome-platform-card-text" style="font-size: 2.5rem; font-weight: 700; color: #eab308; line-height: 1;">
+                    {{ $stats['tracks'] ?? 0 }}
+                </p>
+            </article>
+
+            <article class="welcome-platform-card">
+                <div class="welcome-platform-card-icon">
+                    <x-bi-list-task class="welcome-platform-card-icon-svg" />
+                </div>
+                <h3 class="welcome-platform-card-title">Завершено уроков</h3>
+                <p class="welcome-platform-card-text" style="font-size: 2.5rem; font-weight: 700; color: #22c55e; line-height: 1;">
+                    {{ $stats['lessons_completed'] ?? 0 }}
+                </p>
+            </article>
+
+            <article class="welcome-platform-card">
+                <div class="welcome-platform-card-icon">
+                    <x-bi-lightning class="welcome-platform-card-icon-svg" />
+                </div>
+                <h3 class="welcome-platform-card-title">XP</h3>
+                <p class="welcome-platform-card-text" style="font-size: 2.5rem; font-weight: 700; color: #eab308; line-height: 1;">
+                    {{ $stats['xp'] ?? 0 }}
+                </p>
+            </article>
+
+            <article class="welcome-platform-card">
+                <div class="welcome-platform-card-icon">
+                    <x-bi-award class="welcome-platform-card-icon-svg" />
+                </div>
+                <h3 class="welcome-platform-card-title">Достижений</h3>
+                <p class="welcome-platform-card-text" style="font-size: 2.5rem; font-weight: 700; color: #a855f7; line-height: 1;">
+                    {{ $stats['achievements'] ?? 0 }}
+                </p>
+            </article>
         </div>
+    </div>
+</section>
+
+<!-- My Tracks -->
+<section class="welcome-features">
+    <div class="welcome-platform-container">
+        <header class="welcome-section-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h2 class="welcome-section-title" style="margin-bottom: 0;">Мои треки</h2>
+                    <p class="welcome-section-description" style="margin-top: 0.5rem;">Продолжайте обучение с того места, где остановились</p>
+                </div>
+                <a href="{{ route('courses.list') }}" class="btn-accent btn-accent--indigo btn-accent--solid" style="padding: 0.75rem 1.5rem; font-size: 1rem;">
+                    <x-bi-grid class="btn-icon" /> Все курсы
+                </a>
+            </div>
+        </header>
 
         @if ($tracks->isEmpty())
-            <div class="px-6 py-12 text-center">
-                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s1.832.477 3 1.253v13C19.832 18.477 18.247 18 16.5 18s-3.332.477-4.5 1.253"></path>
-                </svg>
-                <h3 class="mt-2 text-sm font-medium text-gray-900">Нет записанных треков</h3>
-                <p class="mt-1 text-sm text-gray-500">Начните обучение, записавшись на трек</p>
-                <div class="mt-6">
-                    <a href="" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
-                        Посмотреть треки
+            <div class="welcome-platform-grid" style="grid-template-columns: 1fr; max-width: 40rem; margin: 0 auto;">
+                <article class="welcome-platform-card" style="text-align: center; padding: 4rem 2rem;">
+                    <div class="welcome-platform-card-icon" style="background: linear-gradient(135deg, #64748b 0%, #475569 100%); margin: 0 auto 1.5rem;">
+                        <x-bi-journal-x class="welcome-platform-card-icon-svg" style="width: 3rem; height: 3rem;" />
+                    </div>
+                    <h3 class="welcome-platform-card-title" style="font-size: 1.5rem;">Нет записанных треков</h3>
+                    <p class="welcome-platform-card-text" style="font-size: 1rem; max-width: 28rem; margin: 0 auto 2rem;">
+                        Начните обучение, записавшись на любой доступный курс из каталога
+                    </p>
+                    <a href="{{ route('courses.list') }}" class="btn-accent btn-accent--yellow btn-accent--solid" style="padding: 1rem 2rem;">
+                        <x-bi-play-circle class="btn-icon" /> Посмотреть курсы
                     </a>
-                </div>
+                </article>
             </div>
         @else
-            <div class="divide-y divide-gray-200">
+            <div class="welcome-platform-grid">
                 @foreach ($tracks as $track)
-                    <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
+                    <article class="welcome-platform-card" style="text-align: left; display: flex; flex-direction: column; height: 100%;">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+                            <div class="flex-shrink-0" style="width: 4rem; height: 4rem; border-radius: 0.75rem; overflow: hidden; background: #0b1622;">
                                 @if ($track->cover_image)
-                                    <img class="h-12 w-12 rounded-lg object-cover" src="{{ $track->cover_image }}" alt="{{ $track->title }}">
+                                    <img src="{{ $track->cover_image }}" alt="{{ $track->title }}" style="width: 100%; height: 100%; object-fit: cover;">
                                 @else
-                                    <div class="h-12 w-12 rounded-lg bg-indigo-100 flex items-center justify-center">
-                                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s1.832.477 3 1.253v13C19.832 18.477 18.247 18 16.5 18s-3.332.477-4.5 1.253"></path>
-                                        </svg>
+                                    <div class="welcome-platform-card-icon" style="width: 100%; height: 100%; background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); border-radius: 0.75rem;">
+                                        <x-bi-journal-bookmark class="welcome-platform-card-icon-svg" />
                                     </div>
                                 @endif
                             </div>
-                            <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-900">{{ $track->title }}</p>
-                                <p class="text-sm text-gray-500">{{ $track->section->title ?? 'Без раздела' }}</p>
+                            <div style="flex: 1; min-width: 0;">
+                                <h3 class="welcome-platform-card-title" style="text-align: left; margin-bottom: 0.25rem; font-size: 1.125rem;">{{ $track->title }}</h3>
+                                <p class="welcome-platform-card-text" style="text-align: left; font-size: 0.875rem; margin-bottom: 0.5rem;">{{ $track->section->title ?? 'Без раздела' }}</p>
+                                @if ($track->is_free || $track->price_minor == 0)
+                                    <span style="display: inline-block; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; background: rgba(34, 197, 83, 0.1); color: #22c55e; border-radius: 9999px;">Бесплатно</span>
+                                @else
+                                    <span style="display: inline-block; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; background: rgba(148, 163, 184, 0.1); color: #94a3b8; border-radius: 9999px;">{{ number_format($track->price_minor / 100, 0, ',', ' ') }} {{ $track->currency }}</span>
+                                @endif
                             </div>
                         </div>
-                        <div class="flex items-center space-x-4">
-                            @if ($track->is_free || $track->price_minor == 0)
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Бесплатно</span>
-                            @else
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">{{ number_format($track->price_minor / 100, 0, ',', ' ') }} {{ $track->currency }}</span>
-                            @endif
-                            <a href="{{ route('track.show', $track) }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">
-                                Продолжить
+                        <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid #334155;">
+                            <a href="{{ route('track.show', $track) }}" class="btn-accent btn-accent--indigo btn-accent--solid" style="width: 100%; justify-content: center; padding: 0.75rem 1.5rem;">
+                                <x-bi-play-fill class="btn-icon" /> Продолжить
                             </a>
                         </div>
-                    </div>
+                    </article>
                 @endforeach
             </div>
         @endif
     </div>
-</div>
-        @include('partials.footer')
+</section>
+
+<!-- Quick Actions -->
+<section class="welcome-benefits">
+    <div class="welcome-benefits-container">
+        <header class="welcome-section-header">
+            <h2 class="welcome-section-title">Быстрые действия</h2>
+            <p class="welcome-section-description">Что вы можете сделать прямо сейчас</p>
+        </header>
+
+        <div class="welcome-benefits-grid">
+            <a href="{{ route('courses.list') }}" class="welcome-benefit" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; height: 100%;">
+                <div class="welcome-benefit-icon" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">
+                    <x-bi-journal-plus class="welcome-benefit-icon-svg" />
+                </div>
+                <div class="welcome-benefit-content">
+                    <h3 class="welcome-benefit-title">Найти новые курсы</h3>
+                    <p class="welcome-benefit-text">Исследуйте каталог доступных треков</p>
+                </div>
+            </a>
+
+            <a href="{{ route('tasks.index') }}" class="welcome-benefit" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; height: 100%;">
+                <div class="welcome-benefit-icon" style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);">
+                    <x-bi-check-lg class="welcome-benefit-icon-svg" />
+                </div>
+                <div class="welcome-benefit-content">
+                    <h3 class="welcome-benefit-title">Решать задачи</h3>
+                    <p class="welcome-benefit-text">Практикуйтесь на интерактивных упражнениях</p>
+                </div>
+            </a>
+
+            <a href="#" class="welcome-benefit" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; height: 100%;">
+                <div class="welcome-benefit-icon" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);">
+                    <x-bi-trophy class="welcome-benefit-icon-svg" />
+                </div>
+                <div class="welcome-benefit-content">
+                    <h3 class="welcome-benefit-title">Достижения</h3>
+                    <p class="welcome-benefit-text">Посмотрите свои награды и прогресс</p>
+                </div>
+            </a>
+
+            <a href="#" class="welcome-benefit" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; height: 100%;">
+                <div class="welcome-benefit-icon" style="background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);">
+                    <x-bi-gear class="welcome-benefit-icon-svg" />
+                </div>
+                <div class="welcome-benefit-content">
+                    <h3 class="welcome-benefit-title">Настройки</h3>
+                    <p class="welcome-benefit-text">Настройте профиль и уведомления</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Continue Learning / Recent Activity -->
+@if (!$tracks->isEmpty())
+<section class="welcome-audience">
+    <div class="welcome-audience-container">
+        <header class="welcome-section-header">
+            <h2 class="welcome-section-title">Продолжить обучение</h2>
+            <p class="welcome-section-description">Вернитесь к последним посещаемым трекам</p>
+        </header>
+
+        <div class="welcome-audience-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            @foreach ($tracks->take(4) as $track)
+                <article class="welcome-audience-card" style="text-align: left;">
+                    <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="flex-shrink-0" style="width: 3.5rem; height: 3.5rem; border-radius: 0.75rem; overflow: hidden; background: #0b1622;">
+                            @if ($track->cover_image)
+                                <img src="{{ $track->cover_image }}" alt="{{ $track->title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            @else
+                                <div class="welcome-audience-card-icon" style="width: 100%; height: 100%; background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); border-radius: 0.75rem;">
+                                    <x-bi-journal-bookmark class="welcome-audience-card-icon-svg" />
+                                </div>
+                            @endif
+                        </div>
+                        <div style="flex: 1; min-width: 0;">
+                            <h3 class="welcome-audience-card-title" style="text-align: left; margin-bottom: 0.25rem; font-size: 1rem;">{{ $track->title }}</h3>
+                            <p class="welcome-audience-card-text" style="text-align: left; font-size: 0.8125rem; margin-bottom: 0.5rem;">{{ $track->section->title ?? 'Без раздела' }}</p>
+                            @if ($track->pivot->progress !== null)
+                                <div style="height: 0.375rem; background: #334155; border-radius: 9999px; overflow: hidden;">
+                                    <div style="height: 100%; width: {{ $track->pivot->progress }}%; background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); border-radius: 9999px; transition: width 300ms;"></div>
+                                </div>
+                                <p class="welcome-audience-card-text" style="text-align: left; font-size: 0.75rem; margin-top: 0.25rem;">Прогресс: {{ $track->pivot->progress }}%</p>
+                            @endif
+                        </div>
+                    </div>
+                    <a href="{{ route('track.show', $track) }}" class="btn-accent btn-accent--indigo btn-accent--solid" style="width: 100%; justify-content: center; padding: 0.75rem 1rem; font-size: 0.9375rem;">
+                        <x-bi-play-fill class="btn-icon" /> Продолжить
+                    </a>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+<!-- CTA Section -->
+<section class="welcome-cta">
+    <div class="welcome-cta-container">
+        <header class="welcome-section-header">
+            <h2 class="welcome-section-title">Хотите создавать курсы?</h2>
+            <p class="welcome-section-description">Станьте автором на MergeAcademy и делитесь знаниями с тысячами студентов</p>
+        </header>
+
+        <ul class="welcome-cta-features">
+            <li class="welcome-cta-feature">
+                <div class="welcome-cta-feature-icon">
+                    <x-bi-rocket-takeoff class="welcome-cta-feature-icon-svg" />
+                </div>
+                <div class="welcome-cta-feature-content">
+                    <strong class="welcome-cta-feature-title">Визуальный конструктор</strong>
+                    <span class="welcome-cta-feature-text">Создавайте курсы без кода: drag-and-drop, превью, версионирование.</span>
+                </div>
+            </li>
+
+            <li class="welcome-cta-feature">
+                <div class="welcome-cta-feature-icon">
+                    <x-bi-cpu class="welcome-cta-feature-icon-svg" />
+                </div>
+                <div class="welcome-cta-feature-content">
+                    <strong class="welcome-cta-feature-title">Автопроверка кода</strong>
+                    <span class="welcome-cta-feature-text">Judge0 кластер: 25+ языков, кастомные лимиты, sandbox.</span>
+                </div>
+            </li>
+
+            <li class="welcome-cta-feature">
+                <div class="welcome-cta-feature-icon">
+                    <x-bi-graph-up class="welcome-cta-feature-icon-svg" />
+                </div>
+                <div class="welcome-cta-feature-content">
+                    <strong class="welcome-cta-feature-title">Аналитика</strong>
+                    <span class="welcome-cta-feature-text">Дашборды в реальном времени, экспорт в BI, предиктивная аналитика.</span>
+                </div>
+            </li>
+        </ul>
+
+        <div class="welcome-cta-buttons">
+            <a href="{{ route('authorization') }}" class="btn-accent btn-accent--yellow btn-accent--solid welcome-cta-button">
+                <x-bi-plus-circle class="btn-icon" /> Стать создателем
+            </a>
+            <a href="#platform-capabilities" class="btn-accent btn-accent--teal welcome-cta-button welcome-cta-button--secondary">
+                <x-bi-info-circle class="btn-icon" /> Узнать подробнее
+            </a>
+        </div>
+    </div>
+</section>
 @endsection
+
+@push('scripts')
+@vite(['resources/js/dashboard.js'])
+@endpush
