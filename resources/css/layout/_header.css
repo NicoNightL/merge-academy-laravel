@@ -87,7 +87,7 @@
     }
 
     .btn-profile:hover .avatar-icon {
-        color: #eab308;
+        color: #f3f3f3;
     }
 
     /* Dropdown menu - dark theme matching welcome page */
@@ -106,7 +106,7 @@
         visibility: hidden;
         transform: translateY(-0.5rem);
         transition: all 200ms;
-        z-index: 50;
+        z-index: 200;
     }
 
     .dropdown-menu.show {

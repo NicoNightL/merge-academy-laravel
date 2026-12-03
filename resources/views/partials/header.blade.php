@@ -46,6 +46,12 @@
                         </div>
                         <div class="dropdown-divider"></div>
                         
+                        <a href="{{ route('dashboard') }}" class="dropdown-item" role="menuitem">
+                            <x-bi-speedometer2 class="dropdown-icon" /> Дашборд
+                        </a>
+                        <a href="#" class="dropdown-item" role="menuitem">
+                            <x-bi-trophy class="dropdown-icon" /> Достижения
+                        </a>
                         <a href="#" class="dropdown-item" role="menuitem">
                             <x-bi-gear class="dropdown-icon" /> Настройки
                         </a>
