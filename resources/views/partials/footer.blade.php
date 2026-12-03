@@ -3,7 +3,7 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="{{ route('home') }}" class="brand-link" aria-label="MergeAcademy - Главная">
-                    <img src="{{ asset('images/logo.svg') }}" alt="MergeAcademy" class="brand-icon">
+                    <x-brand-icon variant="full" class="brand-icon" />
                 </a>
                 <p class="brand-description">
                     Ваш надёжный партнёр в сфере IT-образования. Мы делаем технологии доступными для каждого.

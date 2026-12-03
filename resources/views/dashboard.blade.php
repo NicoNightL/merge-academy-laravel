@@ -91,7 +91,7 @@
                 <h3 class="mt-2 text-sm font-medium text-gray-900">Нет записанных треков</h3>
                 <p class="mt-1 text-sm text-gray-500">Начните обучение, записавшись на трек</p>
                 <div class="mt-6">
-                    <a href="{{ route('tracks.index') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                    <a href="" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
                         Посмотреть треки
                     </a>
                 </div>

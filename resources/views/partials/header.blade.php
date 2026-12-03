@@ -2,7 +2,7 @@
     <div class="header-container">
         <div class="header-logo">
             <a href="{{ route('home') }}" class="brand-link" aria-label="MergeAcademy - Главная">
-                <img src="{{ asset('images/logo.svg') }}" alt="MergeAcademy" class="brand-icon">
+                <x-brand-icon variant="full" class="brand-icon" />
             </a>
         </div>
 
@@ -36,7 +36,7 @@
                             </div>
                         </div>
                         <div class="divider"></div>
-                        <a href="{{ route('settings') }}" class="dropdown-item" role="menuitem">
+                        <a href="" class="dropdown-item" role="menuitem">
                             <x-bi-gear class="dropdown-icon" /> Настройки
                         </a>
                         @can('admin.access')
