@@ -12,6 +12,7 @@ return new class extends Migration
         Schema::create('tracks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('section_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('creator_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('title');
             $table->string('slug');
             $table->text('description')->nullable();
@@ -32,6 +33,7 @@ return new class extends Migration
             $table->unique(['section_id', 'slug']);
             $table->index(['section_id', 'is_published', 'sort_order']);
             $table->index(['is_published', 'is_featured', 'published_at']);
+            $table->index('creator_id');
         });
 
         // Must-Fix #3: CHECK constraint for tracks.kind

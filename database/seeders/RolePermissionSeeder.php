@@ -56,6 +56,7 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'instructor', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
             ['name' => 'moderator', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
             ['name' => 'student', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'creator', 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
         ];
         DB::table('roles')->upsert($roles, ['name', 'guard_name'], ['updated_at']);
 

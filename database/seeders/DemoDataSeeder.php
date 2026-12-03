@@ -8,12 +8,15 @@ use App\Models\Catalog\Judge0Language;
 use App\Models\Catalog\Lesson;
 use App\Models\Catalog\Module;
 use App\Models\Catalog\Section;
+use App\Models\Auth\User;
 use App\Models\Catalog\Track;
 use App\Models\Learning\CodeTask;
 use App\Models\Learning\CodeTaskTest;
 use App\Models\Learning\QuizOption;
 use App\Models\Learning\QuizQuestion;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class DemoDataSeeder extends Seeder
 {
@@ -23,6 +26,29 @@ class DemoDataSeeder extends Seeder
         $programming = Section::where('code', 'programming')->first();
         $design = Section::where('code', 'design')->first();
         $gamedev = Section::where('code', 'gamedev')->first();
+
+        
+        // Get or create creator user
+        $creator = User::firstOrCreate(
+            ['email' => 'creator@merge.academy'],
+            [
+                'name' => 'Course Creator',
+                'password' => Hash::make('password'),
+                'email_verified_at' => now(),
+                'is_active' => true,
+            ]
+        );
+
+        // Assign creator role
+        $creatorRole = DB::table('roles')->where('name', 'creator')->where('guard_name', 'web')->value('id');
+        if ($creatorRole) {
+            DB::table('model_has_roles')->upsert([
+                'role_id' => $creatorRole,
+                'model_id' => $creator->id,
+                'model_type' => get_class($creator),
+            ], ['role_id', 'model_id', 'model_type']);
+        }
+
 
         if (! $programming || ! $design || ! $gamedev) {
             $this->command->error('Sections not found. Run SectionSeeder first.');
@@ -39,6 +65,7 @@ class DemoDataSeeder extends Seeder
             ['slug' => 'python-basics'],
             [
                 'section_id' => $programming->id,
+                'creator_id' => $creator->id,
                 'kind' => TrackKind::STANDARD,
                 'title' => 'Python Basics for Creative Coding',
                 'description' => 'Learn Python fundamentals through creative projects: drawing with turtle, generating art, and making simple games.',
@@ -231,6 +258,7 @@ class DemoDataSeeder extends Seeder
             ['slug' => 'web-design-fundamentals'],
             [
                 'section_id' => $design->id,
+                'creator_id' => $creator->id,
                 'kind' => TrackKind::STANDARD,
                 'title' => 'Web Design Fundamentals',
                 'description' => 'Learn HTML, CSS, and design principles to create beautiful websites',
@@ -301,6 +329,7 @@ class DemoDataSeeder extends Seeder
             ['slug' => 'unity-game-dev-intro'],
             [
                 'section_id' => $gamedev->id,
+                'creator_id' => $creator->id,
                 'kind' => TrackKind::QUEST,
                 'title' => 'Unity Game Development: Beginner Quest',
                 'description' => 'Build your first 2D game in Unity through guided quests',
