@@ -93,6 +93,7 @@ return [
     'dashboard' => 'platform.main',
     'login' => 'platform.login',
     'logout' => 'platform.logout',
+    'profile' => 'platform.main',
     'forgot_password' => 'password.request',
     'reset_password' => 'password.reset',
     'email_verification' => 'verification.notice',
