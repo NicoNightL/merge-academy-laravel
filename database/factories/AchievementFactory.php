@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\AchievementRarity;
-use App\Models\Gamification\Achievement;
 use App\Models\Catalog\Section;
+use App\Models\Gamification\Achievement;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AchievementFactory extends Factory
@@ -14,7 +14,7 @@ class AchievementFactory extends Factory
     public function definition(): array
     {
         $rarity = fake()->randomElement(AchievementRarity::cases());
-        
+
         return [
             'code' => fake()->unique()->bothify('ACH_??_####'),
             'name' => fake()->sentence(3),

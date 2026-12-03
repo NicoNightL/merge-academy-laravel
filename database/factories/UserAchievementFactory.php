@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Gamification\UserAchievement;
 use App\Models\Auth\User;
 use App\Models\Gamification\Achievement;
+use App\Models\Gamification\UserAchievement;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class UserAchievementFactory extends Factory

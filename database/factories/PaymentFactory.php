@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Commerce\Payment;
-use App\Models\Commerce\Order;
 use App\Models\Auth\User;
+use App\Models\Commerce\Order;
+use App\Models\Commerce\Payment;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PaymentFactory extends Factory
@@ -16,7 +16,7 @@ class PaymentFactory extends Factory
         return [
             'order_id' => Order::factory(),
             'user_id' => User::factory(),
-            'yookassa_payment_id' => 'pay_' . Str::random(24),
+            'yookassa_payment_id' => 'pay_'.Str::random(24),
             'yookassa_idempotence_key' => Str::uuid()->toString(),
             'amount_minor' => fake()->numberBetween(1000, 100000),
             'currency' => 'RUB',

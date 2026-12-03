@@ -14,7 +14,7 @@ class LessonFactory extends Factory
     public function definition(): array
     {
         $type = fake()->randomElement(LessonType::cases());
-        
+
         return [
             'module_id' => Module::factory(),
             'type' => $type,
@@ -34,7 +34,7 @@ class LessonFactory extends Factory
     {
         return match ($type) {
             LessonType::THEORY => ['html' => fake()->paragraphs(5, true)],
-            LessonType::VIDEO => ['video_url' => 'https://www.youtube.com/watch?v=' . Str::random(11), 'duration' => fake()->numberBetween(300, 3600)],
+            LessonType::VIDEO => ['video_url' => 'https://www.youtube.com/watch?v='.Str::random(11), 'duration' => fake()->numberBetween(300, 3600)],
             LessonType::QUIZ => ['passing_score' => 70, 'shuffle_questions' => true],
             LessonType::CODE_TASK => ['language' => 'python', 'difficulty' => 'easy'],
             LessonType::FIELD_TASK => ['instructions' => fake()->paragraphs(2, true), 'file_types' => ['pdf', 'zip', 'png']],

@@ -3,9 +3,9 @@
 namespace Database\Factories;
 
 use App\Enums\EnrollmentStatus;
-use App\Models\Learning\Enrollment;
 use App\Models\Auth\User;
 use App\Models\Catalog\Track;
+use App\Models\Learning\Enrollment;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EnrollmentFactory extends Factory

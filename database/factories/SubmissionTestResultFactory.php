@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Learning\SubmissionTestResult;
-use App\Models\Learning\Submission;
 use App\Models\Learning\CodeTaskTest;
+use App\Models\Learning\Submission;
+use App\Models\Learning\SubmissionTestResult;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SubmissionTestResultFactory extends Factory

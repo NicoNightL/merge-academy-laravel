@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Learning\SubmissionReview;
-use App\Models\Learning\Submission;
 use App\Models\Auth\User;
+use App\Models\Learning\Submission;
+use App\Models\Learning\SubmissionReview;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SubmissionReviewFactory extends Factory

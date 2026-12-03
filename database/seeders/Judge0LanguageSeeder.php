@@ -33,6 +33,6 @@ class Judge0LanguageSeeder extends Seeder
             );
         }
 
-        $this->command->info('Judge0 languages seeded: ' . count($languages));
+        $this->command->info('Judge0 languages seeded: '.count($languages));
     }
 }

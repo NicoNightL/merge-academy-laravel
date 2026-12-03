@@ -13,7 +13,7 @@ class PromoCodeFactory extends Factory
     public function definition(): array
     {
         $kind = fake()->randomElement(PromoCodeKind::cases());
-        
+
         return [
             'code' => fake()->unique()->bothify('PROMO-???-####'),
             'kind' => $kind,

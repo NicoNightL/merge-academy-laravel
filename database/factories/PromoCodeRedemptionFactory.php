@@ -2,10 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\Commerce\PromoCodeRedemption;
-use App\Models\Commerce\PromoCode;
 use App\Models\Auth\User;
 use App\Models\Commerce\Order;
+use App\Models\Commerce\PromoCode;
+use App\Models\Commerce\PromoCodeRedemption;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PromoCodeRedemptionFactory extends Factory

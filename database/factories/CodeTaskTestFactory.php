@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Learning\CodeTaskTest;
 use App\Models\Learning\CodeTask;
+use App\Models\Learning\CodeTaskTest;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CodeTaskTestFactory extends Factory

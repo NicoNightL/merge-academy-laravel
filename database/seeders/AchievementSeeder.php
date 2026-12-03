@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Enums\AchievementRarity;
-use App\Models\Gamification\Achievement;
 use App\Models\Catalog\Section;
+use App\Models\Gamification\Achievement;
 use Illuminate\Database\Seeder;
 
 class AchievementSeeder extends Seeder
@@ -181,6 +181,6 @@ class AchievementSeeder extends Seeder
             );
         }
 
-        $this->command->info('Achievements seeded: ' . count($achievements));
+        $this->command->info('Achievements seeded: '.count($achievements));
     }
 }

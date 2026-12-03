@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Learning\QuizQuestion;
 use App\Models\Catalog\Lesson;
+use App\Models\Learning\QuizQuestion;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class QuizQuestionFactory extends Factory
@@ -13,6 +13,7 @@ class QuizQuestionFactory extends Factory
     public function definition(): array
     {
         $types = ['single_choice', 'multiple_choice', 'true_false'];
+
         return [
             'lesson_id' => Lesson::factory()->state(['type' => 'quiz']),
             'question' => fake()->sentence(),

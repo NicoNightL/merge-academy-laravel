@@ -14,7 +14,7 @@ class SocialAccountFactory extends Factory
     {
         $providers = ['google', 'github', 'vk', 'yandex', 'telegram'];
         $provider = fake()->randomElement($providers);
-        
+
         return [
             'user_id' => User::factory(),
             'provider' => $provider,

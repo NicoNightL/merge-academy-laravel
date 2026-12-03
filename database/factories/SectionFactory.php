@@ -12,12 +12,13 @@ class SectionFactory extends Factory
     public function definition(): array
     {
         $code = fake()->unique()->slug(2);
+
         return [
             'code' => $code,
             'name' => ucfirst($code),
             'description' => fake()->paragraph(),
             'icon' => 'bi-code-slash',
-            'color' => '#' . fake()->hexColor(),
+            'color' => '#'.fake()->hexColor(),
             'settings' => [
                 'level_formula' => 'sqrt',
                 'xp_per_lesson' => 50,

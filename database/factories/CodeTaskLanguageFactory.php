@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Learning\CodeTaskLanguage;
-use App\Models\Learning\CodeTask;
 use App\Models\Catalog\Judge0Language;
+use App\Models\Learning\CodeTask;
+use App\Models\Learning\CodeTaskLanguage;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CodeTaskLanguageFactory extends Factory

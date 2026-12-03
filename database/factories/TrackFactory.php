@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\TrackKind;
-use App\Models\Catalog\Track;
 use App\Models\Catalog\Section;
+use App\Models\Catalog\Track;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TrackFactory extends Factory

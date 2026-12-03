@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Commerce\Refund;
-use App\Models\Commerce\Payment;
 use App\Models\Auth\User;
+use App\Models\Commerce\Payment;
+use App\Models\Commerce\Refund;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class RefundFactory extends Factory

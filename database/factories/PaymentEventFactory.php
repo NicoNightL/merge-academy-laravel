@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Commerce\PaymentEvent;
 use App\Models\Commerce\Payment;
+use App\Models\Commerce\PaymentEvent;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PaymentEventFactory extends Factory

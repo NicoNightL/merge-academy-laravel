@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Learning\Comment;
 use App\Models\Auth\User;
+use App\Models\Learning\Comment;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CommentFactory extends Factory

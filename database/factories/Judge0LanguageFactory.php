@@ -20,9 +20,9 @@ class Judge0LanguageFactory extends Factory
             ['judge0_id' => 60, 'name' => 'Go', 'slug' => 'go', 'version' => '1.19', 'file_extension' => 'go'],
             ['judge0_id' => 72, 'name' => 'Rust', 'slug' => 'rust', 'version' => '1.64.0', 'file_extension' => 'rs'],
         ];
-        
+
         $lang = fake()->randomElement($languages);
-        
+
         return [
             'judge0_id' => $lang['judge0_id'],
             'name' => $lang['name'],

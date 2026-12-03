@@ -89,6 +89,6 @@ class SectionSeeder extends Seeder
             );
         }
 
-        $this->command->info('Sections seeded: ' . count($sections));
+        $this->command->info('Sections seeded: '.count($sections));
     }
 }

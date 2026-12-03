@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Enums\LessonType;
 use App\Models\Auth\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -32,7 +31,7 @@ class UserFactory extends Factory
     public function socialOnly(): static
     {
         return $this->state(fn (array $attributes) => [
-            'email' => 'telegram_' . fake()->unique()->numberBetween(1000, 9999) . '@merge.local',
+            'email' => 'telegram_'.fake()->unique()->numberBetween(1000, 9999).'@merge.local',
             'password' => null,
         ]);
     }

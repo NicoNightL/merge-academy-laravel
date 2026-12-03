@@ -3,10 +3,10 @@
 namespace Database\Factories;
 
 use App\Enums\SubmissionStatus;
-use App\Models\Learning\Submission;
 use App\Models\Auth\User;
-use App\Models\Learning\CodeTask;
 use App\Models\Catalog\Judge0Language;
+use App\Models\Learning\CodeTask;
+use App\Models\Learning\Submission;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SubmissionFactory extends Factory
@@ -16,7 +16,7 @@ class SubmissionFactory extends Factory
     public function definition(): array
     {
         $status = fake()->randomElement(SubmissionStatus::cases());
-        
+
         return [
             'user_id' => User::factory(),
             'code_task_id' => CodeTask::factory(),

@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Commerce\OrderItem;
-use App\Models\Commerce\Order;
 use App\Models\Catalog\Track;
+use App\Models\Commerce\Order;
+use App\Models\Commerce\OrderItem;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class OrderItemFactory extends Factory
@@ -14,7 +14,7 @@ class OrderItemFactory extends Factory
     public function definition(): array
     {
         $track = Track::factory()->create();
-        
+
         return [
             'order_id' => Order::factory(),
             'purchasable_type' => Track::class,

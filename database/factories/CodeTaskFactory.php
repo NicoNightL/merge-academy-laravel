@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Learning\CodeTask;
 use App\Models\Catalog\Lesson;
+use App\Models\Learning\CodeTask;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CodeTaskFactory extends Factory

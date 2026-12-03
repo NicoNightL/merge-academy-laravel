@@ -4,8 +4,8 @@ namespace Database\Factories;
 
 use App\Enums\OrderStatus;
 use App\Enums\OrderType;
-use App\Models\Commerce\Order;
 use App\Models\Auth\User;
+use App\Models\Commerce\Order;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class OrderFactory extends Factory
@@ -15,7 +15,7 @@ class OrderFactory extends Factory
     public function definition(): array
     {
         return [
-            'number' => 'ORD-' . fake()->unique()->numerify('########'),
+            'number' => 'ORD-'.fake()->unique()->numerify('########'),
             'user_id' => User::factory(),
             'status' => fake()->randomElement(OrderStatus::cases()),
             'type' => fake()->randomElement(OrderType::cases()),

@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Gamification\UserActivityDay;
 use App\Models\Auth\User;
+use App\Models\Gamification\UserActivityDay;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class UserActivityDayFactory extends Factory

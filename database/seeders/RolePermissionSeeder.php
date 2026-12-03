@@ -2,20 +2,22 @@
 
 namespace Database\Seeders;
 
+use App\Models\Auth\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use App\Models\Auth\User;
+use Spatie\Permission\PermissionRegistrar;
 
 class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
         // Reset cached roles and permissions
-        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         // Define permissions
         $permissions = [
+            'admin.access', 'admin.dashboard',
             'view sections', 'create sections', 'edit sections', 'delete sections',
             'view tracks', 'create tracks', 'edit tracks', 'delete tracks', 'publish tracks', 'feature tracks',
             'view modules', 'create modules', 'edit modules', 'delete modules',
@@ -75,6 +77,7 @@ class RolePermissionSeeder extends Seeder
 
         // Assign admin permissions
         $adminPerms = [
+            'admin.access', 'admin.dashboard',
             'view sections', 'create sections', 'edit sections',
             'view tracks', 'create tracks', 'edit tracks', 'publish tracks', 'feature tracks',
             'view modules', 'create modules', 'edit modules',
@@ -176,13 +179,13 @@ class RolePermissionSeeder extends Seeder
                     'is_active' => true,
                 ]
             );
-            
+
             // Assign role directly via DB to avoid guard issues
             $roleId = DB::table('roles')
                 ->where('name', $userData['role'])
                 ->where('guard_name', 'web')
                 ->value('id');
-            
+
             if ($roleId) {
                 DB::table('model_has_roles')->upsert([
                     'role_id' => $roleId,

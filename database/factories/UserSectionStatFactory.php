@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Gamification\UserSectionStat;
 use App\Models\Auth\User;
 use App\Models\Catalog\Section;
+use App\Models\Gamification\UserSectionStat;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class UserSectionStatFactory extends Factory

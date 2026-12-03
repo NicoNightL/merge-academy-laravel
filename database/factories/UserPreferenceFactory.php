@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Service\UserPreference;
 use App\Models\Auth\User;
+use App\Models\Service\UserPreference;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class UserPreferenceFactory extends Factory

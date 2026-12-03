@@ -3,9 +3,9 @@
 namespace Database\Factories;
 
 use App\Enums\LessonProgressStatus;
-use App\Models\Learning\LessonProgress;
-use App\Models\Learning\Enrollment;
 use App\Models\Catalog\Lesson;
+use App\Models\Learning\Enrollment;
+use App\Models\Learning\LessonProgress;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class LessonProgressFactory extends Factory
@@ -15,7 +15,7 @@ class LessonProgressFactory extends Factory
     public function definition(): array
     {
         $status = fake()->randomElement(LessonProgressStatus::cases());
-        
+
         return [
             'enrollment_id' => Enrollment::factory(),
             'lesson_id' => Lesson::factory(),
