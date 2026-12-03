@@ -21,19 +21,19 @@
             @auth
                 <div class="profile-container" role="region" aria-label="Профиль пользователя">
                     <button class="btn-profile" id="profileBtn" title="Профиль" aria-expanded="false" aria-haspopup="true">
-                        @if (auth()->user()->avatar_type === 'image')
-                            <img src="{{ asset('uploads/avatars/' . auth()->user()->avatar_value) }}" alt="Аватар" class="avatar-image">
+                        @if (auth()->user()->avatar_url)
+                            <img src="{{ auth()->user()->avatar_url }}" alt="Аватар" class="avatar-image">
                         @else
-                            <x-bi-person-circle class="avatar-icon" />
+                            <span class="avatar-initials">{{ auth()->user()->avatar_initials }}</span>
                         @endif
                     </button>
                     <div class="dropdown-menu" id="dropdownMenu" role="menu" aria-orientation="vertical">
                         <div class="dropdown-header">
                             <div class="dropdown-user-avatar">
-                                @if (auth()->user()->avatar_type === 'image')
-                                    <img src="{{ asset('uploads/avatars/' . auth()->user()->avatar_value) }}" alt="Аватар">
+                                @if (auth()->user()->avatar_url)
+                                    <img src="{{ auth()->user()->avatar_url }}" alt="Аватар">
                                 @else
-                                    <x-bi-person-circle class="dropdown-avatar-icon" />
+                                    <span class="dropdown-avatar-initials">{{ auth()->user()->avatar_initials }}</span>
                                 @endif
                             </div>
                             <div class="dropdown-user-info">

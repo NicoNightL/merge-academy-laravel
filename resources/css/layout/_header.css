@@ -89,6 +89,22 @@
     .btn-profile:hover .avatar-icon {
         color: #f3f3f3;
     }
+    .btn-profile .avatar-initials {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #fff;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+    
+    .dropdown-user-avatar .dropdown-avatar-initials {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #fff;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+
 
     /* Dropdown menu - dark theme matching welcome page */
     .dropdown-menu {

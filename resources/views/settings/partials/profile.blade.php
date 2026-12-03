@@ -12,11 +12,11 @@
             <div class="settings-form-row">
                 <div class="settings-avatar-section">
                     <div class="settings-avatar-preview">
-                        @if (auth()->user()->avatar_type === 'image')
-                            <img src="{{ asset('uploads/avatars/' . auth()->user()->avatar_value) }}" alt="Текущий аватар" class="settings-avatar-image">
+                        @if (auth()->user()->avatar_url)
+                            <img src="{{ auth()->user()->avatar_url }}" alt="Текущий аватар" class="settings-avatar-image">
                         @else
                             <div class="settings-avatar-placeholder">
-                                <x-bi-person-circle class="settings-avatar-icon" />
+                                <span class="settings-avatar-initials">{{ auth()->user()->avatar_initials }}</span>
                             </div>
                         @endif
                     </div>
@@ -25,6 +25,15 @@
                         <span>Загрузить аватар</span>
                     </label>
                     <input type="file" id="avatar" name="avatar" accept="image/*" class="settings-file-input" hidden>
+                    
+                    @if (auth()->user()->avatar_type === 'image' && auth()->user()->avatar_value)
+                        <button type="submit" name="remove_avatar" value="1" class="settings-avatar-remove" 
+                                onclick="return confirm('Удалить аватар? Будут использованы инициалы.')">
+                            <x-bi-trash class="settings-avatar-remove-icon" />
+                            <span>Удалить аватар</span>
+                        </button>
+                    @endif
+                    
                     <p class="settings-avatar-hint">JPG, PNG или WebP. Максимум 2 МБ.</p>
                 </div>
 
