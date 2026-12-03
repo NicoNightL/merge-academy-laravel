@@ -731,6 +731,31 @@
     </section>
 
 
+
+    <!-- Vanta.js Dots Background -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof VANTA !== 'undefined' && document.querySelector('.welcome-hero')) {
+                VANTA.DOTS({
+                    el: ".welcome-hero",
+                    mouseControls: true,
+                    touchControls: true,
+                    gyroControls: false,
+                    minHeight: 200.00,
+                    minWidth: 200.00,
+                    scale: 1.00,
+                    scaleMobile: 1.00,
+                    spacing: 30.00,
+                    showLines: false,
+                    color: 0x6366f1,
+                    backgroundColor: 0x0b1622,
+                    color2: 0xa855f7
+                });
+            }
+        });
+    </script>
 @vite(['resources/js/welcome.js'])@endsection
 
 

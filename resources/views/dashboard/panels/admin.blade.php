@@ -129,7 +129,7 @@
             <p class="dashboard-action-text">Управление доступом и правами</p>
         </a>
 
-        <a href="#" class="dashboard-action-card">
+        <a href="{{ route('settings') }}" class="dashboard-action-card">
             <div class="dashboard-action-icon dashboard-action-icon--settings">
                 <x-bi-gear class="dashboard-action-icon-svg" />
             </div>

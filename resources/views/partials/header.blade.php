@@ -52,7 +52,7 @@
                         <a href="#" class="dropdown-item" role="menuitem">
                             <x-bi-trophy class="dropdown-icon" /> Достижения
                         </a>
-                        <a href="#" class="dropdown-item" role="menuitem">
+                        <a href="{{ route('settings') }}" class="dropdown-item" role="menuitem">
                             <x-bi-gear class="dropdown-icon" /> Настройки
                         </a>
                         @can('admin.access')

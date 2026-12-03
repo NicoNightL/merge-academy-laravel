@@ -28,6 +28,7 @@
 @import './pages/_courses.css';
 @import './pages/_course-detail.css';
 @import './pages/_auth.css';
+@import './pages/_settings.css';
 
 /* Import utilities */
 @import './utilities/_colors.css';
