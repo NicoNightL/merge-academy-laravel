@@ -56,7 +56,7 @@ class DashboardScreen extends Screen
                 'promo_codes' => PromoCode::count(),
                 'achievements' => Achievement::count(),
                 'certificates' => Certificate::count(),
-                'total_xp_awarded' => XpEvent::sum('amount'),
+                'total_xp_awarded' => XpEvent::sum('xp_amount'),
             ],
             'recent_users' => User::latest()->take(5)->get(),
             'recent_orders' => Order::latest()->take(5)->get(),
@@ -71,139 +71,155 @@ class DashboardScreen extends Screen
 
     public function layout(): iterable
     {
-        return [
-            Rows::make([
-                // Stats cards row 1
-                Input::make('stats.users')
-                    ->title('Total Users')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('All registered users'),
+        // Stats rows using anonymous class extending Rows
+        $statsRows = new class extends Rows
+        {
+            public function fields(): iterable
+            {
+                return [
+                    Input::make('stats.users')
+                        ->title('Total Users')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('All registered users'),
 
-                Input::make('stats.active_users')
-                    ->title('Active Users')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Users with is_active = true'),
+                    Input::make('stats.active_users')
+                        ->title('Active Users')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Users with is_active = true'),
 
-                Input::make('stats.sections')
-                    ->title('Sections')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Creative categories'),
+                    Input::make('stats.sections')
+                        ->title('Sections')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Creative categories'),
 
-                Input::make('stats.tracks')
-                    ->title('Tracks')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Learning tracks'),
+                    Input::make('stats.tracks')
+                        ->title('Tracks')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Learning tracks'),
 
-                Input::make('stats.published_tracks')
-                    ->title('Published Tracks')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Tracks available to students'),
+                    Input::make('stats.published_tracks')
+                        ->title('Published Tracks')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Tracks available to students'),
 
-                Input::make('stats.modules')
-                    ->title('Modules')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Course modules'),
+                    Input::make('stats.modules')
+                        ->title('Modules')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Course modules'),
 
-                Input::make('stats.lessons')
-                    ->title('Lessons')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('All lessons'),
+                    Input::make('stats.lessons')
+                        ->title('Lessons')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('All lessons'),
 
-                Input::make('stats.code_tasks')
-                    ->title('Code Tasks')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Programming exercises'),
+                    Input::make('stats.code_tasks')
+                        ->title('Code Tasks')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Programming exercises'),
 
-                Input::make('stats.quiz_questions')
-                    ->title('Quiz Questions')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Quiz questions'),
+                    Input::make('stats.quiz_questions')
+                        ->title('Quiz Questions')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Quiz questions'),
 
-                Input::make('stats.enrollments')
-                    ->title('Total Enrollments')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('All enrollments'),
+                    Input::make('stats.enrollments')
+                        ->title('Total Enrollments')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('All enrollments'),
 
-                Input::make('stats.active_enrollments')
-                    ->title('Active Enrollments')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Currently active enrollments'),
+                    Input::make('stats.active_enrollments')
+                        ->title('Active Enrollments')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Currently active enrollments'),
 
-                Input::make('stats.orders')
-                    ->title('Orders')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('All orders'),
+                    Input::make('stats.orders')
+                        ->title('Orders')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('All orders'),
 
-                Input::make('stats.pending_orders')
-                    ->title('Pending Orders')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Orders awaiting payment'),
+                    Input::make('stats.pending_orders')
+                        ->title('Pending Orders')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Orders awaiting payment'),
 
-                Input::make('stats.payments')
-                    ->title('Payments')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('All payments'),
+                    Input::make('stats.payments')
+                        ->title('Payments')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('All payments'),
 
-                Input::make('stats.successful_payments')
-                    ->title('Successful Payments')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Completed payments'),
+                    Input::make('stats.successful_payments')
+                        ->title('Successful Payments')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Completed payments'),
 
-                Input::make('stats.promo_codes')
-                    ->title('Promo Codes')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Active promo codes'),
+                    Input::make('stats.promo_codes')
+                        ->title('Promo Codes')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Active promo codes'),
 
-                Input::make('stats.achievements')
-                    ->title('Achievements')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Available achievements'),
+                    Input::make('stats.achievements')
+                        ->title('Achievements')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Available achievements'),
 
-                Input::make('stats.certificates')
-                    ->title('Certificates')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Issued certificates'),
+                    Input::make('stats.certificates')
+                        ->title('Certificates')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Issued certificates'),
 
-                Input::make('stats.total_xp_awarded')
-                    ->title('Total XP Awarded')
-                    ->type('number')
-                    ->readonly()
-                    ->popover('Sum of all XP events'),
-            ]),
+                    Input::make('stats.total_xp_awarded')
+                        ->title('Total XP Awarded')
+                        ->type('number')
+                        ->readonly()
+                        ->popover('Sum of all XP events'),
+                ];
+            }
+        };
 
-            // Recent Users Table
-            Table::make('recent_users')
-                ->title('Recent Users')
-                ->columns([
+        // Recent Users Table
+        $recentUsersTable = new class('recent_users') extends Table
+        {
+            protected $target = 'recent_users';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID'),
                     TD::make('name', 'Name'),
                     TD::make('email', 'Email'),
                     TD::make('created_at', 'Registered')
                         ->render(fn ($user) => $user->created_at?->diffForHumans()),
-                ]),
+                ];
+            }
+        };
+        $recentUsersTable->title('Recent Users');
 
-            // Recent Orders Table
-            Table::make('recent_orders')
-                ->title('Recent Orders')
-                ->columns([
+        // Recent Orders Table
+        $recentOrdersTable = new class('recent_orders') extends Table
+        {
+            protected $target = 'recent_orders';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID'),
                     TD::make('number', 'Order #'),
                     TD::make('user.email', 'User')
@@ -217,16 +233,22 @@ class DashboardScreen extends Screen
                             'cancelled' => 'danger',
                             'refunded' => 'info',
                             default => 'secondary',
-                        }.'">'.ucfirst($order->status).'</span>')
-                        ->html(),
+                        }.'">'.ucfirst($order->status).'</span>'),
                     TD::make('created_at', 'Created')
                         ->render(fn ($order) => $order->created_at?->diffForHumans()),
-                ]),
+                ];
+            }
+        };
+        $recentOrdersTable->title('Recent Orders');
 
-            // Recent Enrollments Table
-            Table::make('recent_enrollments')
-                ->title('Recent Enrollments')
-                ->columns([
+        // Recent Enrollments Table
+        $recentEnrollmentsTable = new class('recent_enrollments') extends Table
+        {
+            protected $target = 'recent_enrollments';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID'),
                     TD::make('user.name', 'Student')
                         ->render(fn ($enrollment) => $enrollment->user?->name ?? 'N/A'),
@@ -240,11 +262,19 @@ class DashboardScreen extends Screen
                             'cancelled' => 'danger',
                             'refunded' => 'info',
                             default => 'secondary',
-                        }.'">'.ucfirst($enrollment->status).'</span>')
-                        ->html(),
+                        }.'">'.ucfirst($enrollment->status).'</span>'),
                     TD::make('created_at', 'Enrolled')
                         ->render(fn ($enrollment) => $enrollment->created_at?->diffForHumans()),
-                ]),
+                ];
+            }
+        };
+        $recentEnrollmentsTable->title('Recent Enrollments');
+
+        return [
+            $statsRows,
+            $recentUsersTable,
+            $recentOrdersTable,
+            $recentEnrollmentsTable,
         ];
     }
 }

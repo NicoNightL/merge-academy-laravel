@@ -14,7 +14,7 @@ class UpdateModuleRequest extends FormRequest
     public function rules(): array
     {
         $moduleId = $this->route('module')->id ?? null;
-        
+
         return [
             'title' => 'sometimes|required|string|max:255',
             'description' => 'nullable|string',

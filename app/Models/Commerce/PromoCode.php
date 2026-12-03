@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class PromoCode extends Model
 {
-    use HasFactory;
+    use HasFactory, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'code',

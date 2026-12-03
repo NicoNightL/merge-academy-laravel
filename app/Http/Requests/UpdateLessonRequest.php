@@ -14,10 +14,10 @@ class UpdateLessonRequest extends FormRequest
     public function rules(): array
     {
         $lessonId = $this->route('lesson')->id ?? null;
-        
+
         return [
             'title' => 'sometimes|required|string|max:255',
-            'slug' => 'sometimes|required|string|max:100|unique:lessons,slug,' . $lessonId . ',id,module_id,' . $this->module_id,
+            'slug' => 'sometimes|required|string|max:100|unique:lessons,slug,'.$lessonId.',id,module_id,'.$this->module_id,
             'type' => 'sometimes|required|in:theory,video,quiz,code_task,field_task,assignment',
             'content' => 'nullable|array',
             'video_url' => 'nullable|url|max:500',

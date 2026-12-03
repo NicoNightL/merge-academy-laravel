@@ -20,17 +20,28 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Orchid\Screen\AsSource;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, HasRoles, Notifiable;
+    use AsSource, HasApiTokens, HasFactory, HasRoles, Notifiable;
 
     protected $guard = 'web';
 
     public function getGuardName(): string
     {
         return 'web';
+    }
+
+    /**
+     * Get the user presenter.
+     *
+     * @return \App\Orchid\Presenters\UserPresenter
+     */
+    public function presenter(): \App\Orchid\Presenters\UserPresenter
+    {
+        return new \App\Orchid\Presenters\UserPresenter($this);
     }
 
     protected $fillable = [
@@ -144,6 +155,33 @@ class User extends Authenticatable
     public function scopeWithStats($query)
     {
         return $query->with(['sectionStats', 'activityDays']);
+    }
+
+    // Accessors
+    public function getRoleNameAttribute(): ?string
+    {
+        $roles = $this->getRoleNames();
+        if ($roles->isEmpty()) {
+            return null;
+        }
+
+        // Priority order for role display
+        $priority = ['super-admin', 'admin', 'instructor', 'moderator', 'student'];
+
+        foreach ($priority as $role) {
+            if ($roles->contains($role)) {
+                return match ($role) {
+                    'super-admin' => 'Супер-администратор',
+                    'admin' => 'Администратор',
+                    'instructor' => 'Преподаватель',
+                    'moderator' => 'Модератор',
+                    'student' => 'Студент',
+                    default => $role,
+                };
+            }
+        }
+
+        return $roles->first();
     }
 
     // Orchid Access methods (replacing UserAccess trait)

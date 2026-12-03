@@ -4,15 +4,15 @@ namespace App\Orchid\Screens;
 
 use App\Models\Catalog\Module;
 use App\Models\Catalog\Track;
+use Illuminate\Http\Request;
 use Orchid\Screen\Actions\Button;
-use Orchid\Screen\Fields\Input;
-use Orchid\Screen\Fields\TextArea;
-use Orchid\Screen\Fields\Select;
-use Orchid\Screen\Fields\Number;
 use Orchid\Screen\Fields\DateTimer;
+use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Fields\Number;
+use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Fields\TextArea;
 use Orchid\Screen\Layouts\Rows;
 use Orchid\Screen\Screen;
-use Illuminate\Http\Request;
 
 class ModuleEditScreen extends Screen
 {
@@ -20,7 +20,7 @@ class ModuleEditScreen extends Screen
 
     public function name(): ?string
     {
-        return 'Edit Module: ' . ($this->module->title ?? '');
+        return 'Edit Module: '.($this->module->title ?? '');
     }
 
     public function description(): ?string
@@ -31,6 +31,7 @@ class ModuleEditScreen extends Screen
     public function query(Module $module): iterable
     {
         $this->module = $module;
+
         return [
             'module' => $module,
             'tracks' => Track::where('status', 'published')->orderBy('title')->get(['id', 'title']),
@@ -50,56 +51,63 @@ class ModuleEditScreen extends Screen
     public function layout(): iterable
     {
         return [
-            Rows::make([
-                Select::make('module.track_id')
-                    ->title('Track')
-                    ->fromModel(Track::where('status', 'published')->orderBy('title')->get(), 'title')
-                    ->required()
-                    ->value($this->module->track_id),
+            new class extends Rows
+            {
+                public function fields(): iterable
+                {
+                    return [
+                        Select::make('module.track_id')
+                            ->title('Track')
+                            ->fromModel(Track::where('status', 'published')->orderBy('title')->get(), 'title')
+                            ->required()
+                            ->value($this->module->track_id),
 
-                Input::make('module.title')
-                    ->title('Title')
-                    ->placeholder('Enter module title')
-                    ->required()
-                    ->value($this->module->title),
+                        Input::make('module.title')
+                            ->title('Title')
+                            ->placeholder('Enter module title')
+                            ->required()
+                            ->value($this->module->title),
 
-                TextArea::make('module.description')
-                    ->title('Description')
-                    ->placeholder('Module description')
-                    ->rows(3)
-                    ->value($this->module->description),
+                        TextArea::make('module.description')
+                            ->title('Description')
+                            ->placeholder('Module description')
+                            ->rows(3)
+                            ->value($this->module->description),
 
-                Number::make('module.sort_order')
-                    ->title('Sort Order')
-                    ->min(0)
-                    ->value($this->module->sort_order),
+                        Number::make('module.sort_order')
+                            ->title('Sort Order')
+                            ->min(0)
+                            ->value($this->module->sort_order ?? 0),
 
-                Select::make('module.status')
-                    ->title('Status')
-                    ->options([
-                        'draft' => 'Draft',
-                        'published' => 'Published',
-                        'archived' => 'Archived',
-                    ])
-                    ->required()
-                    ->value($this->module->status),
+                        Select::make('module.status')
+                            ->title('Status')
+                            ->options([
+                                'draft' => 'Draft',
+                                'published' => 'Published',
+                                'archived' => 'Archived',
+                            ])
+                            ->required()
+                            ->value($this->module->status),
 
-                TextArea::make('module.unlock_rule')
-                    ->title('Unlock Rule (JSON)')
-                    ->placeholder('{"type": "previous_module_completed", "module_id": 1}')
-                    ->rows(2)
-                    ->value(is_array($this->module->unlock_rule) ? json_encode($this->module->unlock_rule, JSON_PRETTY_PRINT) : ($this->module->unlock_rule ?? '')),
+                        TextArea::make('module.unlock_rule')
+                            ->title('Unlock Rule (JSON)')
+                            ->placeholder('{"type": "previous_module_completed", "module_id": 1}')
+                            ->rows(2)
+                            ->help('Module unlock conditions')
+                            ->value($this->module->unlock_rule),
 
-                DateTimer::make('module.available_at')
-                    ->title('Available At')
-                    ->format('YYYY-MM-DD HH:mm')
-                    ->allowEmpty()
-                    ->value($this->module->available_at?->format('Y-m-d H:i')),
-            ]),
+                        DateTimer::make('module.available_at')
+                            ->title('Available At')
+                            ->format('YYYY-MM-DD HH:mm')
+                            ->allowEmpty()
+                            ->value($this->module->available_at),
+                    ];
+                }
+            },
         ];
     }
 
-    public function asyncUpdate(Request $request, Module $module)
+    public function asyncEdit(Request $request)
     {
         $validated = $request->validate([
             'module.track_id' => 'required|exists:tracks,id',
@@ -107,16 +115,11 @@ class ModuleEditScreen extends Screen
             'module.description' => 'nullable|string',
             'module.sort_order' => 'nullable|integer|min:0',
             'module.status' => 'required|in:draft,published,archived',
-            'module.unlock_rule' => 'nullable|string',
+            'module.unlock_rule' => 'nullable|json',
             'module.available_at' => 'nullable|date',
         ]);
 
-        $data = $validated['module'];
-        if (isset($data['unlock_rule']) && is_string($data['unlock_rule'])) {
-            $data['unlock_rule'] = json_decode($data['unlock_rule'], true) ?? [];
-        }
-
-        $module->update($data);
+        $this->module->update($validated['module']);
 
         return redirect()->route('platform.modules')->with('success', 'Module updated successfully');
     }

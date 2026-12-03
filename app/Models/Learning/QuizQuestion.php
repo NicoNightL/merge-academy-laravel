@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class QuizQuestion extends Model
 {
-    use HasFactory;
+    use HasFactory, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'lesson_id',

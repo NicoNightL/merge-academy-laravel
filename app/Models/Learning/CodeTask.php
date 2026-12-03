@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CodeTask extends Model
 {
-    use HasFactory;
+    use HasFactory, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'lesson_id',

@@ -3,15 +3,15 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Catalog\Section;
+use Illuminate\Http\Request;
 use Orchid\Screen\Actions\Button;
-use Orchid\Screen\Fields\Input;
-use Orchid\Screen\Fields\TextArea;
 use Orchid\Screen\Fields\Color;
-use Orchid\Screen\Fields\Switcher;
+use Orchid\Screen\Fields\Input;
 use Orchid\Screen\Fields\Number;
+use Orchid\Screen\Fields\Switcher;
+use Orchid\Screen\Fields\TextArea;
 use Orchid\Screen\Layouts\Rows;
 use Orchid\Screen\Screen;
-use Illuminate\Http\Request;
 
 class SectionCreateScreen extends Screen
 {
@@ -43,44 +43,50 @@ class SectionCreateScreen extends Screen
     public function layout(): iterable
     {
         return [
-            Rows::make([
-                Input::make('section.title')
-                    ->title('Title')
-                    ->placeholder('Enter section title')
-                    ->required(),
+            new class extends Rows
+            {
+                public function fields(): iterable
+                {
+                    return [
+                        Input::make('section.title')
+                            ->title('Title')
+                            ->placeholder('Enter section title')
+                            ->required(),
 
-                Input::make('section.slug')
-                    ->title('Slug')
-                    ->placeholder('Enter unique slug (e.g., web-design)')
-                    ->required()
-                    ->help('Unique identifier for URLs'),
+                        Input::make('section.slug')
+                            ->title('Slug')
+                            ->placeholder('Enter unique slug (e.g., web-design)')
+                            ->required()
+                            ->help('Unique identifier for URLs'),
 
-                TextArea::make('section.description')
-                    ->title('Description')
-                    ->placeholder('Section description')
-                    ->rows(3),
+                        TextArea::make('section.description')
+                            ->title('Description')
+                            ->placeholder('Section description')
+                            ->rows(3),
 
-                Input::make('section.icon')
-                    ->title('Icon')
-                    ->placeholder('Icon class (e.g., bi-palette)')
-                    ->help('Bootstrap Icons class name'),
+                        Input::make('section.icon')
+                            ->title('Icon')
+                            ->placeholder('Icon class (e.g., bi-palette)')
+                            ->help('Bootstrap Icons class name'),
 
-                Color::make('section.color')
-                    ->title('Color')
-                    ->placeholder('#6366f1')
-                    ->help('Section theme color'),
+                        Color::make('section.color')
+                            ->title('Color')
+                            ->placeholder('#6366f1')
+                            ->help('Section theme color'),
 
-                Number::make('section.sort_order')
-                    ->title('Sort Order')
-                    ->min(0)
-                    ->value(0)
-                    ->help('Display order (lower first)'),
+                        Number::make('section.sort_order')
+                            ->title('Sort Order')
+                            ->min(0)
+                            ->value(0)
+                            ->help('Display order (lower first)'),
 
-                Switcher::make('section.is_active')
-                    ->title('Active')
-                    ->sendTrueOrFalse()
-                    ->value(true),
-            ]),
+                        Switcher::make('section.is_active')
+                            ->title('Active')
+                            ->sendTrueOrFalse()
+                            ->value(true),
+                    ];
+                }
+            },
         ];
     }
 

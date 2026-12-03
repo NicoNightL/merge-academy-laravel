@@ -3,11 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Learning\CodeTask;
-use App\Models\Learning\Lesson;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class CodeTaskScreen extends Screen
 {
@@ -41,9 +40,13 @@ class CodeTaskScreen extends Screen
 
     public function layout(): iterable
     {
-        return [
-            Table::make('codeTasks')
-                ->columns([
+        $table = new class('codeTasks') extends Table
+        {
+            protected $target = 'codeTasks';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('description', 'Description')->limit(80),
                     TD::make('lesson.title', 'Lesson')->sort(),
@@ -55,15 +58,19 @@ class CodeTaskScreen extends Screen
                             ->route('platform.code-task.edit', $ct->id)
                             ->icon('pencil')
                             ->class('btn btn-sm btn-outline-primary me-1')
-                            ->toHtml() .
-                               Link::make('Delete')
+                            ->toHtml().
+                        Link::make('Delete')
                             ->route('platform.code-task.destroy', $ct->id)
                             ->icon('trash')
                             ->class('btn btn-sm btn-outline-danger')
                             ->confirm('Are you sure you want to delete this code task?')
                             ->toHtml();
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Code Tasks');
+
+        return [$table];
     }
 }

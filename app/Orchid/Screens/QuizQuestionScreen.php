@@ -3,11 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Learning\QuizQuestion;
-use App\Models\Learning\Lesson;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class QuizQuestionScreen extends Screen
 {
@@ -42,9 +41,13 @@ class QuizQuestionScreen extends Screen
 
     public function layout(): iterable
     {
-        return [
-            Table::make('questions')
-                ->columns([
+        $table = new class('questions') extends Table
+        {
+            protected $target = 'questions';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('question', 'Question')->limit(80),
                     TD::make('lesson.title', 'Lesson')->sort(),
@@ -59,15 +62,19 @@ class QuizQuestionScreen extends Screen
                             ->route('platform.quiz-question.edit', $q->id)
                             ->icon('pencil')
                             ->class('btn btn-sm btn-outline-primary me-1')
-                            ->toHtml() .
-                               Link::make('Delete')
+                            ->toHtml().
+                        Link::make('Delete')
                             ->route('platform.quiz-question.destroy', $q->id)
                             ->icon('trash')
                             ->class('btn btn-sm btn-outline-danger')
                             ->confirm('Are you sure you want to delete this question?')
                             ->toHtml();
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Quiz Questions');
+
+        return [$table];
     }
 }

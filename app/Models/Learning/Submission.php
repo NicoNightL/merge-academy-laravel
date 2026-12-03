@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Submission extends Model
 {
-    use HasFactory;
+    use HasFactory, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'user_id',

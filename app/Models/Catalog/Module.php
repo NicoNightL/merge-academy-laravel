@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Module extends Model
 {
-    use HasFactory;
+    use HasFactory, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'track_id',

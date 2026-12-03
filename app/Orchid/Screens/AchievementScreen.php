@@ -3,11 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Gamification\Achievement;
-use App\Models\Catalog\Section;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class AchievementScreen extends Screen
 {
@@ -42,9 +41,13 @@ class AchievementScreen extends Screen
 
     public function layout(): iterable
     {
-        return [
-            Table::make('achievements')
-                ->columns([
+        $table = new class('achievements') extends Table
+        {
+            protected $target = 'achievements';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('code', 'Code')->sort()->width('120px'),
                     TD::make('name', 'Name')->sort(),
@@ -58,13 +61,14 @@ class AchievementScreen extends Screen
                             'legendary' => 'danger',
                         ];
                         $color = $colors[$a->rarity] ?? 'secondary';
-                        return '<span class="badge badge-' . $color . '">' . ucfirst($a->rarity) . '</span>';
+
+                        return '<span class="badge badge-'.$color.'">'.ucfirst($a->rarity).'</span>';
                     }),
                     TD::make('xp_reward', 'XP Reward')->width('100px'),
                     TD::make('is_active', 'Active')->width('80px')->render(function (Achievement $a) {
-                        return $a->is_active 
-                            ? '<span class="badge badge-success">Yes</span>' 
-                            : '<span class="badge badge-secondary">No</span>';
+                        return $a->is_active
+                        ? '<span class="badge badge-success">Yes</span>'
+                        : '<span class="badge badge-secondary">No</span>';
                     }),
                     TD::make('created_at', 'Created')->sort()->width('180px'),
                     TD::make('actions', 'Actions')->width('150px')->render(function (Achievement $a) {
@@ -72,15 +76,19 @@ class AchievementScreen extends Screen
                             ->route('platform.achievement.edit', $a->id)
                             ->icon('pencil')
                             ->class('btn btn-sm btn-outline-primary me-1')
-                            ->toHtml() .
-                               Link::make('Delete')
+                            ->toHtml().
+                        Link::make('Delete')
                             ->route('platform.achievement.destroy', $a->id)
                             ->icon('trash')
                             ->class('btn btn-sm btn-outline-danger')
                             ->confirm('Are you sure you want to delete this achievement?')
                             ->toHtml();
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Achievements');
+
+        return [$table];
     }
 }

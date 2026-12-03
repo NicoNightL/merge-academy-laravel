@@ -14,9 +14,9 @@ class UpdatePromoCodeRequest extends FormRequest
     public function rules(): array
     {
         $promoCodeId = $this->route('promoCode')->id ?? null;
-        
+
         return [
-            'code' => 'sometimes|required|string|max:32|unique:promo_codes,code,' . $promoCodeId,
+            'code' => 'sometimes|required|string|max:32|unique:promo_codes,code,'.$promoCodeId,
             'name' => 'sometimes|required|string|max:255',
             'description' => 'nullable|string',
             'type' => 'sometimes|required|in:percentage,fixed_amount',

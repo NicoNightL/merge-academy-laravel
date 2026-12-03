@@ -3,12 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Learning\Enrollment;
-use App\Models\Auth\User;
-use App\Models\Catalog\Track;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class EnrollmentScreen extends Screen
 {
@@ -32,11 +30,17 @@ class EnrollmentScreen extends Screen
         ];
     }
 
+    public function commandBar(): iterable {}
+
     public function layout(): iterable
     {
-        return [
-            Table::make('enrollments')
-                ->columns([
+        $table = new class('enrollments') extends Table
+        {
+            protected $target = 'enrollments';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('user.name', 'Student')->sort(),
                     TD::make('track.title', 'Track')->sort(),
@@ -49,13 +53,14 @@ class EnrollmentScreen extends Screen
                             'refunded' => 'danger',
                         ];
                         $color = $colors[$e->status] ?? 'secondary';
-                        return '<span class="badge badge-' . $color . '">' . ucfirst($e->status) . '</span>';
+
+                        return '<span class="badge badge-'.$color.'">'.ucfirst($e->status).'</span>';
                     }),
                     TD::make('progress', 'Progress')->width('100px')->render(function (Enrollment $e) {
-                        return '<div class="progress" style="height: 20px;"><div class="progress-bar" role="progressbar" style="width: ' . $e->progress . '%" aria-valuenow="' . $e->progress . '" aria-valuemin="0" aria-valuemax="100">' . $e->progress . '%</div></div>';
+                        return '<div class="progress" style="height: 20px;"><div class="progress-bar" role="progressbar" style="width: '.$e->progress.'%" aria-valuenow="'.$e->progress.'" aria-valuemin="0" aria-valuemax="100">'.$e->progress.'%</div></div>';
                     }),
                     TD::make('completed_lessons', 'Completed')->width('100px')->render(function (Enrollment $e) {
-                        return $e->completed_lessons . ' / ' . $e->total_lessons;
+                        return $e->completed_lessons.' / '.$e->total_lessons;
                     }),
                     TD::make('started_at', 'Started')->sort()->width('180px'),
                     TD::make('completed_at', 'Completed')->sort()->width('180px'),
@@ -66,7 +71,11 @@ class EnrollmentScreen extends Screen
                             ->class('btn btn-sm btn-outline-primary')
                             ->toHtml();
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Enrollments');
+
+        return [$table];
     }
 }

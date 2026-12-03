@@ -2,16 +2,15 @@
 
 namespace App\Orchid\Screens;
 
-use App\Models\Learning\QuizQuestion;
 use App\Models\Learning\Lesson;
+use App\Models\Learning\QuizQuestion;
+use Illuminate\Http\Request;
 use Orchid\Screen\Actions\Button;
-use Orchid\Screen\Fields\Input;
-use Orchid\Screen\Fields\TextArea;
-use Orchid\Screen\Fields\Select;
 use Orchid\Screen\Fields\Number;
+use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Fields\TextArea;
 use Orchid\Screen\Layouts\Rows;
 use Orchid\Screen\Screen;
-use Illuminate\Http\Request;
 
 class QuizQuestionCreateScreen extends Screen
 {
@@ -22,22 +21,20 @@ class QuizQuestionCreateScreen extends Screen
 
     public function description(): ?string
     {
-        return 'Create a new quiz question';
+        return 'Create a new quiz question for a lesson';
     }
 
     public function query(): iterable
     {
         return [
-            'lessons' => Lesson::where('type', 'quiz')->where('status', 'published')->with('module.track')->get()->mapWithKeys(function ($lesson) {
-                return [$lesson->id => $lesson->module->track->title . ' / ' . $lesson->module->title . ' / ' . $lesson->title];
-            }),
+            'lessons' => Lesson::where('type', 'quiz')->orderBy('title')->get(['id', 'title']),
         ];
     }
 
     public function commandBar(): iterable
     {
         return [
-            Button::make('Back to Questions')
+            Button::make('Back to Quiz Questions')
                 ->icon('arrow-left')
                 ->route('platform.quiz-questions')
                 ->method('redirect'),
@@ -47,72 +44,72 @@ class QuizQuestionCreateScreen extends Screen
     public function layout(): iterable
     {
         return [
-            Rows::make([
-                Select::make('question.lesson_id')
-                    ->title('Lesson')
-                    ->fromModel(Lesson::where('type', 'quiz')->where('status', 'published')->with('module.track')->get()->mapWithKeys(function ($lesson) {
-                        return [$lesson->id => $lesson->module->track->title . ' / ' . $lesson->module->title . ' / ' . $lesson->title];
-                    }))
-                    ->required(),
+            new class extends Rows
+            {
+                public function fields(): iterable
+                {
+                    return [
+                        Select::make('quiz_question.lesson_id')
+                            ->title('Lesson')
+                            ->fromModel(Lesson::where('type', 'quiz')->orderBy('title')->get(), 'title')
+                            ->required(),
 
-                TextArea::make('question.question')
-                    ->title('Question')
-                    ->placeholder('Enter the question')
-                    ->rows(3)
-                    ->required(),
+                        TextArea::make('quiz_question.question')
+                            ->title('Question')
+                            ->placeholder('Enter the question text')
+                            ->required()
+                            ->rows(3),
 
-                Select::make('question.type')
-                    ->title('Question Type')
-                    ->options([
-                        'single' => 'Single Choice',
-                        'multiple' => 'Multiple Choice',
-                        'true_false' => 'True/False',
-                    ])
-                    ->required()
-                    ->value('single'),
+                        TextArea::make('quiz_question.options')
+                            ->title('Options (JSON)')
+                            ->placeholder('[{"text": "Option A", "is_correct": true}, {"text": "Option B", "is_correct": false}]')
+                            ->required()
+                            ->rows(5)
+                            ->help('Array of options with text and is_correct boolean'),
 
-                TextArea::make('question.explanation')
-                    ->title('Explanation')
-                    ->placeholder('Explanation shown after answering')
-                    ->rows(2),
+                        Select::make('quiz_question.type')
+                            ->title('Question Type')
+                            ->options([
+                                'single' => 'Single Choice',
+                                'multiple' => 'Multiple Choice',
+                            ])
+                            ->required()
+                            ->value('single'),
 
-                Number::make('question.sort_order')
-                    ->title('Sort Order')
-                    ->min(0)
-                    ->value(0),
+                        Number::make('quiz_question.points')
+                            ->title('Points')
+                            ->min(0)
+                            ->value(1),
 
-                Number::make('question.score')
-                    ->title('Score')
-                    ->min(0)
-                    ->value(10),
+                        Number::make('quiz_question.sort_order')
+                            ->title('Sort Order')
+                            ->min(0)
+                            ->value(0),
 
-                TextArea::make('question.settings')
-                    ->title('Settings (JSON)')
-                    ->placeholder('{"shuffle_options": true}')
-                    ->rows(2),
-            ]),
+                        Switcher::make('quiz_question.is_active')
+                            ->title('Active')
+                            ->sendTrueOrFalse()
+                            ->value(true),
+                    ];
+                }
+            },
         ];
     }
 
     public function asyncCreate(Request $request)
     {
         $validated = $request->validate([
-            'question.lesson_id' => 'required|exists:lessons,id',
-            'question.question' => 'required|string',
-            'question.type' => 'required|in:single,multiple,true_false',
-            'question.explanation' => 'nullable|string',
-            'question.sort_order' => 'nullable|integer|min:0',
-            'question.score' => 'nullable|integer|min:0',
-            'question.settings' => 'nullable|string',
+            'quiz_question.lesson_id' => 'required|exists:lessons,id',
+            'quiz_question.question' => 'required|string',
+            'quiz_question.options' => 'required|json',
+            'quiz_question.type' => 'required|in:single,multiple',
+            'quiz_question.points' => 'required|integer|min:0',
+            'quiz_question.sort_order' => 'nullable|integer|min:0',
+            'quiz_question.is_active' => 'nullable|boolean',
         ]);
 
-        $data = $validated['question'];
-        if (isset($data['settings']) && is_string($data['settings'])) {
-            $data['settings'] = json_decode($data['settings'], true) ?? [];
-        }
+        QuizQuestion::create($validated['quiz_question']);
 
-        QuizQuestion::create($data);
-
-        return redirect()->route('platform.quiz-questions')->with('success', 'Question created successfully');
+        return redirect()->route('platform.quiz-questions')->with('success', 'Quiz question created successfully');
     }
 }

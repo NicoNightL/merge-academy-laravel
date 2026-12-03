@@ -16,7 +16,7 @@ use Spatie\Tags\HasTags;
 
 class Lesson extends Model implements HasMedia
 {
-    use HasFactory, HasTags, InteractsWithMedia;
+    use HasFactory, HasTags, InteractsWithMedia, \Orchid\Screen\AsSource;
 
     protected $table = 'lessons';
 

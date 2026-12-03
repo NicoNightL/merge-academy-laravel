@@ -18,7 +18,7 @@ use Spatie\Tags\HasTags;
 
 class Track extends Model
 {
-    use HasFactory, HasTags;
+    use HasFactory, HasTags, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'section_id',

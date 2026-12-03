@@ -12,7 +12,7 @@ use Spatie\Tags\HasTags;
 
 class Section extends Model
 {
-    use HasFactory, HasTags;
+    use HasFactory, HasTags, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'code',

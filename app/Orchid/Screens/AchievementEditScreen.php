@@ -2,17 +2,17 @@
 
 namespace App\Orchid\Screens;
 
-use App\Models\Gamification\Achievement;
 use App\Models\Catalog\Section;
+use App\Models\Gamification\Achievement;
+use Illuminate\Http\Request;
 use Orchid\Screen\Actions\Button;
 use Orchid\Screen\Fields\Input;
-use Orchid\Screen\Fields\TextArea;
+use Orchid\Screen\Fields\Number;
 use Orchid\Screen\Fields\Select;
 use Orchid\Screen\Fields\Switcher;
-use Orchid\Screen\Fields\Number;
+use Orchid\Screen\Fields\TextArea;
 use Orchid\Screen\Layouts\Rows;
 use Orchid\Screen\Screen;
-use Illuminate\Http\Request;
 
 class AchievementEditScreen extends Screen
 {
@@ -20,20 +20,21 @@ class AchievementEditScreen extends Screen
 
     public function name(): ?string
     {
-        return 'Edit Achievement: ' . ($this->achievement->name ?? '');
+        return 'Edit Achievement: '.($this->achievement->title ?? '');
     }
 
     public function description(): ?string
     {
-        return 'Update achievement';
+        return 'Update achievement details';
     }
 
     public function query(Achievement $achievement): iterable
     {
         $this->achievement = $achievement;
+
         return [
             'achievement' => $achievement,
-            'sections' => Section::orderBy('sort_order')->get(['id', 'title']),
+            'sections' => Section::where('is_active', true)->orderBy('title')->get(['id', 'title']),
         ];
     }
 
@@ -50,89 +51,81 @@ class AchievementEditScreen extends Screen
     public function layout(): iterable
     {
         return [
-            Rows::make([
-                Input::make('achievement.code')
-                    ->title('Code')
-                    ->placeholder('Unique code')
-                    ->required()
-                    ->maxlength(64)
-                    ->value($this->achievement->code),
+            new class extends Rows
+            {
+                public function fields(): iterable
+                {
+                    return [
+                        Input::make('achievement.title')
+                            ->title('Title')
+                            ->placeholder('Enter achievement title')
+                            ->required()
+                            ->value($this->achievement->title),
 
-                Input::make('achievement.name')
-                    ->title('Name')
-                    ->placeholder('Achievement name')
-                    ->required()
-                    ->value($this->achievement->name),
+                        TextArea::make('achievement.description')
+                            ->title('Description')
+                            ->placeholder('Achievement description')
+                            ->rows(3)
+                            ->value($this->achievement->description),
 
-                TextArea::make('achievement.description')
-                    ->title('Description')
-                    ->placeholder('What this achievement is for')
-                    ->rows(3)
-                    ->value($this->achievement->description),
+                        Input::make('achievement.icon')
+                            ->title('Icon')
+                            ->placeholder('Icon class (e.g., bi-trophy)')
+                            ->help('Bootstrap Icons class name')
+                            ->value($this->achievement->icon),
 
-                Input::make('achievement.icon')
-                    ->title('Icon')
-                    ->placeholder('bi-trophy')
-                    ->value($this->achievement->icon),
+                        Select::make('achievement.rarity')
+                            ->title('Rarity')
+                            ->options([
+                                'common' => 'Common',
+                                'uncommon' => 'Uncommon',
+                                'rare' => 'Rare',
+                                'epic' => 'Epic',
+                                'legendary' => 'Legendary',
+                            ])
+                            ->required()
+                            ->value($this->achievement->rarity),
 
-                Select::make('achievement.rarity')
-                    ->title('Rarity')
-                    ->options([
-                        'common' => 'Common',
-                        'uncommon' => 'Uncommon',
-                        'rare' => 'Rare',
-                        'epic' => 'Epic',
-                        'legendary' => 'Legendary',
-                    ])
-                    ->required()
-                    ->value($this->achievement->rarity),
+                        Number::make('achievement.xp_reward')
+                            ->title('XP Reward')
+                            ->min(0)
+                            ->value($this->achievement->xp_reward ?? 0),
 
-                Select::make('achievement.section_id')
-                    ->title('Section')
-                    ->fromModel(Section::orderBy('sort_order')->get(), 'title')
-                    ->empty('Global (no section)')
-                    ->value($this->achievement->section_id),
+                        Select::make('achievement.section_id')
+                            ->title('Section')
+                            ->fromModel(Section::where('is_active', true)->orderBy('title')->get(), 'title')
+                            ->empty('All sections')
+                            ->value($this->achievement->section_id),
 
-                TextArea::make('achievement.criteria')
-                    ->title('Criteria (JSON)')
-                    ->placeholder('{"type": "lessons_completed", "threshold": 10}')
-                    ->rows(3)
-                    ->required()
-                    ->value(is_array($this->achievement->criteria) ? json_encode($this->achievement->criteria, JSON_PRETTY_PRINT) : ($this->achievement->criteria ?? '')),
+                        Number::make('achievement.sort_order')
+                            ->title('Sort Order')
+                            ->min(0)
+                            ->value($this->achievement->sort_order ?? 0),
 
-                Number::make('achievement.xp_reward')
-                    ->title('XP Reward')
-                    ->min(0)
-                    ->value($this->achievement->xp_reward),
-
-                Switcher::make('achievement.is_active')
-                    ->title('Active')
-                    ->sendTrueOrFalse()
-                    ->value($this->achievement->is_active),
-            ]),
+                        Switcher::make('achievement.is_active')
+                            ->title('Active')
+                            ->sendTrueOrFalse()
+                            ->value($this->achievement->is_active),
+                    ];
+                }
+            },
         ];
     }
 
-    public function asyncUpdate(Request $request, Achievement $achievement)
+    public function asyncEdit(Request $request)
     {
         $validated = $request->validate([
-            'achievement.code' => 'required|string|max:64|unique:achievements,code,' . $achievement->id,
-            'achievement.name' => 'required|string|max:255',
+            'achievement.title' => 'required|string|max:255',
             'achievement.description' => 'nullable|string',
             'achievement.icon' => 'nullable|string|max:64',
             'achievement.rarity' => 'required|in:common,uncommon,rare,epic,legendary',
+            'achievement.xp_reward' => 'required|integer|min:0',
             'achievement.section_id' => 'nullable|exists:sections,id',
-            'achievement.criteria' => 'required|string',
-            'achievement.xp_reward' => 'nullable|integer|min:0',
-            'achievement.is_active' => 'boolean',
+            'achievement.sort_order' => 'nullable|integer|min:0',
+            'achievement.is_active' => 'nullable|boolean',
         ]);
 
-        $data = $validated['achievement'];
-        if (isset($data['criteria']) && is_string($data['criteria'])) {
-            $data['criteria'] = json_decode($data['criteria'], true) ?? [];
-        }
-
-        $achievement->update($data);
+        $this->achievement->update($validated['achievement']);
 
         return redirect()->route('platform.achievements')->with('success', 'Achievement updated successfully');
     }

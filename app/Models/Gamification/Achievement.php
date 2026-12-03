@@ -13,7 +13,7 @@ use Spatie\Tags\HasTags;
 
 class Achievement extends Model
 {
-    use HasFactory, HasTags;
+    use HasFactory, HasTags, \Orchid\Screen\AsSource;
 
     protected $fillable = [
         'code',

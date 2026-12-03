@@ -2,17 +2,18 @@
 
 namespace App\Orchid\Screens;
 
-use App\Models\Learning\Lesson;
 use App\Models\Catalog\Module;
+use App\Models\Learning\Lesson;
+use Illuminate\Http\Request;
 use Orchid\Screen\Actions\Button;
+use Orchid\Screen\Fields\Color;
 use Orchid\Screen\Fields\Input;
-use Orchid\Screen\Fields\TextArea;
+use Orchid\Screen\Fields\Number;
 use Orchid\Screen\Fields\Select;
 use Orchid\Screen\Fields\Switcher;
-use Orchid\Screen\Fields\Number;
+use Orchid\Screen\Fields\TextArea;
 use Orchid\Screen\Layouts\Rows;
 use Orchid\Screen\Screen;
-use Illuminate\Http\Request;
 
 class LessonEditScreen extends Screen
 {
@@ -20,7 +21,7 @@ class LessonEditScreen extends Screen
 
     public function name(): ?string
     {
-        return 'Edit Lesson: ' . ($this->lesson->title ?? '');
+        return 'Edit Lesson: '.($this->lesson->title ?? '');
     }
 
     public function description(): ?string
@@ -31,11 +32,10 @@ class LessonEditScreen extends Screen
     public function query(Lesson $lesson): iterable
     {
         $this->lesson = $lesson;
+
         return [
             'lesson' => $lesson,
-            'modules' => Module::where('status', 'published')->with('track')->get()->mapWithKeys(function ($module) {
-                return [$module->id => $module->track->title . ' / ' . $module->title];
-            }),
+            'modules' => Module::where('status', 'published')->orderBy('title')->get(['id', 'title']),
         ];
     }
 
@@ -52,110 +52,102 @@ class LessonEditScreen extends Screen
     public function layout(): iterable
     {
         return [
-            Rows::make([
-                Select::make('lesson.module_id')
-                    ->title('Module')
-                    ->fromModel(Module::where('status', 'published')->with('track')->get()->mapWithKeys(function ($module) {
-                        return [$module->id => $module->track->title . ' / ' . $module->title];
-                    }))
-                    ->required()
-                    ->value($this->lesson->module_id),
+            new class extends Rows
+            {
+                public function fields(): iterable
+                {
+                    return [
+                        Select::make('lesson.module_id')
+                            ->title('Module')
+                            ->fromModel(Module::where('status', 'published')->orderBy('title')->get(), 'title')
+                            ->required()
+                            ->value($this->lesson->module_id),
 
-                Input::make('lesson.title')
-                    ->title('Title')
-                    ->placeholder('Enter lesson title')
-                    ->required()
-                    ->value($this->lesson->title),
+                        Input::make('lesson.title')
+                            ->title('Title')
+                            ->placeholder('Enter lesson title')
+                            ->required()
+                            ->value($this->lesson->title),
 
-                Input::make('lesson.slug')
-                    ->title('Slug')
-                    ->placeholder('Enter unique slug')
-                    ->required()
-                    ->help('Unique identifier for URLs')
-                    ->value($this->lesson->slug),
+                        TextArea::make('lesson.description')
+                            ->title('Description')
+                            ->placeholder('Lesson description')
+                            ->rows(3)
+                            ->value($this->lesson->description),
 
-                Select::make('lesson.type')
-                    ->title('Lesson Type')
-                    ->options([
-                        'theory' => 'Theory/Reading',
-                        'video' => 'Video Lesson',
-                        'quiz' => 'Quiz',
-                        'code_task' => 'Code Task',
-                        'field_task' => 'Field Task',
-                        'assignment' => 'Assignment',
-                    ])
-                    ->required()
-                    ->value($this->lesson->type),
+                        Select::make('lesson.type')
+                            ->title('Lesson Type')
+                            ->options([
+                                'theory' => 'Theory',
+                                'video' => 'Video',
+                                'practice' => 'Practice',
+                                'quiz' => 'Quiz',
+                                'code_task' => 'Code Task',
+                                'field_task' => 'Field Task',
+                                'assignment' => 'Assignment',
+                            ])
+                            ->required()
+                            ->value($this->lesson->type),
 
-                TextArea::make('lesson.content')
-                    ->title('Content (JSON)')
-                    ->placeholder('{"blocks": [...]}')
-                    ->rows(3)
-                    ->value(is_array($this->lesson->content) ? json_encode($this->lesson->content, JSON_PRETTY_PRINT) : ($this->lesson->content ?? '')),
+                        Number::make('lesson.sort_order')
+                            ->title('Sort Order')
+                            ->min(0)
+                            ->value($this->lesson->sort_order ?? 0),
 
-                Input::make('lesson.video_url')
-                    ->title('Video URL')
-                    ->placeholder('https://youtube.com/...')
-                    ->value($this->lesson->video_url),
+                        Switcher::make('lesson.is_free')
+                            ->title('Free Lesson')
+                            ->sendTrueOrFalse()
+                            ->value($this->lesson->is_free),
 
-                Number::make('lesson.video_duration')
-                    ->title('Video Duration (seconds)')
-                    ->min(0)
-                    ->value($this->lesson->video_duration),
+                        Input::make('lesson.price')
+                            ->title('Price (minor units)')
+                            ->type('number')
+                            ->min(0)
+                            ->value($this->lesson->price ?? 0),
 
-                Number::make('lesson.sort_order')
-                    ->title('Sort Order')
-                    ->min(0)
-                    ->value($this->lesson->sort_order),
+                        Color::make('lesson.color')
+                            ->title('Theme Color')
+                            ->placeholder('#6366f1')
+                            ->value($this->lesson->color),
 
-                Select::make('lesson.status')
-                    ->title('Status')
-                    ->options([
-                        'draft' => 'Draft',
-                        'published' => 'Published',
-                        'archived' => 'Archived',
-                    ])
-                    ->required()
-                    ->value($this->lesson->status),
+                        TextArea::make('lesson.content')
+                            ->title('Content (Markdown)')
+                            ->placeholder('# Lesson Content\n\nYour lesson content here...')
+                            ->rows(10)
+                            ->value($this->lesson->content),
 
-                Switcher::make('lesson.is_free_preview')
-                    ->title('Free Preview')
-                    ->sendTrueOrFalse()
-                    ->value($this->lesson->is_free_preview),
+                        TextArea::make('lesson.video_url')
+                            ->title('Video URL')
+                            ->placeholder('https://youtube.com/watch?v=...')
+                            ->value($this->lesson->video_url),
 
-                TextArea::make('lesson.settings')
-                    ->title('Settings (JSON)')
-                    ->placeholder('{"passing_score": 70, "shuffle_options": true}')
-                    ->rows(2)
-                    ->value(is_array($this->lesson->settings) ? json_encode($this->lesson->settings, JSON_PRETTY_PRINT) : ($this->lesson->settings ?? '')),
-            ]),
+                        Switcher::make('lesson.is_published')
+                            ->title('Published')
+                            ->sendTrueOrFalse()
+                            ->value($this->lesson->is_published),
+                    ];
+                }
+            },
         ];
     }
 
-    public function asyncUpdate(Request $request, Lesson $lesson)
+    public function asyncEdit(Request $request)
     {
         $validated = $request->validate([
             'lesson.module_id' => 'required|exists:modules,id',
             'lesson.title' => 'required|string|max:255',
-            'lesson.slug' => 'required|string|max:100|unique:lessons,slug,' . $lesson->id,
-            'lesson.type' => 'required|in:theory,video,quiz,code_task,field_task,assignment',
-            'lesson.content' => 'nullable|string',
-            'lesson.video_url' => 'nullable|url|max:500',
-            'lesson.video_duration' => 'nullable|integer|min:0',
+            'lesson.description' => 'nullable|string',
+            'lesson.type' => 'required|in:theory,video,practice,quiz,code_task,field_task,assignment',
             'lesson.sort_order' => 'nullable|integer|min:0',
-            'lesson.status' => 'required|in:draft,published,archived',
-            'lesson.is_free_preview' => 'boolean',
-            'lesson.settings' => 'nullable|string',
+            'lesson.is_free' => 'nullable|boolean',
+            'lesson.price' => 'nullable|integer|min:0',
+            'lesson.color' => 'nullable|string|max:7|regex:/^#[0-9a-fA-F]{6}$/',
+            'lesson.content' => 'nullable|string',
+            'lesson.video_url' => 'nullable|string|max:500',
+            'lesson.is_published' => 'nullable|boolean',
         ]);
 
-        $data = $validated['lesson'];
-        foreach (['content', 'settings'] as $field) {
-            if (isset($data[$field]) && is_string($data[$field])) {
-                $data[$field] = json_decode($data[$field], true) ?? [];
-            }
-        }
-
-        $lesson->update($data);
+        $this->lesson->update($validated['lesson']);
 
         return redirect()->route('platform.lessons')->with('success', 'Lesson updated successfully');
     }

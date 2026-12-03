@@ -3,12 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Service\Certificate;
-use App\Models\Auth\User;
-use App\Models\Catalog\Track;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class CertificateScreen extends Screen
 {
@@ -32,11 +30,17 @@ class CertificateScreen extends Screen
         ];
     }
 
+    public function commandBar(): iterable {}
+
     public function layout(): iterable
     {
-        return [
-            Table::make('certificates')
-                ->columns([
+        $table = new class('certificates') extends Table
+        {
+            protected $target = 'certificates';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('number', 'Certificate Number')->sort(),
                     TD::make('user.name', 'Student')->sort(),
@@ -47,7 +51,8 @@ class CertificateScreen extends Screen
                             'revoked' => 'danger',
                         ];
                         $color = $colors[$c->status] ?? 'secondary';
-                        return '<span class="badge badge-' . $color . '">' . ucfirst($c->status) . '</span>';
+
+                        return '<span class="badge badge-'.$color.'">'.ucfirst($c->status).'</span>';
                     }),
                     TD::make('issued_at', 'Issued')->sort()->width('180px'),
                     TD::make('revoked_at', 'Revoked')->sort()->width('180px'),
@@ -57,16 +62,16 @@ class CertificateScreen extends Screen
                             ->icon('eye')
                             ->class('btn btn-sm btn-outline-primary me-1')
                             ->toHtml();
-                        
+
                         if ($c->pdf_path) {
                             $html .= Link::make('PDF')
-                                ->url(asset('storage/' . $c->pdf_path))
+                                ->url(asset('storage/'.$c->pdf_path))
                                 ->icon('file-earmark-pdf')
                                 ->class('btn btn-sm btn-outline-secondary me-1')
                                 ->target('_blank')
                                 ->toHtml();
                         }
-                        
+
                         if ($c->status === 'active') {
                             $html .= Link::make('Revoke')
                                 ->route('platform.certificate.revoke', $c->id)
@@ -75,10 +80,14 @@ class CertificateScreen extends Screen
                                 ->confirm('Are you sure you want to revoke this certificate?')
                                 ->toHtml();
                         }
-                        
+
                         return $html;
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Certificates');
+
+        return [$table];
     }
 }

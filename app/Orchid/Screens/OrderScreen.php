@@ -3,11 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Commerce\Order;
-use App\Models\Auth\User;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class OrderScreen extends Screen
 {
@@ -31,11 +30,17 @@ class OrderScreen extends Screen
         ];
     }
 
+    public function commandBar(): iterable {}
+
     public function layout(): iterable
     {
-        return [
-            Table::make('orders')
-                ->columns([
+        $table = new class('orders') extends Table
+        {
+            protected $target = 'orders';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('number', 'Order Number')->sort(),
                     TD::make('user.name', 'Customer')->sort(),
@@ -50,11 +55,12 @@ class OrderScreen extends Screen
                             'failed' => 'danger',
                         ];
                         $color = $colors[$o->status] ?? 'secondary';
-                        return '<span class="badge badge-' . $color . '">' . ucfirst($o->status) . '</span>';
+
+                        return '<span class="badge badge-'.$color.'">'.ucfirst($o->status).'</span>';
                     }),
                     TD::make('type', 'Type')->width('120px'),
                     TD::make('total', 'Total')->width('100px')->render(function (Order $o) {
-                        return $o->total / 100 . ' ' . $o->currency;
+                        return $o->total / 100 .' '.$o->currency;
                     }),
                     TD::make('currency', 'Currency')->width('80px'),
                     TD::make('created_at', 'Created')->sort()->width('180px'),
@@ -65,7 +71,11 @@ class OrderScreen extends Screen
                             ->class('btn btn-sm btn-outline-primary')
                             ->toHtml();
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Orders');
+
+        return [$table];
     }
 }

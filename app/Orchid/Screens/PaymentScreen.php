@@ -3,11 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Commerce\Payment;
-use App\Models\Commerce\Order;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class PaymentScreen extends Screen
 {
@@ -31,11 +30,17 @@ class PaymentScreen extends Screen
         ];
     }
 
+    public function commandBar(): iterable {}
+
     public function layout(): iterable
     {
-        return [
-            Table::make('payments')
-                ->columns([
+        $table = new class('payments') extends Table
+        {
+            protected $target = 'payments';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('order.number', 'Order')->sort(),
                     TD::make('user.name', 'Customer')->sort(),
@@ -49,10 +54,11 @@ class PaymentScreen extends Screen
                             'partially_refunded' => 'warning',
                         ];
                         $color = $colors[$p->status] ?? 'secondary';
-                        return '<span class="badge badge-' . $color . '">' . ucfirst(str_replace('_', ' ', $p->status)) . '</span>';
+
+                        return '<span class="badge badge-'.$color.'">'.ucfirst(str_replace('_', ' ', $p->status)).'</span>';
                     }),
                     TD::make('amount', 'Amount')->width('100px')->render(function (Payment $p) {
-                        return $p->amount / 100 . ' ' . $p->currency;
+                        return $p->amount / 100 .' '.$p->currency;
                     }),
                     TD::make('payment_method', 'Method')->width('120px'),
                     TD::make('paid_at', 'Paid At')->sort()->width('180px'),
@@ -63,7 +69,11 @@ class PaymentScreen extends Screen
                             ->class('btn btn-sm btn-outline-primary')
                             ->toHtml();
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Payments');
+
+        return [$table];
     }
 }

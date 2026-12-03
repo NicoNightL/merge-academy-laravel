@@ -3,11 +3,10 @@
 namespace App\Orchid\Screens;
 
 use App\Models\Catalog\Module;
-use App\Models\Catalog\Track;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
 use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
 
 class ModuleScreen extends Screen
 {
@@ -43,9 +42,13 @@ class ModuleScreen extends Screen
 
     public function layout(): iterable
     {
-        return [
-            Table::make('modules')
-                ->columns([
+        $table = new class('modules') extends Table
+        {
+            protected $target = 'modules';
+
+            public function columns(): iterable
+            {
+                return [
                     TD::make('id', 'ID')->sort()->width('60px'),
                     TD::make('title', 'Title')->sort(),
                     TD::make('track.title', 'Track')->sort(),
@@ -57,7 +60,8 @@ class ModuleScreen extends Screen
                             'archived' => 'warning',
                         ];
                         $color = $colors[$module->status] ?? 'secondary';
-                        return '<span class="badge badge-' . $color . '">' . ucfirst($module->status) . '</span>';
+
+                        return '<span class="badge badge-'.$color.'">'.ucfirst($module->status).'</span>';
                     }),
                     TD::make('lessons_count', 'Lessons')->sort()->width('80px'),
                     TD::make('available_at', 'Available At')->width('180px'),
@@ -67,15 +71,19 @@ class ModuleScreen extends Screen
                             ->route('platform.module.edit', $module->id)
                             ->icon('pencil')
                             ->class('btn btn-sm btn-outline-primary me-1')
-                            ->toHtml() .
-                               Link::make('Delete')
+                            ->toHtml().
+                        Link::make('Delete')
                             ->route('platform.module.destroy', $module->id)
                             ->icon('trash')
                             ->class('btn btn-sm btn-outline-danger')
                             ->confirm('Are you sure you want to delete this module?')
                             ->toHtml();
                     }),
-                ]),
-        ];
+                ];
+            }
+        };
+        $table->title('Modules');
+
+        return [$table];
     }
 }

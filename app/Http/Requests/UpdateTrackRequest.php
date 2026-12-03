@@ -14,11 +14,11 @@ class UpdateTrackRequest extends FormRequest
     public function rules(): array
     {
         $trackId = $this->route('track')->id ?? null;
-        
+
         return [
             'section_id' => 'sometimes|required|exists:sections,id',
             'title' => 'sometimes|required|string|max:255',
-            'slug' => 'sometimes|required|string|max:100|unique:tracks,slug,' . $trackId . ',id,section_id,' . $this->section_id,
+            'slug' => 'sometimes|required|string|max:100|unique:tracks,slug,'.$trackId.',id,section_id,'.$this->section_id,
             'description' => 'nullable|string',
             'short_description' => 'nullable|string|max:500',
             'kind' => 'sometimes|required|in:standard,quest,seasonal,marathon,sandbox',
