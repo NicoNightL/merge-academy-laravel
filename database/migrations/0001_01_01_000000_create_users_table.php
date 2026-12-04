@@ -21,6 +21,10 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestampsTz();
 
+            // Avatar columns
+            $table->string('avatar_type')->nullable(); // 'image' | 'initials' | 'gravatar'
+            $table->string('avatar_value')->nullable(); // filename or initials
+
             // Index for social auth lookups
             $table->index('email');
         });
