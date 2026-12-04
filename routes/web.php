@@ -43,7 +43,7 @@ Route::post('/newsletter/subscribe', function () {
 
 // Public routes
 Route::get('/courses', function () {
-    $courses = Track::with('section')->where('is_published', true)->get();
+    $courses = Track::with('section')->where('is_published', true)->paginate(12);
 
     return view('courses.list', compact('courses'));
 })->name('courses.list');
