@@ -1,150 +1,340 @@
 @extends('layouts.app')
 
-@section('title', '$course->title — MergeAcademy')
+@section('title', '{{ $course->title }} — MergeAcademy')
 
 @section('content')
-<div class="course-details-wrapper max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- Course Header -->
-    <div class="course-header bg-slate-900/50 backdrop-blur-lg border border-slate-700/50 rounded-2xl p-8 mb-8">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-6">
-            <div class="flex-1">
-                <div class="flex items-center gap-3 mb-3">
-                    <span class="badge badge-primary px-3 py-1 rounded-full text-sm font-medium">{{ $course->section->title }}</span>
-                    <span class="badge badge-secondary px-3 py-1 rounded-full text-sm font-medium capitalize">{{ $course->level }}</span>
+    <!-- Course Hero -->
+    <section class="course-hero">
+        <div class="course-hero-container">
+            @if ($course->cover_image)
+                <img src="{{ asset('storage/' . $course->cover_image) }}" 
+                     alt="{{ $course->title }}" 
+                     class="course-hero-image">
+            @else
+                <div class="course-hero-placeholder">
+                    <x-bi-code-slash class="course-hero-placeholder-svg" />
+                </div>
+            @endif
+            
+            <div class="course-hero-overlay"></div>
+            
+            <div class="course-hero-content">
+                <div class="course-hero-meta">
+                    <span class="course-badge course-badge--category">{{ $course->section->title }}</span>
+                    <span class="course-badge course-badge--level">{{ ucfirst($course->level) }}</span>
                     @if ($course->is_free)
-                        <span class="badge badge-free px-3 py-1 rounded-full text-sm font-medium">Бесплатно</span>
+                        <span class="course-badge course-badge--free">Бесплатно</span>
                     @else
-                        <span class="badge badge-paid px-3 py-1 rounded-full text-sm font-medium">{{ number_format($course->price_minor / 100, 0, ',', ' ') }} ₽</span>
+                        <span class="course-badge course-badge--paid">{{ number_format($course->price_minor / 100, 0, ',', ' ') }} ₽</span>
                     @endif
                 </div>
                 
-                <h1 class="text-3xl font-bold mb-3 pr-20">{{ $course->title }}</h1>
+                <h1 class="course-hero-title">{{ $course->title }}</h1>
                 
-                <div class="course-meta flex flex-wrap gap-3 mb-6">
-                    <div class="meta-item bg-white/10 px-4 py-2 rounded-lg flex items-center gap-2 text-sm">
-                        <i class="fa-solid fa-clock text-indigo-400"></i>
+                <div class="course-hero-stats">
+                    <div class="course-stat">
+                        <x-bi-clock class="course-stat-icon" />
                         <span>{{ $course->estimated_hours }} часов</span>
                     </div>
-                    <div class="meta-item bg-white/10 px-4 py-2 rounded-lg flex items-center gap-2 text-sm">
-                        <i class="fa-solid fa-signal text-indigo-400"></i>
+                    <div class="course-stat">
+                        <x-bi-signal class="course-stat-icon" />
                         <span class="capitalize">{{ $course->level }}</span>
                     </div>
-                    <div class="meta-item bg-white/10 px-4 py-2 rounded-lg flex items-center gap-2 text-sm">
-                        <i class="fa-solid fa-layer-group text-indigo-400"></i>
+                    <div class="course-stat">
+                        <x-bi-collection class="course-stat-icon" />
                         <span>{{ $course->modules_count ?? 0 }} модулей</span>
                     </div>
-                    <div class="meta-item bg-white/10 px-4 py-2 rounded-lg flex items-center gap-2 text-sm">
-                        <i class="fa-solid fa-book-open text-indigo-400"></i>
+                    <div class="course-stat">
+                        <x-bi-book class="course-stat-icon" />
                         <span>{{ $course->lessons_count ?? 0 }} уроков</span>
                     </div>
                 </div>
             </div>
-            
-            <div class="flex flex-wrap gap-3">
-                @can('enroll', [$course])
-                    <form action="{{ route('enrollments.store') }}" method="POST" class="w-full md:w-auto">
-                        @csrf
-                        <input type="hidden" name="track_id" value="{{ $course->track_id }}">
-                        <button type="submit" class="btn btn-primary btn-lg px-8 py-3 w-full md:w-auto">
-                            <i class="fa-solid fa-play mr-2"></i> {{ auth()->check() && $course->isEnrolledBy(auth()->user()) ? 'Продолжить обучение' : ($course->is_free ? 'Записаться бесплатно' : 'Купить за ' . number_format($course->price_minor / 100, 0, ',', ' ') . ' ₽') }}
-                        </button>
-                    </form>
-                @elsecan('enroll', [$course])
-                    <a href="{{ route('login') }}" class="btn btn-primary btn-lg px-8 py-3 w-full md:w-auto">
-                        <i class="fa-solid fa-lock mr-2"></i> Войти, чтобы записаться
-                    </a>
-                @endcan
-                
-                @can('update', $course)
-                    <a href="{{ route('courses.edit', $course) }}" class="btn btn-secondary px-6 py-3">
-                        <i class="fa-solid fa-pen mr-2"></i> Редактировать
-                    </a>
-                @endcan
-            </div>
         </div>
-        
-        <div class="flex items-center gap-3 mb-4">
-            @if ($course->description)
-                <div class="prose prose-invert max-w-none text-slate-300">
-                    <p class="text-lg leading-relaxed">{{ $course->description }}</p>
-                </div>
-            @endif
-        </div>
-        
-        <!-- Course Modules -->
-        <div class="space-y-6">
-            @foreach ($course->modules as $moduleIndex => $module)
-                <div class="section bg-slate-900/50 backdrop-blur-lg border border-slate-700/50 rounded-xl p-6 group hover:border-indigo-500/30 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300">
-                    <div class="flex items-start justify-between gap-4 mb-4">
-                        <div class="flex-1">
-                            <div class="flex items-center gap-3 mb-2">
-                                <span class="text-sm font-semibold text-indigo-400 bg-indigo-600/20 px-3 py-1 rounded-full">Модуль {{ $moduleIndex + 1 }}</span>
-                                <h2 class="text-xl font-bold text-white">{{ $module->title }}</h2>
+    </section>
+
+    <!-- Course Main Content -->
+    <section class="course-main">
+        <div class="course-main-container">
+            <div class="course-main-grid">
+                <!-- Course Info Column -->
+                <div class="course-info-column">
+                    @if ($course->description)
+                        <div class="course-section">
+                            <h2 class="course-section-title">О курсе</h2>
+                            <div class="course-description prose">
+                                {!! $course->description !!}
                             </div>
-                            @if ($module->description)
-                                <p class="text-slate-400 text-sm">{{ $module->description }}</p>
+                        </div>
+                    @endif
+
+                    <!-- Requirements -->
+                    @if ($course->requirements)
+                        <div class="course-section">
+                            <h2 class="course-section-title">Что понадобится</h2>
+                            <ul class="course-requirements">
+                                @foreach (explode('\n', $course->requirements) as $req)
+                                    @if (trim($req))
+                                        <li><x-bi-check-circle class="req-icon" /> {{ trim($req) }}</li>
+                                    @endif
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <!-- Learning Outcomes -->
+                    @if ($course->learning_outcomes)
+                        <div class="course-section">
+                            <h2 class="course-section-title">Что вы научитесь</h2>
+                            <ul class="course-outcomes">
+                                @foreach (explode('\n', $course->learning_outcomes) as $outcome)
+                                    @if (trim($outcome))
+                                        <li><x-bi-award class="outcome-icon" /> {{ trim($outcome) }}</li>
+                                    @endif
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <!-- Author Info -->
+                    @if ($course->creator)
+                        <div class="course-section">
+                            <h2 class="course-section-title">Автор курса</h2>
+                            <div class="course-author">
+                                @if ($course->creator->avatar_url)
+                                    <img src="{{ $course->creator->avatar_url }}" alt="{{ $course->creator->name }}" class="course-author-avatar">
+                                @else
+                                    <div class="course-author-avatar-placeholder">
+                                        {{ strtoupper(mb_substr($course->creator->name, 0, 2)) }}
+                                    </div>
+                                @endif
+                                <div class="course-author-info">
+                                    <h3 class="course-author-name">{{ $course->creator->name }}</h3>
+                                    <p class="course-author-bio">{{ $course->creator->bio ?? 'Опытный преподаватель' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+
+                <!-- Sidebar with Enrollment -->
+                <div class="course-sidebar">
+                    <div class="course-enroll-card">
+                        <div class="course-enroll-header">
+                            @if ($course->is_free)
+                                <span class="course-badge course-badge--free-large">Бесплатно</span>
+                            @else
+                                <div class="course-price">
+                                    <span class="course-price-amount">{{ number_format($course->price_minor / 100, 0, ',', ' ') }} ₽</span>
+                                </div>
                             @endif
                         </div>
-                        <div class="flex-shrink-0">
-                            <span class="badge badge-primary px-3 py-1 rounded-full text-sm font-medium">{{ $module->lessons_count ?? 0 }} уроков</span>
+
+                        @can('enroll', [$course])
+                            @if (auth()->check() && $course->isEnrolledBy(auth()->user()))
+                                <a href="{{ route('learning.track', $course->track_id) }}" class="btn btn-accent btn-accent--indigo btn-accent--solid btn-full">
+                                    <x-bi-play-circle class="btn-icon" /> Продолжить обучение
+                                </a>
+                            @else
+                                <form action="{{ route('enrollments.store') }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="track_id" value="{{ $course->track_id }}">
+                                    <button type="submit" class="btn btn-accent btn-accent--yellow btn-accent--solid btn-full">
+                                        <x-bi-plus-circle class="btn-icon" /> {{ $course->is_free ? 'Записаться бесплатно' : 'Купить курс' }}
+                                    </button>
+                                </form>
+                            @endif
+                        @else
+                            <a href="{{ route('login') }}" class="btn btn-accent btn-accent--indigo btn-accent--outline btn-full">
+                                <x-bi-box-arrow-in-right class="btn-icon" /> Войти, чтобы записаться
+                            </a>
+                        @endcan
+
+                        @if (auth()->check() && auth()->user()->hasRole('admin'))
+                            <a href="{{ route('courses.edit', $course) }}" class="btn btn-accent btn-accent--indigo btn-accent--outline btn-full">
+                                <x-bi-pencil class="btn-icon" /> Редактировать
+                            </a>
+                        @endif
+
+                        <div class="course-enroll-guarantee">
+                            <x-bi-shield-check class="guarantee-icon" />
+                            <span>Полный доступ навсегда</span>
                         </div>
                     </div>
-                    
-                    <div class="space-y-3">
-                        @foreach ($module->lessons as $lessonIndex => $lesson)
-                            <div class="lesson-item flex items-center justify-between p-4 bg-slate-800/50 rounded-lg border border-slate-700/50 hover:bg-slate-800 hover:border-indigo-500/30 transition-all duration-200">
-                                <div class="flex items-center gap-4 flex-1 min-w-0">
-                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-indigo-600/20 text-indigo-400 flex-shrink-0">
-                                        @switch($lesson->type)
-                                            @case('video')
-                                                <i class="fa-solid fa-play"></i>
-                                                @break
-                                            @case('code_task')
-                                                <i class="fa-solid fa-code"></i>
-                                                @break
-                                            @case('quiz')
-                                                <i class="fa-solid fa-question-circle"></i>
-                                                @break
-                                            @case('field_task')
-                                                <i class="fa-solid fa-upload"></i>
-                                                @break
-                                            @case('assignment')
-                                                <i class="fa-solid fa-file-lines"></i>
-                                                @break
-                                            @default
-                                                <i class="fa-solid fa-book"></i>
-                                        @endswitch
-                                    </div>
-                                    <div class="min-w-0">
-                                        <h3 class="font-medium text-white truncate">{{ $lesson->title }}</h3>
-                                        <div class="flex items-center gap-3 text-xs text-slate-400 mt-1">
-                                            <span class="flex items-center gap-1">
-                                                <i class="fa-solid fa-clock"></i> {{ $lesson->estimated_minutes }} мин
-                                            </span>
-                                            <span class="badge badge-secondary px-2 py-0.5 rounded-full text-xs capitalize">{{ $lesson->type }}</span>
-                                            @if ($lesson->is_free)
-                                                <span class="badge badge-free px-2 py-0.5 rounded-full text-xs">Бесплатно</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex-shrink-0">
-                                    @can('view', [$lesson])
-                                        <a href="{{ route('lessons.show', $lesson) }}" class="btn btn-primary btn-sm px-4 py-2">
-                                            <i class="fa-solid fa-arrow-right mr-1"></i> Открыть
-                                        </a>
-                                    @else
-                                        <button class="btn btn-secondary btn-sm px-4 py-2 opacity-50 cursor-not-allowed" disabled>
-                                            <i class="fa-solid fa-lock mr-1"></i> Закрыто
-                                        </button>
-                                    @endcan
-                                </div>
+
+                    <!-- Course Stats Sidebar -->
+                    <div class="course-stats-card">
+                        <h3 class="course-stats-title">Информация</h3>
+                        <dl class="course-stats-list">
+                            <div class="course-stat-item">
+                                <dt>Уровень</dt>
+                                <dd>{{ ucfirst($course->level) }}</dd>
                             </div>
+                            <div class="course-stat-item">
+                                <dt>Длительность</dt>
+                                <dd>{{ $course->estimated_hours }} часов</dd>
+                            </div>
+                            <div class="course-stat-item">
+                                <dt>Модулей</dt>
+                                <dd>{{ $course->modules_count ?? 0 }}</dd>
+                            </div>
+                            <div class="course-stat-item">
+                                <dt>Уроков</dt>
+                                <dd>{{ $course->lessons_count ?? 0 }}</dd>
+                            </div>
+                            <div class="course-stat-item">
+                                <dt>Категория</dt>
+                                <dd>{{ $course->section->title }}</dd>
+                            </div>
+                            @if ($course->language)
+                                <div class="course-stat-item">
+                                    <dt>Язык</dt>
+                                    <dd>{{ $course->language }}</dd>
+                                </div>
+                            @endif
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modules & Lessons -->
+            @if ($course->modules->count() > 0)
+                <div class="course-modules-section">
+                    <h2 class="course-section-title">Программа курса</h2>
+                    <div class="course-modules">
+                        @foreach ($course->modules as $moduleIndex => $module)
+                            <article class="module-card">
+                                <header class="module-header">
+                                    <div class="module-number">
+                                        <span>{{ $moduleIndex + 1 }}</span>
+                                    </div>
+                                    <div class="module-header-content">
+                                        <h3 class="module-title">{{ $module->title }}</h3>
+                                        @if ($module->description)
+                                            <p class="module-description">{{ $module->description }}</p>
+                                        @endif
+                                    </div>
+                                    <div class="module-meta">
+                                        <span class="module-stat">
+                                            <x-bi-book class="module-stat-icon" /> {{ $module->lessons_count ?? 0 }} уроков
+                                        </span>
+                                        @if ($module->estimated_minutes)
+                                            <span class="module-stat">
+                                                <x-bi-clock class="module-stat-icon" /> ~{{ $module->estimated_minutes }} мин
+                                            </span>
+                                        @endif
+                                    </div>
+                                </header>
+
+                                @if ($module->lessons->count() > 0)
+                                    <div class="module-lessons">
+                                        @foreach ($module->lessons as $lesson)
+                                            <div class="lesson-item {{ !$lesson->is_free && !$lesson->is_preview ? 'lesson-locked' : '' }}">
+                                                <div class="lesson-type-icon">
+                                                    @switch($lesson->type)
+                                                        @case('video')
+                                                            <x-bi-play-circle class="lesson-icon lesson-icon--video" />
+                                                            @break
+                                                        @case('text')
+                                                            <x-bi-file-text class="lesson-icon lesson-icon--text" />
+                                                            @break
+                                                        @case('quiz')
+                                                            <x-bi-question-circle class="lesson-icon lesson-icon--quiz" />
+                                                            @break
+                                                        @case('code_task')
+                                                            <x-bi-code-slash class="lesson-icon lesson-icon--code" />
+                                                            @break
+                                                        @case('assignment')
+                                                            <x-bi-journal-text class="lesson-icon lesson-icon--assignment" />
+                                                            @break
+                                                        @default
+                                                            <x-bi-file-earmark class="lesson-icon" />
+                                                    @endswitch
+                                                </div>
+                                                <div class="lesson-content">
+                                                    <h4 class="lesson-title">{{ $lesson->title }}</h4>
+                                                    @if ($lesson->description)
+                                                        <p class="lesson-description">{{ Str::limit(strip_tags($lesson->description), 80) }}</p>
+                                                    @endif
+                                                    <div class="lesson-meta">
+                                                        @if ($lesson->duration_minutes)
+                                                            <span class="lesson-duration">
+                                                                <x-bi-clock class="lesson-meta-icon" /> {{ $lesson->duration_minutes }} мин
+                                                            </span>
+                                                        @endif
+                                                        <span class="lesson-type-badge">{{ ucfirst(str_replace('_', ' ', $lesson->type)) }}</span>
+                                                        @if (!$lesson->is_free && !$lesson->is_preview)
+                                                            <x-bi-lock class="lesson-lock-icon" />
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                @if (auth()->check() && $course->isEnrolledBy(auth()->user()))
+                                                    <a href="{{ route('learning.lesson', ['track' => $course->track_id, 'lesson' => $lesson]) }}" class="btn btn-lesson">
+                                                        <x-bi-play class="btn-icon-sm" />
+                                                    </a>
+                                                @elseif (auth()->check())
+                                                    <span class="btn btn-lesson btn-disabled" title="Запишитесь на курс">
+                                                        <x-bi-lock class="btn-icon-sm" />
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <p class="module-empty">Уроки будут добавлены скоро</p>
+                                @endif
+                            </article>
                         @endforeach
                     </div>
                 </div>
-            @endforeach
+            @else
+                <div class="course-modules-section">
+                    <div class="course-no-modules">
+                        <x-bi-journal-plus class="no-modules-icon" />
+                        <h3>Программа в разработке</h3>
+                        <p>Структура курса будет доступна после публикации модулей</p>
+                    </div>
+                </div>
+            @endif
         </div>
-    </div>
-</div>
+    </section>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Module card hover effects
+    const modules = document.querySelectorAll('.module-card');
+    modules.forEach(module => {
+        module.addEventListener('mouseenter', function() {
+            this.style.borderColor = 'var(--color-yellow-500)';
+        });
+        module.addEventListener('mouseleave', function() {
+            this.style.borderColor = 'var(--color-slate-700)';
+        });
+    });
+
+    // Lesson item hover
+    const lessons = document.querySelectorAll('.lesson-item:not(.lesson-locked)');
+    lessons.forEach(lesson => {
+        lesson.addEventListener('mouseenter', function() {
+            this.style.backgroundColor = 'var(--color-slate-800)';
+        });
+        lesson.addEventListener('mouseleave', function() {
+            this.style.backgroundColor = 'var(--color-slate-900)';
+        });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+});
+</script>
+@endpush
