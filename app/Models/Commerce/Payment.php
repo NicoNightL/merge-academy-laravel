@@ -17,10 +17,10 @@ class Payment extends Model
         'user_id',
         'yookassa_payment_id',
         'yookassa_idempotence_key',
-        'amount_minor',
+        'amount',
         'currency',
         'status',
-        'payment_method',
+        'payment_method_type_type',
         'captured_at',
         'cancelled_at',
         'cancellation_reason',
@@ -29,15 +29,15 @@ class Payment extends Model
 
     protected $casts = [
         'status' => 'string', // Will add PaymentStatus enum when created
-        'amount_minor' => 'integer',
+        'amount' => 'integer',
         'currency' => 'string',
         'captured_at' => 'datetime',
         'refunded_at' => 'datetime',
         'metadata' => 'array',
-        'amount_minor' => 'integer',
+        'amount' => 'integer',
         'currency' => 'string',
         'status' => 'string', // pending, waiting_for_capture, succeeded, canceled
-        'payment_method' => 'string',
+        'payment_method_type_type' => 'string',
         'captured_at' => 'datetime',
         'cancelled_at' => 'datetime',
         'cancellation_reason' => 'string',
@@ -86,7 +86,7 @@ class Payment extends Model
     // Methods
     public function getFormattedAmountAttribute(): string
     {
-        return number_format($this->amount_minor / 100, 2, ',', ' ').' '.strtoupper($this->currency);
+        return number_format($this->amount / 100, 2, ',', ' ').' '.strtoupper($this->currency);
     }
 
     public function isSucceeded(): bool
@@ -96,16 +96,16 @@ class Payment extends Model
 
     public function canBeRefunded(): bool
     {
-        return $this->isSucceeded() && $this->getRefundedAmount() < $this->amount_minor;
+        return $this->isSucceeded() && $this->getRefundedAmount() < $this->amount;
     }
 
     public function getRefundedAmount(): int
     {
-        return $this->refunds()->where('status', 'completed')->sum('amount_minor');
+        return $this->refunds()->where('status', 'completed')->sum('amount');
     }
 
     public function getRefundableAmount(): int
     {
-        return $this->amount_minor - $this->getRefundedAmount();
+        return $this->amount - $this->getRefundedAmount();
     }
 }

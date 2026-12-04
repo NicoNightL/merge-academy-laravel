@@ -48,6 +48,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'avatar_type',
+        'avatar_value',
     ];
 
     protected $hidden = [
@@ -184,7 +186,36 @@ class User extends Authenticatable
         return $roles->first();
     }
 
-    // Orchid Access methods (replacing UserAccess trait)
+    
+
+    
+    // Avatar accessor
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if ($this->avatar_type === 'image' && $this->avatar_value) {
+            return asset('storage/uploads/avatars/' . $this->avatar_value);
+        }
+        
+        if ($this->avatar_type === 'gravatar' && $this->email) {
+            $email = strtolower(trim($this->email));
+            $hash = md5($email);
+            return 'https://www.gravatar.com/avatar/' . $hash . '?d=mp&s=200';
+        }
+        
+        return null;
+    }
+    
+    public function getAvatarInitialsAttribute(): string
+    {
+        $name = $this->name ?? $this->email ?? 'User';
+        $parts = explode(' ', trim($name));
+        if (count($parts) >= 2) {
+            return strtoupper(mb_substr($parts[0], 0, 1) . mb_substr($parts[1], 0, 1));
+        }
+        return strtoupper(mb_substr($parts[0], 0, 2));
+    }
+
+// Orchid Access methods (replacing UserAccess trait)
 
     /**
      * Check if user has a specific permission.

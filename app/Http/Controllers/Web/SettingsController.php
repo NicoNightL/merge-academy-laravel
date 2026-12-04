@@ -41,7 +41,7 @@ class SettingsController extends Controller
     /**
      * Update profile settings.
      */
-    public function updateProfile(Request $request)
+        public function updateProfile(Request $request)
     {
         $user = Auth::user();
         
@@ -50,6 +50,7 @@ class SettingsController extends Controller
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'bio' => 'nullable|string|max:500',
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'remove_avatar' => 'nullable|boolean',
         ]);
 
         $user->name = $validated['name'];
@@ -61,7 +62,14 @@ class SettingsController extends Controller
             $preferences->save();
         }
 
-        if ($request->hasFile('avatar')) {
+        // Handle avatar removal
+        if ($request->boolean('remove_avatar')) {
+            if ($user->avatar_type === 'image' && $user->avatar_value) {
+                Storage::disk('public')->delete('uploads/avatars/' . $user->avatar_value);
+            }
+            $user->avatar_type = 'initials';
+            $user->avatar_value = null;
+        } elseif ($request->hasFile('avatar')) {
             // Delete old avatar if exists
             if ($user->avatar_type === 'image' && $user->avatar_value) {
                 Storage::disk('public')->delete('uploads/avatars/' . $user->avatar_value);
@@ -87,8 +95,9 @@ class SettingsController extends Controller
     public function account()
     {
         $user = Auth::user();
+        $preferences = $user->preferences()->firstOrCreate([]);
         
-        return view('settings.account', compact('user'));
+        return view('settings.account', compact('user', 'preferences'));
     }
 
     /**
@@ -111,7 +120,11 @@ class SettingsController extends Controller
             $user->save();
         }
         
-        $preferences->language = $validated['language'] ?? $preferences->language;
+        // Update UI preferences (stored in JSON)
+        $uiPrefs = $preferences->ui ?? [];
+        $uiPrefs['language'] = $validated['language'] ?? ($uiPrefs['language'] ?? 'ru');
+        $preferences->ui = $uiPrefs;
+        
         $preferences->timezone = $validated['timezone'] ?? $preferences->timezone;
         $preferences->save();
 
@@ -152,7 +165,11 @@ class SettingsController extends Controller
         ]);
 
         $preferences = $user->preferences()->firstOrCreate([]);
-        $preferences->notification_preferences = $validated;
+        
+        // Merge with existing notification preferences
+        $notifPrefs = $preferences->notifications ?? [];
+        $notifPrefs = array_merge($notifPrefs, $validated);
+        $preferences->notifications = $notifPrefs;
         $preferences->save();
 
         return redirect()->route('settings.notifications')
@@ -184,9 +201,13 @@ class SettingsController extends Controller
         ]);
 
         $preferences = $user->preferences()->firstOrCreate([]);
-        $preferences->theme = $validated['theme'] ?? $preferences->theme;
-        $preferences->compact_mode = $validated['compact_mode'] ?? $preferences->compact_mode;
-        $preferences->animations = $validated['animations'] ?? $preferences->animations;
+        
+        // Update UI preferences (stored in JSON)
+        $uiPrefs = $preferences->ui ?? [];
+        $uiPrefs['theme'] = $validated['theme'] ?? ($uiPrefs['theme'] ?? 'system');
+        $uiPrefs['compact_mode'] = $validated['compact_mode'] ?? ($uiPrefs['compact_mode'] ?? false);
+        $uiPrefs['animations'] = $validated['animations'] ?? ($uiPrefs['animations'] ?? true);
+        $preferences->ui = $uiPrefs;
         $preferences->save();
 
         return redirect()->route('settings.appearance')
@@ -225,7 +246,6 @@ class SettingsController extends Controller
         }
 
         if ($request->has('two_factor_enabled')) {
-            // 2FA logic would go here
             $preferences = $user->preferences()->firstOrCreate([]);
             $preferences->two_factor_enabled = $validated['two_factor_enabled'];
             $preferences->save();
