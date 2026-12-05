@@ -25,10 +25,7 @@ class DemoDataSeeder extends Seeder
     {
         // Get sections
         $programming = Section::where('code', 'programming')->first();
-        $design = Section::where('code', 'design')->first();
-        $gamedev = Section::where('code', 'gamedev')->first();
         $agriculture = Section::where('code', 'agriculture')->first();
-        $devops = Section::where('code', 'devops')->first();
 
         
         // Get or create creator user
@@ -53,7 +50,7 @@ class DemoDataSeeder extends Seeder
         }
 
 
-        if (! $programming || ! $design || ! $gamedev || ! $devops || ! $agriculture) {
+        if (! $programming || ! $agriculture) {
             $this->command->error('Sections not found. Run SectionSeeder first.');
 
             return;
@@ -256,15 +253,16 @@ class DemoDataSeeder extends Seeder
             'estimated_minutes' => 120,
         ]);
 
-        // ===== TRACK 2: Web Design Fundamentals =====
+        
+        // ===== TRACK 2: Веб-дизайн (в Программирование) =====
         $webDesign = Track::updateOrCreate(
             ['slug' => 'web-design-fundamentals'],
             [
-                'section_id' => $design->id,
+                'section_id' => $programming->id,
                 'creator_id' => $creator->id,
                 'kind' => TrackKind::STANDARD,
-                'title' => 'Web Design Fundamentals',
-                'description' => 'Learn HTML, CSS, and design principles to create beautiful websites',
+                'title' => 'Основы веб-дизайна',
+                'description' => 'HTML, CSS и принципы дизайна для создания красивых сайтов',
                 'mechanics' => [
                     'version' => 1,
                     'type' => 'linear',
@@ -274,7 +272,7 @@ class DemoDataSeeder extends Seeder
                     'certificate_enabled' => true,
                     'estimated_hours' => 25,
                 ],
-                'sort_order' => 1,
+                'sort_order' => 2,
                 'is_published' => true,
                 'is_featured' => true,
                 'difficulty' => 1,
@@ -285,11 +283,11 @@ class DemoDataSeeder extends Seeder
         );
 
         $wdModule1 = Module::updateOrCreate(
-            ['track_id' => $webDesign->id, 'title' => 'HTML & CSS Basics'],
+            ['track_id' => $webDesign->id, 'title' => 'Основы HTML и CSS'],
             [
                 'track_id' => $webDesign->id,
-                'title' => 'HTML & CSS Basics',
-                'description' => 'Structure and style web pages',
+                'title' => 'Основы HTML и CSS',
+                'description' => 'Структура и стилизация веб-страниц',
                 'sort_order' => 1,
                 'unlock_rule' => ['type' => 'sequential'],
                 'is_published' => true,
@@ -298,19 +296,19 @@ class DemoDataSeeder extends Seeder
 
         $this->createLesson($wdModule1, [
             'type' => LessonType::THEORY,
-            'title' => 'Introduction to HTML',
+            'title' => 'Введение в HTML',
             'slug' => 'intro-html',
-            'description' => 'Learn HTML structure and semantic elements',
-            'content' => ['html' => '<h2>HTML Basics</h2><p>HTML provides the structure...</p>'],
+            'description' => 'Структура HTML и семантические элементы',
+            'content' => ['html' => '<h2>Основы HTML</h2><p>HTML задает структуру страницы...</p>'],
             'sort_order' => 1,
             'estimated_minutes' => 30,
         ]);
 
         $this->createLesson($wdModule1, [
             'type' => LessonType::CODE_TASK,
-            'title' => 'Build Your First Webpage',
+            'title' => 'Создайте свою первую веб-страницу',
             'slug' => 'first-webpage',
-            'description' => 'Create a simple HTML page with headings, paragraphs, and images',
+            'description' => 'Создайте простую HTML страницу с заголовками, параграфами и изображениями',
             'content' => ['language' => 'html', 'difficulty' => 'easy'],
             'settings' => ['timeout' => 10, 'memory_limit' => 64],
             'sort_order' => 2,
@@ -319,80 +317,155 @@ class DemoDataSeeder extends Seeder
 
         $this->createLesson($wdModule1, [
             'type' => LessonType::THEORY,
-            'title' => 'CSS Fundamentals',
+            'title' => 'Основы CSS',
             'slug' => 'css-fundamentals',
-            'description' => 'Styling with CSS: selectors, properties, and the box model',
-            'content' => ['html' => '<h2>CSS Basics</h2><p>CSS styles your HTML...</p>'],
+            'description' => 'Стилизация с CSS: селекторы, свойства и блочная модель',
+            'content' => ['html' => '<h2>Основы CSS</h2><p>CSS стилизует ваш HTML...</p>'],
             'sort_order' => 3,
             'estimated_minutes' => 30,
         ]);
 
-        // ===== TRACK 3: Unity Game Dev Intro =====
-        $unityIntro = Track::updateOrCreate(
-            ['slug' => 'unity-game-dev-intro'],
+        $wdModule2 = Module::updateOrCreate(
+            ['track_id' => $webDesign->id, 'title' => 'UI/UX и адаптивный дизайн'],
             [
-                'section_id' => $gamedev->id,
+                'track_id' => $webDesign->id,
+                'title' => 'UI/UX и адаптивный дизайн',
+                'description' => 'Принципы пользовательского интерфейса и адаптивная верстка',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $wdModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($wdModule2, [
+            'type' => LessonType::THEORY,
+            'title' => 'Принципы UX дизайна',
+            'slug' => 'ux-principles',
+            'description' => 'Пользовательский опыт и юзабилити',
+            'content' => ['html' => '<h2>UX Дизайн</h2><p>Создавайте удобные интерфейсы...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 30,
+        ]);
+
+        $this->createLesson($wdModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Адаптивная верстка с Flexbox',
+            'slug' => 'responsive-flexbox',
+            'description' => 'Создайте адаптивный макет с Flexbox',
+            'content' => ['language' => 'css', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 15, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 40,
+        ]);
+
+        $this->createLesson($wdModule2, [
+            'type' => LessonType::QUIZ,
+            'title' => 'Тест: Веб-дизайн',
+            'slug' => 'web-design-quiz',
+            'description' => 'Проверьте знания по веб-дизайну',
+            'content' => ['passing_score' => 70, 'shuffle_questions' => true],
+            'sort_order' => 3,
+            'estimated_minutes' => 20,
+        ]);
+
+        // ===== TRACK 3: Умная ферма IoT (в Сельское хозяйство) =====
+        $smartFarm = Track::updateOrCreate(
+            ['slug' => 'smart-farm-iot'],
+            [
+                'section_id' => $agriculture->id,
                 'creator_id' => $creator->id,
                 'kind' => TrackKind::QUEST,
-                'title' => 'Unity Game Development: Beginner Quest',
-                'description' => 'Build your first 2D game in Unity through guided quests',
+                'title' => 'Умная ферма: IoT и автоматизация',
+                'description' => 'Создайте автоматизированную ферму с датчиками и микроконтроллерами',
                 'mechanics' => [
                     'version' => 1,
                     'type' => 'quest',
                     'xp_per_lesson' => 150,
                     'quest_rewards' => [
-                        'complete_module_1' => 'sprite_pack_1',
-                        'complete_track' => 'unity_beginner_badge',
+                        'xp_bonus' => 500,
+                        'achievement_slug' => 'smart-farmer',
                     ],
                 ],
                 'settings' => [
                     'certificate_enabled' => true,
                     'estimated_hours' => 30,
                 ],
-                'sort_order' => 1,
+                'sort_order' => 2,
                 'is_published' => true,
                 'is_featured' => true,
-                'published_at' => now(),
                 'difficulty' => 2,
                 'estimated_hours' => 30,
-                'price_minor' => 499000, // 4990 RUB
+                'price_minor' => 1500000,
                 'currency' => 'RUB',
             ]
         );
 
-        $unityModule1 = Module::updateOrCreate(
-            ['track_id' => $unityIntro->id, 'title' => 'Unity Interface & First Scene'],
+        $sfModule1 = Module::updateOrCreate(
+            ['track_id' => $smartFarm->id, 'title' => 'Датчики и микроконтроллеры'],
             [
-                'track_id' => $unityIntro->id,
-                'title' => 'Unity Interface & First Scene',
-                'description' => 'Navigate Unity and create your first scene',
+                'track_id' => $smartFarm->id,
+                'title' => 'Датчики и микроконтроллеры',
+                'description' => 'Arduino, ESP32, датчики почвы, климата и уровня воды',
                 'sort_order' => 1,
                 'unlock_rule' => ['type' => 'sequential'],
                 'is_published' => true,
             ]
         );
 
-        $this->createLesson($unityModule1, [
-            'type' => LessonType::VIDEO,
-            'title' => 'Unity Editor Tour',
-            'slug' => 'unity-editor-tour',
-            'description' => 'Explore the Unity interface',
-            'content' => ['video_url' => 'https://www.youtube.com/watch?v=unity1', 'duration' => 900],
+        $this->createLesson($sfModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'Введение в агро-IoT',
+            'slug' => 'intro-agro-iot',
+            'description' => 'Интернет вещей в современном сельском хозяйстве',
+            'content' => ['html' => '<h2>Агро-IoT</h2><p>Умные фермы и прецизионное земледелие...</p>'],
             'sort_order' => 1,
-            'estimated_minutes' => 15,
-        ]);
-
-        $this->createLesson($unityModule1, [
-            'type' => LessonType::FIELD_TASK,
-            'title' => 'Create Your First Scene',
-            'slug' => 'create-first-scene',
-            'description' => 'Set up a 2D scene with a player sprite',
-            'content' => ['instructions' => 'Create a new 2D scene in Unity. Add a ground, a player sprite, and a camera. Take a screenshot.', 'file_types' => ['png', 'jpg']],
-            'sort_order' => 2,
             'estimated_minutes' => 30,
         ]);
 
-        // ===== TRACK 4: JavaScript Basics (Programming) =====
+        $this->createLesson($sfModule1, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Чтение данных с DHT22',
+            'slug' => 'read-dht22',
+            'description' => 'Получите температуру и влажность с датчика DHT22',
+            'content' => ['language' => 'cpp', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 15, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 40,
+        ]);
+
+        $sfModule2 = Module::updateOrCreate(
+            ['track_id' => $smartFarm->id, 'title' => 'Автоматизация и управление'],
+            [
+                'track_id' => $smartFarm->id,
+                'title' => 'Автоматизация и управление',
+                'description' => 'Реле, актуаторы, ПИД-регуляторы и веб-панель',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $sfModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($sfModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'ПИД-регулятор температуры',
+            'slug' => 'pid-temperature',
+            'description' => 'Реализуйте ПИД-управление нагревателем',
+            'content' => ['language' => 'cpp', 'difficulty' => 'advanced'],
+            'settings' => ['timeout' => 30, 'memory_limit' => 128],
+            'sort_order' => 1,
+            'estimated_minutes' => 60,
+        ]);
+
+        $this->createLesson($sfModule2, [
+            'type' => LessonType::ASSIGNMENT,
+            'title' => 'Финальный проект: Автоматизированная теплица',
+            'slug' => 'auto-greenhouse',
+            'description' => 'Создайте полную систему климат-контроля',
+            'content' => ['prompt' => 'Напишите программу для ESP32: чтение датчиков, управление реле, поддержание целевой температуры/влажности, логирование данных, веб-дашборд.', 'max_file_size' => 10485760],
+            'sort_order' => 2,
+            'estimated_minutes' => 120,
+        ]);
+// ===== TRACK 4: JavaScript Basics (Programming) =====
         $jsBasics = Track::updateOrCreate(
             ['slug' => 'javascript-basics'],
             [
@@ -1109,7 +1182,7 @@ class DemoDataSeeder extends Seeder
         // Assign tags to tracks
         $pythonBasics->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['python', 'beginner-friendly', 'project-based'])->pluck('id'));
         $webDesign->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['web-design', 'figma', 'beginner-friendly', 'project-based'])->pluck('id'));
-        $unityGameDev->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['unity', 'csharp', 'project-based'])->pluck('id'));
+        $smartFarm->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['unity', 'csharp', 'project-based'])->pluck('id'));
         $jsBasics->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['javascript', 'beginner-friendly', 'project-based'])->pluck('id'));
         $tsFundamentals->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['typescript', 'javascript', 'project-based'])->pluck('id'));
         $reactBeginners->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['react', 'javascript', 'project-based'])->pluck('id'));
@@ -1119,11 +1192,11 @@ class DemoDataSeeder extends Seeder
         $agriDataScience->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['agriculture', 'data-science', 'machine-learning', 'python'])->pluck('id'));
 
         // Assign secondary categories
-        $webDesign->secondaryCategories()->syncWithoutDetaching([$programming->id]); // Design + Programming
-        $reactBeginners->secondaryCategories()->syncWithoutDetaching([$design->id]); // React + Design
-        $modernAgri->secondaryCategories()->syncWithoutDetaching([$programming->id, $gamedev->id]); // Agriculture + Programming + Game Dev (IoT)
-        $smartGreenhouse->secondaryCategories()->syncWithoutDetaching([$programming->id, $gamedev->id]); // Agriculture + Programming + Game Dev (IoT/Automation)
-        $agriDataScience->secondaryCategories()->syncWithoutDetaching([$programming->id]); // Agriculture + Programming
+        $webDesign->secondaryCategories()->syncWithoutDetaching([$agriculture->id]); // Web Design + Agriculture // Design + Programming
+        $reactBeginners->secondaryCategories()->syncWithoutDetaching([$agriculture->id]); // React + Agriculture // React + Design
+        $modernAgri->secondaryCategories()->syncWithoutDetaching([$programming->id]); // Modern Agri + Programming // Agriculture + Programming + Game Dev (IoT)
+        $smartGreenhouse->secondaryCategories()->syncWithoutDetaching([$programming->id]); // Smart Greenhouse + Programming // Agriculture + Programming + Game Dev (IoT/Automation)
+        $agriDataScience->secondaryCategories()->syncWithoutDetaching([$programming->id]); // Agri Data Science + Programming // Agriculture + Programming
 
 
         $this->command->info('Demo tracks, modules, and lessons seeded');

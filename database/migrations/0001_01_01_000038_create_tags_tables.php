@@ -18,6 +18,10 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('type', 64)->nullable(); // sections.code for scoping
+            $table->string('color', 7)->nullable(); // hex color
+            $table->string('icon', 64)->nullable(); // Bootstrap Icons class
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->boolean('is_active')->default(true);
             $table->jsonb('metadata')->nullable();
             $table->timestampsTz();
 
@@ -28,6 +32,7 @@ return new class extends Migration
             $table->foreignId('tag_id')->constrained(self::TABLES['tags'])->cascadeOnDelete();
             $table->morphs('taggable');
             $table->primary(['tag_id', 'taggable_type', 'taggable_id']);
+            $table->timestampsTz();
             // morphs() creates index automatically, don't add duplicate
         });
     }
