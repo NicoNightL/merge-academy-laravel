@@ -8,6 +8,7 @@ use App\Models\Catalog\Judge0Language;
 use App\Models\Catalog\Lesson;
 use App\Models\Catalog\Module;
 use App\Models\Catalog\Section;
+use App\Models\Catalog\Tag;
 use App\Models\Auth\User;
 use App\Models\Catalog\Track;
 use App\Models\Learning\CodeTask;
@@ -26,6 +27,8 @@ class DemoDataSeeder extends Seeder
         $programming = Section::where('code', 'programming')->first();
         $design = Section::where('code', 'design')->first();
         $gamedev = Section::where('code', 'gamedev')->first();
+        $agriculture = Section::where('code', 'agriculture')->first();
+        $devops = Section::where('code', 'devops')->first();
 
         
         // Get or create creator user
@@ -50,7 +53,7 @@ class DemoDataSeeder extends Seeder
         }
 
 
-        if (! $programming || ! $design || ! $gamedev) {
+        if (! $programming || ! $design || ! $gamedev || ! $devops || ! $agriculture) {
             $this->command->error('Sections not found. Run SectionSeeder first.');
 
             return;
@@ -388,6 +391,740 @@ class DemoDataSeeder extends Seeder
             'sort_order' => 2,
             'estimated_minutes' => 30,
         ]);
+
+        // ===== TRACK 4: JavaScript Basics (Programming) =====
+        $jsBasics = Track::updateOrCreate(
+            ['slug' => 'javascript-basics'],
+            [
+                'section_id' => $programming->id,
+                'creator_id' => $creator->id,
+                'kind' => TrackKind::STANDARD,
+                'title' => 'JavaScript Basics for Web Development',
+                'description' => 'Learn JavaScript fundamentals: variables, functions, DOM manipulation, and modern ES6+ features.',
+                'mechanics' => [
+                    'version' => 1,
+                    'type' => 'linear',
+                    'xp_per_lesson' => 100,
+                ],
+                'settings' => [
+                    'certificate_enabled' => true,
+                    'estimated_hours' => 25,
+                ],
+                'sort_order' => 2,
+                'is_published' => true,
+                'is_featured' => true,
+                'published_at' => now(),
+                'difficulty' => 1,
+                'estimated_hours' => 25,
+                'price_minor' => 0,
+                'currency' => 'RUB',
+            ]
+        );
+
+        // ===== TRACK 5: TypeScript Fundamentals (Programming) =====
+        $tsFundamentals = Track::updateOrCreate(
+            ['slug' => 'typescript-fundamentals'],
+            [
+                'section_id' => $programming->id,
+                'creator_id' => $creator->id,
+                'kind' => TrackKind::STANDARD,
+                'title' => 'TypeScript Fundamentals',
+                'description' => 'Add static typing to JavaScript. Learn interfaces, generics, and advanced type patterns.',
+                'mechanics' => [
+                    'version' => 1,
+                    'type' => 'linear',
+                    'xp_per_lesson' => 120,
+                ],
+                'settings' => [
+                    'certificate_enabled' => true,
+                    'estimated_hours' => 30,
+                ],
+                'sort_order' => 3,
+                'is_published' => true,
+                'is_featured' => false,
+                'published_at' => now(),
+                'difficulty' => 2,
+                'estimated_hours' => 30,
+                'price_minor' => 299000, // 2990 RUB
+                'currency' => 'RUB',
+            ]
+        );
+
+        // ===== TRACK 6: React for Beginners (Programming) =====
+        $reactBeginners = Track::updateOrCreate(
+            ['slug' => 'react-for-beginners'],
+            [
+                'section_id' => $programming->id,
+                'creator_id' => $creator->id,
+                'kind' => TrackKind::STANDARD,
+                'title' => 'React for Beginners',
+                'description' => 'Build modern web apps with React: components, hooks, state management, and routing.',
+                'mechanics' => [
+                    'version' => 1,
+                    'type' => 'linear',
+                    'xp_per_lesson' => 150,
+                ],
+                'settings' => [
+                    'certificate_enabled' => true,
+                    'estimated_hours' => 40,
+                ],
+                'sort_order' => 4,
+                'is_published' => true,
+                'is_featured' => true,
+                'published_at' => now(),
+                'difficulty' => 2,
+                'estimated_hours' => 40,
+                'price_minor' => 599000, // 5990 RUB
+                'currency' => 'RUB',
+            ]
+        );
+
+        // ===== TRACK 7: Modern Agriculture Technologies (Agriculture) =====
+        $modernAgri = Track::updateOrCreate(
+            ['slug' => 'modern-agriculture-technologies'],
+            [
+                'section_id' => $agriculture->id,
+                'creator_id' => $creator->id,
+                'kind' => TrackKind::STANDARD,
+                'title' => 'Modern Agriculture Technologies',
+                'description' => 'Precision farming, IoT sensors, drones, and data-driven agriculture.',
+                'mechanics' => [
+                    'version' => 1,
+                    'type' => 'linear',
+                    'xp_per_lesson' => 100,
+                ],
+                'settings' => [
+                    'certificate_enabled' => true,
+                    'estimated_hours' => 20,
+                ],
+                'sort_order' => 1,
+                'is_published' => true,
+                'is_featured' => true,
+                'published_at' => now(),
+                'difficulty' => 1,
+                'estimated_hours' => 20,
+                'price_minor' => 0,
+                'currency' => 'RUB',
+            ]
+        );
+
+        // ===== TRACK 8: Organic Farming Basics (Agriculture) =====
+        $organicFarming = Track::updateOrCreate(
+            ['slug' => 'organic-farming-basics'],
+            [
+                'section_id' => $agriculture->id,
+                'creator_id' => $creator->id,
+                'kind' => TrackKind::STANDARD,
+                'title' => 'Organic Farming Basics',
+                'description' => 'Sustainable agriculture, soil health, composting, and certification standards.',
+                'mechanics' => [
+                    'version' => 1,
+                    'type' => 'linear',
+                    'xp_per_lesson' => 100,
+                ],
+                'settings' => [
+                    'certificate_enabled' => true,
+                    'estimated_hours' => 15,
+                ],
+                'sort_order' => 2,
+                'is_published' => true,
+                'is_featured' => false,
+                'published_at' => now(),
+                'difficulty' => 1,
+                'estimated_hours' => 15,
+                'price_minor' => 149000, // 1490 RUB
+                'currency' => 'RUB',
+            ]
+        );
+
+        // ===== TRACK 9: Smart Greenhouse Automation (Agriculture) =====
+        $smartGreenhouse = Track::updateOrCreate(
+            ['slug' => 'smart-greenhouse-automation'],
+            [
+                'section_id' => $agriculture->id,
+                'creator_id' => $creator->id,
+                'kind' => TrackKind::QUEST,
+                'title' => 'Smart Greenhouse Automation',
+                'description' => 'Build automated greenhouse systems with Arduino/Raspberry Pi, sensors, and climate control.',
+                'mechanics' => [
+                    'version' => 1,
+                    'type' => 'quest',
+                    'xp_per_lesson' => 150,
+                    'quest_rewards' => [
+                        'complete_module_1' => 'sensor_kit_badge',
+                        'complete_track' => 'smart_farmer_badge',
+                    ],
+                ],
+                'settings' => [
+                    'certificate_enabled' => true,
+                    'estimated_hours' => 25,
+                ],
+                'sort_order' => 3,
+                'is_published' => true,
+                'is_featured' => true,
+                'published_at' => now(),
+                'difficulty' => 3,
+                'estimated_hours' => 25,
+                'price_minor' => 399000, // 3990 RUB
+                'currency' => 'RUB',
+            ]
+        );
+
+        // ===== TRACK 10: Agricultural Data Science (Agriculture) =====
+        $agriDataScience = Track::updateOrCreate(
+            ['slug' => 'agricultural-data-science'],
+            [
+                'section_id' => $agriculture->id,
+                'creator_id' => $creator->id,
+                'kind' => TrackKind::STANDARD,
+                'title' => 'Agricultural Data Science',
+                'description' => 'Analyze crop yields, weather patterns, and soil data with Python and ML.',
+                'mechanics' => [
+                    'version' => 1,
+                    'type' => 'linear',
+                    'xp_per_lesson' => 120,
+                ],
+                'settings' => [
+                    'certificate_enabled' => true,
+                    'estimated_hours' => 30,
+                ],
+                'sort_order' => 4,
+                'is_published' => true,
+                'is_featured' => false,
+                'published_at' => now(),
+                'difficulty' => 2,
+                'estimated_hours' => 30,
+                'price_minor' => 449000, // 4490 RUB
+                'currency' => 'RUB',
+            ]
+        );
+
+        // ===== MODULES & LESSONS FOR NEW TRACKS =====
+
+        // --- Track 4: JavaScript Basics ---
+        $jsModule1 = Module::updateOrCreate(
+            ['track_id' => $jsBasics->id, 'title' => 'JavaScript Fundamentals'],
+            [
+                'track_id' => $jsBasics->id,
+                'title' => 'JavaScript Fundamentals',
+                'description' => 'Core JS concepts: variables, functions, scope, and data types',
+                'sort_order' => 1,
+                'unlock_rule' => ['type' => 'sequential'],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($jsModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'Introduction to JavaScript',
+            'slug' => 'intro-to-javascript',
+            'description' => 'What is JavaScript and how it runs in browsers',
+            'content' => ['html' => '<h2>Welcome to JavaScript</h2><p>JS is the language of the web...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 20,
+        ]);
+
+        $this->createLesson($jsModule1, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Variables and Data Types',
+            'slug' => 'js-variables-datatypes',
+            'description' => 'Learn let, const, var and primitive types',
+            'content' => ['language' => 'javascript', 'difficulty' => 'easy'],
+            'settings' => ['timeout' => 10, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 25,
+        ]);
+
+        $this->createLesson($jsModule1, [
+            'type' => LessonType::QUIZ,
+            'title' => 'JS Basics Quiz',
+            'slug' => 'js-basics-quiz',
+            'description' => 'Test your understanding of JavaScript fundamentals',
+            'content' => ['passing_score' => 70, 'shuffle_questions' => true],
+            'sort_order' => 3,
+            'estimated_minutes' => 15,
+        ]);
+
+        $jsModule2 = Module::updateOrCreate(
+            ['track_id' => $jsBasics->id, 'title' => 'DOM Manipulation & Events'],
+            [
+                'track_id' => $jsBasics->id,
+                'title' => 'DOM Manipulation & Events',
+                'description' => 'Interact with HTML elements and handle user events',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $jsModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($jsModule2, [
+            'type' => LessonType::VIDEO,
+            'title' => 'DOM Basics',
+            'slug' => 'dom-basics',
+            'description' => 'Selecting and modifying HTML elements',
+            'content' => ['video_url' => 'https://www.youtube.com/watch?v=dom1', 'duration' => 600],
+            'sort_order' => 1,
+            'estimated_minutes' => 15,
+        ]);
+
+        $this->createLesson($jsModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Interactive Counter',
+            'slug' => 'interactive-counter',
+            'description' => 'Build a click counter with buttons',
+            'content' => ['language' => 'javascript', 'difficulty' => 'easy'],
+            'settings' => ['timeout' => 15, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 30,
+        ]);
+
+        // --- Track 5: TypeScript Fundamentals ---
+        $tsModule1 = Module::updateOrCreate(
+            ['track_id' => $tsFundamentals->id, 'title' => 'TypeScript Basics'],
+            [
+                'track_id' => $tsFundamentals->id,
+                'title' => 'TypeScript Basics',
+                'description' => 'Static typing, interfaces, and basic types',
+                'sort_order' => 1,
+                'unlock_rule' => ['type' => 'sequential'],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($tsModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'Why TypeScript?',
+            'slug' => 'why-typescript',
+            'description' => 'Benefits of static typing in JavaScript projects',
+            'content' => ['html' => '<h2>TypeScript Advantages</h2><p>Catch errors before runtime...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 20,
+        ]);
+
+        $this->createLesson($tsModule1, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Basic Types and Interfaces',
+            'slug' => 'ts-basic-types',
+            'description' => 'Define interfaces and use primitive types',
+            'content' => ['language' => 'typescript', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 15, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 30,
+        ]);
+
+        $tsModule2 = Module::updateOrCreate(
+            ['track_id' => $tsFundamentals->id, 'title' => 'Advanced Types'],
+            [
+                'track_id' => $tsFundamentals->id,
+                'title' => 'Advanced Types',
+                'description' => 'Generics, utility types, and conditional types',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $tsModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($tsModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Generic Functions',
+            'slug' => 'ts-generics',
+            'description' => 'Create reusable generic functions',
+            'content' => ['language' => 'typescript', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 20, 'memory_limit' => 64],
+            'sort_order' => 1,
+            'estimated_minutes' => 35,
+        ]);
+
+        // --- Track 6: React for Beginners ---
+        $reactModule1 = Module::updateOrCreate(
+            ['track_id' => $reactBeginners->id, 'title' => 'React Fundamentals'],
+            [
+                'track_id' => $reactBeginners->id,
+                'title' => 'React Fundamentals',
+                'description' => 'Components, props, state, and hooks',
+                'sort_order' => 1,
+                'unlock_rule' => ['type' => 'sequential'],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($reactModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'Introduction to React',
+            'slug' => 'intro-to-react',
+            'description' => 'What is React and why use it?',
+            'content' => ['html' => '<h2>React Overview</h2><p>Component-based UI library...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 25,
+        ]);
+
+        $this->createLesson($reactModule1, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Your First Component',
+            'slug' => 'first-react-component',
+            'description' => 'Create a functional component with props',
+            'content' => ['language' => 'javascript', 'difficulty' => 'easy'],
+            'settings' => ['timeout' => 15, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 30,
+        ]);
+
+        $this->createLesson($reactModule1, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'State with useState Hook',
+            'slug' => 'react-usestate',
+            'description' => 'Add interactivity with useState',
+            'content' => ['language' => 'javascript', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 20, 'memory_limit' => 64],
+            'sort_order' => 3,
+            'estimated_minutes' => 35,
+        ]);
+
+        $reactModule2 = Module::updateOrCreate(
+            ['track_id' => $reactBeginners->id, 'title' => 'React Patterns & Routing'],
+            [
+                'track_id' => $reactBeginners->id,
+                'title' => 'React Patterns & Routing',
+                'description' => 'Custom hooks, context, and React Router',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $reactModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($reactModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Custom Hook: useLocalStorage',
+            'slug' => 'custom-hook-uselocalstorage',
+            'description' => 'Build a reusable hook for localStorage',
+            'content' => ['language' => 'javascript', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 20, 'memory_limit' => 64],
+            'sort_order' => 1,
+            'estimated_minutes' => 40,
+        ]);
+
+        $this->createLesson($reactModule2, [
+            'type' => LessonType::ASSIGNMENT,
+            'title' => 'Final Project: Todo App with Routing',
+            'slug' => 'react-todo-app',
+            'description' => 'Build a complete todo app with multiple pages',
+            'content' => ['prompt' => 'Create a React todo app with: add/remove tasks, mark complete, filter (all/active/completed), and routing for /active and /completed pages.', 'max_file_size' => 10485760],
+            'sort_order' => 2,
+            'estimated_minutes' => 120,
+        ]);
+
+        // --- Track 7: Modern Agriculture Technologies ---
+        $agriModule1 = Module::updateOrCreate(
+            ['track_id' => $modernAgri->id, 'title' => 'Precision Farming Basics'],
+            [
+                'track_id' => $modernAgri->id,
+                'title' => 'Precision Farming Basics',
+                'description' => 'GPS guidance, variable rate technology, and yield mapping',
+                'sort_order' => 1,
+                'unlock_rule' => ['type' => 'sequential'],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($agriModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'What is Precision Agriculture?',
+            'slug' => 'what-is-precision-ag',
+            'description' => 'Overview of technology-driven farming',
+            'content' => ['html' => '<h2>Precision Agriculture</h2><p>Using data to optimize crop production...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 25,
+        ]);
+
+        $this->createLesson($agriModule1, [
+            'type' => LessonType::VIDEO,
+            'title' => 'GPS Guidance Systems',
+            'slug' => 'gps-guidance',
+            'description' => 'How RTK GPS enables centimeter-accurate steering',
+            'content' => ['video_url' => 'https://www.youtube.com/watch?v=gps1', 'duration' => 900],
+            'sort_order' => 2,
+            'estimated_minutes' => 20,
+        ]);
+
+        $agriModule2 = Module::updateOrCreate(
+            ['track_id' => $modernAgri->id, 'title' => 'IoT & Sensors in Agriculture'],
+            [
+                'track_id' => $modernAgri->id,
+                'title' => 'IoT & Sensors in Agriculture',
+                'description' => 'Soil moisture, weather stations, and crop monitoring',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $agriModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($agriModule2, [
+            'type' => LessonType::THEORY,
+            'title' => 'Sensor Types and Applications',
+            'slug' => 'sensor-types',
+            'description' => 'Moisture, temperature, humidity, and nutrient sensors',
+            'content' => ['html' => '<h2>Agricultural Sensors</h2><p>Real-time field data collection...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 30,
+        ]);
+
+        $this->createLesson($agriModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Read Sensor Data with Python',
+            'slug' => 'read-sensor-data',
+            'description' => 'Parse JSON from IoT sensor API',
+            'content' => ['language' => 'python', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 15, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 35,
+        ]);
+
+        // --- Track 8: Organic Farming Basics ---
+        $organicModule1 = Module::updateOrCreate(
+            ['track_id' => $organicFarming->id, 'title' => 'Soil Health & Composting'],
+            [
+                'track_id' => $organicFarming->id,
+                'title' => 'Soil Health & Composting',
+                'description' => 'Building fertile soil naturally',
+                'sort_order' => 1,
+                'unlock_rule' => ['type' => 'sequential'],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($organicModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'Soil Food Web',
+            'slug' => 'soil-food-web',
+            'description' => 'Understanding the living soil ecosystem',
+            'content' => ['html' => '<h2>Living Soil</h2><p>Bacteria, fungi, protozoa, and nematodes...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 30,
+        ]);
+
+        $this->createLesson($organicModule1, [
+            'type' => LessonType::VIDEO,
+            'title' => 'Composting Methods',
+            'slug' => 'composting-methods',
+            'description' => 'Hot compost, vermicompost, and bokashi',
+            'content' => ['video_url' => 'https://www.youtube.com/watch?v=compost1', 'duration' => 1200],
+            'sort_order' => 2,
+            'estimated_minutes' => 25,
+        ]);
+
+        $organicModule2 = Module::updateOrCreate(
+            ['track_id' => $organicFarming->id, 'title' => 'Pest Management & Certification'],
+            [
+                'track_id' => $organicFarming->id,
+                'title' => 'Pest Management & Certification',
+                'description' => 'Biological controls and organic standards',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $organicModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($organicModule2, [
+            'type' => LessonType::THEORY,
+            'title' => 'Integrated Pest Management',
+            'slug' => 'integrated-pest-management',
+            'description' => 'Beneficial insects, crop rotation, and barriers',
+            'content' => ['html' => '<h2>Natural Pest Control</h2><p>Work with nature, not against it...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 30,
+        ]);
+
+        $this->createLesson($organicModule2, [
+            'type' => LessonType::QUIZ,
+            'title' => 'Organic Farming Quiz',
+            'slug' => 'organic-farming-quiz',
+            'description' => 'Test your knowledge of organic practices',
+            'content' => ['passing_score' => 70, 'shuffle_questions' => true],
+            'sort_order' => 2,
+            'estimated_minutes' => 20,
+        ]);
+
+        // --- Track 9: Smart Greenhouse Automation ---
+        $greenhouseModule1 = Module::updateOrCreate(
+            ['track_id' => $smartGreenhouse->id, 'title' => 'Hardware & Sensors'],
+            [
+                'track_id' => $smartGreenhouse->id,
+                'title' => 'Hardware & Sensors',
+                'description' => 'Arduino/Raspberry Pi, relays, and environmental sensors',
+                'sort_order' => 1,
+                'unlock_rule' => ['type' => 'sequential'],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($greenhouseModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'Greenhouse Climate Control',
+            'slug' => 'greenhouse-climate-control',
+            'description' => 'Temperature, humidity, CO2, and light management',
+            'content' => ['html' => '<h2>Controlled Environment</h2><p>Optimal growing conditions year-round...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 30,
+        ]);
+
+        $this->createLesson($greenhouseModule1, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Read DHT22 Sensor',
+            'slug' => 'read-dht22',
+            'description' => 'Get temperature and humidity from DHT22',
+            'content' => ['language' => 'python', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 15, 'memory_limit' => 64],
+            'sort_order' => 2,
+            'estimated_minutes' => 40,
+        ]);
+
+        $greenhouseModule2 = Module::updateOrCreate(
+            ['track_id' => $smartGreenhouse->id, 'title' => 'Automation & Control'],
+            [
+                'track_id' => $smartGreenhouse->id,
+                'title' => 'Automation & Control',
+                'description' => 'Relays, actuators, and PID control loops',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $greenhouseModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($greenhouseModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'PID Temperature Controller',
+            'slug' => 'pid-temperature-controller',
+            'description' => 'Implement PID control for heater',
+            'content' => ['language' => 'python', 'difficulty' => 'advanced'],
+            'settings' => ['timeout' => 30, 'memory_limit' => 128],
+            'sort_order' => 1,
+            'estimated_minutes' => 60,
+        ]);
+
+        $this->createLesson($greenhouseModule2, [
+            'type' => LessonType::ASSIGNMENT,
+            'title' => 'Final Project: Automated Greenhouse',
+            'slug' => 'automated-greenhouse-project',
+            'description' => 'Build complete climate control system',
+            'content' => ['prompt' => 'Create a Python program that reads sensors, controls relays, maintains target temperature/humidity, logs data, and has a web dashboard.', 'max_file_size' => 10485760],
+            'sort_order' => 2,
+            'estimated_minutes' => 120,
+        ]);
+
+        // --- Track 10: Agricultural Data Science ---
+        $agriDataModule1 = Module::updateOrCreate(
+            ['track_id' => $agriDataScience->id, 'title' => 'Crop Yield Analysis'],
+            [
+                'track_id' => $agriDataScience->id,
+                'title' => 'Crop Yield Analysis',
+                'description' => 'Historical yield data, weather correlation, and trends',
+                'sort_order' => 1,
+                'unlock_rule' => ['type' => 'sequential'],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($agriDataModule1, [
+            'type' => LessonType::THEORY,
+            'title' => 'Agricultural Data Sources',
+            'slug' => 'agri-data-sources',
+            'description' => 'USDA NASS, FAO, satellite imagery, and weather APIs',
+            'content' => ['html' => '<h2>Data Sources</h2><p>Public and private agricultural datasets...</p>'],
+            'sort_order' => 1,
+            'estimated_minutes' => 30,
+        ]);
+
+        $this->createLesson($agriDataModule1, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Fetch USDA Crop Data',
+            'slug' => 'fetch-usda-data',
+            'description' => 'Query USDA Quick Stats API for corn yields',
+            'content' => ['language' => 'python', 'difficulty' => 'medium'],
+            'settings' => ['timeout' => 20, 'memory_limit' => 128],
+            'sort_order' => 2,
+            'estimated_minutes' => 40,
+        ]);
+
+        $agriDataModule2 = Module::updateOrCreate(
+            ['track_id' => $agriDataScience->id, 'title' => 'Predictive Modeling'],
+            [
+                'track_id' => $agriDataScience->id,
+                'title' => 'Predictive Modeling',
+                'description' => 'ML models for yield prediction and disease detection',
+                'sort_order' => 2,
+                'unlock_rule' => ['type' => 'sequential', 'prerequisite_module_id' => $agriDataModule1->id],
+                'is_published' => true,
+            ]
+        );
+
+        $this->createLesson($agriDataModule2, [
+            'type' => LessonType::CODE_TASK,
+            'title' => 'Yield Prediction with Random Forest',
+            'slug' => 'yield-prediction-rf',
+            'description' => 'Train ML model on weather and soil data',
+            'content' => ['language' => 'python', 'difficulty' => 'advanced'],
+            'settings' => ['timeout' => 60, 'memory_limit' => 256],
+            'sort_order' => 1,
+            'estimated_minutes' => 60,
+        ]);
+
+        $this->createLesson($agriDataModule2, [
+            'type' => LessonType::ASSIGNMENT,
+            'title' => 'Final Project: Crop Health Dashboard',
+            'slug' => 'crop-health-dashboard',
+            'description' => 'Build ML-powered crop monitoring dashboard',
+            'content' => ['prompt' => 'Create a Python/Streamlit dashboard that: loads satellite NDVI data, predicts yield, detects anomalies, and visualizes field health maps.', 'max_file_size' => 10485760],
+            'sort_order' => 2,
+            'estimated_minutes' => 120,
+        ]);
+
+        
+        // ===== TAGS =====
+        $tags = [
+            ['name' => 'Python', 'slug' => 'python', 'color' => '#3776AB', 'icon' => 'bi-filetype-py', 'sort_order' => 1],
+            ['name' => 'JavaScript', 'slug' => 'javascript', 'color' => '#F7DF1E', 'icon' => 'bi-filetype-js', 'sort_order' => 2],
+            ['name' => 'TypeScript', 'slug' => 'typescript', 'color' => '#3178C6', 'icon' => 'bi-filetype-ts', 'sort_order' => 3],
+            ['name' => 'React', 'slug' => 'react', 'color' => '#61DAFB', 'icon' => 'bi-filetype-jsx', 'sort_order' => 4],
+            ['name' => 'Unity', 'slug' => 'unity', 'color' => '#000000', 'icon' => 'bi-cpu', 'sort_order' => 5],
+            ['name' => 'C#', 'slug' => 'csharp', 'color' => '#239120', 'icon' => 'bi-filetype-cs', 'sort_order' => 6],
+            ['name' => 'Web Design', 'slug' => 'web-design', 'color' => '#EC1C24', 'icon' => 'bi-palette2', 'sort_order' => 7],
+            ['name' => 'Figma', 'slug' => 'figma', 'color' => '#F24E1E', 'icon' => 'bi-filetype-fig', 'sort_order' => 8],
+            ['name' => 'Agriculture', 'slug' => 'agriculture', 'color' => '#22C55E', 'icon' => 'bi-flower1', 'sort_order' => 9],
+            ['name' => 'IoT', 'slug' => 'iot', 'color' => '#06B6D4', 'icon' => 'bi-wifi', 'sort_order' => 10],
+            ['name' => 'Data Science', 'slug' => 'data-science', 'color' => '#8B5CF6', 'icon' => 'bi-bar-chart', 'sort_order' => 11],
+            ['name' => 'Machine Learning', 'slug' => 'machine-learning', 'color' => '#EC4899', 'icon' => 'bi-cpu-fill', 'sort_order' => 12],
+            ['name' => 'Automation', 'slug' => 'automation', 'color' => '#F97316', 'icon' => 'bi-gear', 'sort_order' => 13],
+            ['name' => 'Sustainability', 'slug' => 'sustainability', 'color' => '#10B981', 'icon' => 'bi-leaf', 'sort_order' => 14],
+            ['name' => 'Beginner Friendly', 'slug' => 'beginner-friendly', 'color' => '#6366F1', 'icon' => 'bi-star', 'sort_order' => 15],
+            ['name' => 'Project Based', 'slug' => 'project-based', 'color' => '#F59E0B', 'icon' => 'bi-briefcase', 'sort_order' => 16],
+        ];
+
+        foreach ($tags as $tag) {
+            Tag::updateOrCreate(
+                ['slug' => $tag['slug']],
+                array_merge($tag, ['is_active' => true])
+            );
+        }
+
+        // Assign tags to tracks
+        $pythonBasics->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['python', 'beginner-friendly', 'project-based'])->pluck('id'));
+        $webDesign->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['web-design', 'figma', 'beginner-friendly', 'project-based'])->pluck('id'));
+        $unityGameDev->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['unity', 'csharp', 'project-based'])->pluck('id'));
+        $jsBasics->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['javascript', 'beginner-friendly', 'project-based'])->pluck('id'));
+        $tsFundamentals->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['typescript', 'javascript', 'project-based'])->pluck('id'));
+        $reactBeginners->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['react', 'javascript', 'project-based'])->pluck('id'));
+        $modernAgri->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['agriculture', 'iot', 'data-science', 'automation'])->pluck('id'));
+        $organicFarming->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['agriculture', 'sustainability', 'beginner-friendly'])->pluck('id'));
+        $smartGreenhouse->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['agriculture', 'iot', 'automation', 'project-based'])->pluck('id'));
+        $agriDataScience->tags()->syncWithoutDetaching(Tag::whereIn('slug', ['agriculture', 'data-science', 'machine-learning', 'python'])->pluck('id'));
+
+        // Assign secondary categories
+        $webDesign->secondaryCategories()->syncWithoutDetaching([$programming->id]); // Design + Programming
+        $reactBeginners->secondaryCategories()->syncWithoutDetaching([$design->id]); // React + Design
+        $modernAgri->secondaryCategories()->syncWithoutDetaching([$programming->id, $gamedev->id]); // Agriculture + Programming + Game Dev (IoT)
+        $smartGreenhouse->secondaryCategories()->syncWithoutDetaching([$programming->id, $gamedev->id]); // Agriculture + Programming + Game Dev (IoT/Automation)
+        $agriDataScience->secondaryCategories()->syncWithoutDetaching([$programming->id]); // Agriculture + Programming
+
 
         $this->command->info('Demo tracks, modules, and lessons seeded');
     }
