@@ -6,6 +6,7 @@ use App\Enums\TrackKind;
 use App\Models\Auth\User;
 use App\Models\Commerce\PromoCode;
 use App\Models\Gamification\Achievement;
+use App\Models\Catalog\Tag;
 use App\Models\Learning\Enrollment;
 use App\Models\Service\Certificate;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -105,6 +106,19 @@ class Track extends Model
     public function achievements(): BelongsToMany
     {
         return $this->belongsToMany(Achievement::class, 'achievement_track')
+            ->withTimestamps();
+    }
+
+
+        public function tags(): MorphToMany
+    {
+        return $this->morphToMany(Tag::class, 'taggable')
+            ->withTimestamps();
+    }
+
+    public function secondaryCategories(): BelongsToMany
+    {
+        return $this->belongsToMany(Section::class, 'track_secondary_categories')
             ->withTimestamps();
     }
 
