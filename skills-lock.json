@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "api-design-patterns": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "f864e93acfc25c091eb77951b0346d709f5e70e1db0c402c6b36c311be68fe60",
+      "skillPath": "skills/api-design-patterns/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "laravel-database-optimization": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "b8ccdb95dc3b22c566cc13b765d38b40a802bfed605c5fa07c8566ef7c3c9d27",
+      "skillPath": "skills/laravel-database-optimization/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "laravel-mcp": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "b9c1c8b84a34b2bb0d3506b367f79adf6034148558e61a3f233e101e5cca5d31",
+      "skillPath": "skills/laravel-mcp/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "laravel-testing": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "07fa7ebe4c6a556f6f463c26fabd6d00bdbd26b177435b1e3a439cb519943280",
+      "skillPath": "skills/laravel-testing/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "php-best-practices": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "a6c717a26cca656030626a0cd3249999653f24c88af0c6e091cbe2c5fcbf6d40",
+      "skillPath": "skills/php-best-practices/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "project-docs": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "1d0a5428474644c378e4d66e8fcfe4f58109b1288b51ae1fe72cd42d39e899a2",
+      "skillPath": "skills/project-docs/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "seo-best-practices": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "768b21317286ad15840ad9ddf2e0bfc9977dcdac5476ac1954984b3dbd853f0a",
+      "skillPath": "skills/seo-best-practices/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "0c97cd24c85ef6d226f8098961fea313d66f111b4252f33c37d481353db140e9",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
