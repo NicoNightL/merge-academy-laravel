@@ -8,7 +8,6 @@
 [![Redis](https://img.shields.io/badge/Redis_8-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io)
 
 ![Blade](https://img.shields.io/badge/Blade-FF2D20?logo=laravel&logoColor=white)
-![SCSS](https://img.shields.io/badge/SCSS-CC6699?logo=sass&logoColor=white)
 ![Alpine.js](https://img.shields.io/badge/Alpine.js-1BC0D0?logo=alpine.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 
@@ -46,7 +45,6 @@
   - [Пошаговый цикл разработки (Git)](#пошаговый-цикл-разработки-git)
 - [Техническое задание](#техническое-задание)
 - [Архитектура](#архитектура)
-  - [Логическая структура](#логическая-структура)
 - [База данных](#база-данных)
 - [API](#api)
 - [Файловая структура проекта](#файловая-структура-проекта)
@@ -96,7 +94,7 @@ LMS (Learning Management System) платформа для курсов.
 | Категория | Технология/Версия | Значок |
 |-----------|-------------------|--------|
 | **Templating** | Blade | ![Blade](https://img.shields.io/badge/Blade-FF2D20?logo=laravel&logoColor=white) |
-| **Styling** | SCSS (Dart Sass) | ![SCSS](https://img.shields.io/badge/SCSS-CC6699?logo=sass&logoColor=white) |
+| **Styling** | Tailwind CSS |  |
 | **JS Interactivity** | Alpine.js v3 | ![Alpine.js](https://img.shields.io/badge/Alpine.js-1BC0D0?logo=alpine.js&logoColor=white) |
 | **Icons (Blade)** | Blade Icons + Blade FontAwesome Free + Blade Heroicons + Blade Tabler Icons | ![Blade Icons](https://img.shields.io/badge/Blade_Icons-FF2D20?logo=laravel&logoColor=white) ![Blade FontAwesome Free](https://img.shields.io/badge/Blade_FontAwesome_Free-339AF0?logo=fontawesome&logoColor=white) ![Blade Heroicons](https://img.shields.io/badge/Blade_Heroicons-0EA5E9?logo=materialdesignicons&logoColor=white) ![Blade Tabler Icons](https://img.shields.io/badge/Blade_Tabler_Icons-009688?logo=materialdesignicons&logoColor=white) |
 | **Build Tool** | Vite 8 + Laravel Vite Plugin | ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![Laravel Vite Plugin](https://img.shields.io/badge/Laravel_Vite_Plugin-FF2D20?logo=laravel&logoColor=white) |
@@ -143,8 +141,7 @@ LMS (Learning Management System) платформа для курсов.
 [![PHP](https://img.shields.io/badge/PHP%20RU-777BB4?logo=php&logoColor=white)](https://www.php.net/manual/ru/)
 [![Alpine.js](https://img.shields.io/badge/Alpine.js%20EN-1BC0D0?logo=alpine.js&logoColor=white)](https://alpinejs.dev/start-here)
 [![Alpine.js](https://img.shields.io/badge/Alpine.js%20RU-1BC0D0?logo=alpine.js&logoColor=white)](https://alpinejs.dragomano.ru/start-here/)
-[![SCSS](https://img.shields.io/badge/SCSS%20EN-CC6699?logo=sass&logoColor=white)](https://sass-lang.com/documentation/)
-[![SCSS](https://img.shields.io/badge/SCSS%20RU-CC6699?logo=sass&logoColor=white)](https://sass-scss.ru/documentation/)
+[![Tailwind CSS]()](https://tailwindcss.com/docs/installation/using-vite)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite-docs.ru/guide/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL%20EN-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/docs/19/index.html)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL%20RU-4169E1?logo=postgresql&logoColor=white)](https://postgrespro.ru/docs/postgresql/current/index)
@@ -165,6 +162,11 @@ LMS (Learning Management System) платформа для курсов.
 ## 🛠 Разработка
 
 ### Сервер
+
+**Запуск сборки Docker:**
+```bash
+docker-compose up -d --build
+```
 
 **Запуск dev сервера:**
 ```bash
@@ -247,8 +249,6 @@ git push origin v1.0.0
 > [Техническое задание](docs/tech-spec-merge-academy.pdf)
 
 ## Архитектура
-
-### Логическая структура
 
 
 
