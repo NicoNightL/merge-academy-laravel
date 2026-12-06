@@ -94,7 +94,7 @@ LMS (Learning Management System) платформа для курсов.
 | Категория | Технология/Версия | Значок |
 |-----------|-------------------|--------|
 | **Templating** | Blade | ![Blade](https://img.shields.io/badge/Blade-FF2D20?logo=laravel&logoColor=white) |
-| **Styling** | Tailwind CSS |  |
+| **Styling** | Tailwind CSS | ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white) |
 | **JS Interactivity** | Alpine.js v3 | ![Alpine.js](https://img.shields.io/badge/Alpine.js-1BC0D0?logo=alpine.js&logoColor=white) |
 | **Icons (Blade)** | Blade Icons + Blade FontAwesome Free + Blade Heroicons + Blade Tabler Icons | ![Blade Icons](https://img.shields.io/badge/Blade_Icons-FF2D20?logo=laravel&logoColor=white) ![Blade FontAwesome Free](https://img.shields.io/badge/Blade_FontAwesome_Free-339AF0?logo=fontawesome&logoColor=white) ![Blade Heroicons](https://img.shields.io/badge/Blade_Heroicons-0EA5E9?logo=materialdesignicons&logoColor=white) ![Blade Tabler Icons](https://img.shields.io/badge/Blade_Tabler_Icons-009688?logo=materialdesignicons&logoColor=white) |
 | **Build Tool** | Vite 8 + Laravel Vite Plugin | ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![Laravel Vite Plugin](https://img.shields.io/badge/Laravel_Vite_Plugin-FF2D20?logo=laravel&logoColor=white) |
@@ -141,7 +141,7 @@ LMS (Learning Management System) платформа для курсов.
 [![PHP](https://img.shields.io/badge/PHP%20RU-777BB4?logo=php&logoColor=white)](https://www.php.net/manual/ru/)
 [![Alpine.js](https://img.shields.io/badge/Alpine.js%20EN-1BC0D0?logo=alpine.js&logoColor=white)](https://alpinejs.dev/start-here)
 [![Alpine.js](https://img.shields.io/badge/Alpine.js%20RU-1BC0D0?logo=alpine.js&logoColor=white)](https://alpinejs.dragomano.ru/start-here/)
-[![Tailwind CSS]()](https://tailwindcss.com/docs/installation/using-vite)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/docs/installation/using-vite)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite-docs.ru/guide/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL%20EN-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/docs/19/index.html)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL%20RU-4169E1?logo=postgresql&logoColor=white)](https://postgrespro.ru/docs/postgresql/current/index)
@@ -265,7 +265,60 @@ API (Application Programming Interface)
 
 ## Файловая структура проекта
 
-
+```
+merge-academy-laravel/
+├── app/
+│   ├── Enums/                    # 13 перечислений (статусы, типы, редкость)
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Api/V1/           # 16 API контроллеров (Achievement, Auth, Certificate, CodeTask, Enrollment, Lesson, Module, Order, Payment, PromoCode, QuizQuestion, Section, Submission, Track, User)
+│   │   │   └── Web/              # 2 веб-контроллера (Auth, Settings)
+│   │   ├── Requests/             # 20 Form Request классов
+│   │   └── Resources/            # 16 API Resources (коллекции + одиночные)
+│   ├── Models/
+│   │   ├── Auth/                 # User, Role, Permission, SocialAccount
+│   │   ├── Catalog/              # 8 моделей (Track, Module, Section, Lesson, Tag, Judge0Language)
+│   │   ├── Commerce/             # 8 моделей (Order, OrderItem, Payment, PaymentEvent, PromoCode, Refund)
+│   │   ├── Gamification/         # 5 моделей (Achievement, UserAchievement, XpEvent, UserActivityDay, UserSectionStat)
+│   │   ├── Learning/             # 12 моделей (CodeTask, QuizQuestion, Submission, Enrollment, LessonProgress, Comment)
+│   │   └── Service/              # 4 модели (AppSettings, Certificate, SocialAccount, UserPreference)
+│   ├── Orchid/                   # Админ-панель (13 экранов + Presenters)
+│   ├── Policies/                 # Политики авторизации
+│   ├── Providers/                # Сервис-провайдеры
+│   └── Services/                 # 11 сервисов (Achievement, Certificate, CodeTask, Enrollment, Judge0, Lesson, Payment, Quiz, Section, Track, Xp)
+├── bootstrap/                    # Laravel bootstrap
+├── bootstrapcache/               # Кэш bootstrap
+├── config/                       # 13 конфигурационных файлов (app, auth, cache, database, judge0, mail, permission, platform, queue, services, session, logging, filesystems)
+├── database/
+│   ├── migrations/               # Миграции БД
+│   ├── Factories/                # Фабрики для тестов
+│   └── Seeders/                  # Сидеры
+├── docker/                       # Docker конфигурация
+├── docs/                         # Документация
+├── public/                       # Публичная директория
+├── resources/
+│   ├── css/                      # Стили (base, components, layout, pages, utilities)
+│   ├── js/                       # JavaScript
+│   └── views/                    # Blade шаблоны (auth, courses, dashboard, layouts, settings, components, partials)
+├── routes/
+│   ├── api.php                   # API маршруты
+│   ├── web.php                   # Веб маршруты
+│   ├── platform.php              # Платформенные маршруты
+│   └── console.php               # Консольные команды
+├── storage/                      # Логи, кэш, файлы
+├── tests/                        # Тесты (Pest)
+├── vendor/                       # Composer зависимости
+└── Корневые файлы:
+    ├── AGENTS.md, CLAUDE.md      # Инструкции для AI агентов
+    ├── artisan                   # CLI Laravel
+    ├── composer.json / lock      # PHP зависимости
+    ├── package.json / lock       # JS зависимости
+    ├── phpunit.xml               # Конфигурация тестов
+    ├── docker-compose.yml        # Docker Compose
+    ├── boost.json                # Laravel Boost конфигурация
+    ├── opencode.json             # OpenCode конфигурация
+    └── skills-lock.json          # Заблокированные навыки
+```
 
 ## Документация проекта
 
